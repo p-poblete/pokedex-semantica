@@ -1,0 +1,17 @@
+# Grafo mínimo para comprobar el razonamiento OWL RL (C4) antes del ETL.
+# No afirma nada de lo que debe deducirse: ni EspecieLegendaria, ni
+# MovimientoEspecial, ni evolucionaA, ni schema:Person.
+@prefix :    <http://ejemplo.org/pokedex#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:mewtwo a :EspeciePokemon ; :idNacional 150 ; :esLegendaria true ; :esMitica false ; :esBebe false .
+
+:danio-special a :ClaseDeDanio .
+:mov-flamethrower a :Movimiento ; :claseDeDanio :danio-special ; :tipoDeMovimiento :tipo-fuego .
+:tipo-fuego a :Tipo .
+
+:charmander a :EspeciePokemon . :charmeleon a :EspeciePokemon . :charizard a :EspeciePokemon .
+:evolucion-charmander-charmeleon a :Evolucion ; :desde :charmander ; :hacia :charmeleon .
+:evolucion-charmeleon-charizard  a :Evolucion ; :desde :charmeleon ; :hacia :charizard .
+
+:entrenador-cynthia a :Entrenador ; :nombre "Cynthia"@es .

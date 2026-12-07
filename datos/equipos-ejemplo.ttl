@@ -1,0 +1,133 @@
+# Equipos de ejemplo (grafo/equipos-ejemplo): solo lectura para la API
+# (PUT/DELETE responden 409; se duplican con POST /equipos/{id}/duplicar).
+# Convención de IRIs: :entrenador-<slug>, :equipo-<slug>, :miembro-<slug-equipo>-<n>.
+@prefix :     <http://ejemplo.org/pokedex#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+###################################################################
+# 1. EQUIPO DE CYNTHIA (migrado del avance 2 a MiembroDeEquipo)
+#    Campeona de Sinnoh. Sus 5 miembros del avance, con configuración
+#    verosímil: IV 31, EV 0 (los entrenadores de la IA no tienen EV).
+###################################################################
+
+:entrenador-cynthia a :Entrenador ; :nombre "Cynthia"@es ;
+    :descripcion "Campeona de la Liga Pokémon de Sinnoh."@es ;
+    :tieneEquipo :equipo-cynthia .
+
+:equipo-cynthia a :Equipo ; :nombre "Equipo de Cynthia"@es ;
+    :descripcion "Equipo de la Campeona de Sinnoh (versión reducida a los 5 Pokémon del catálogo)."@es ;
+    :tieneMiembro :miembro-cynthia-1 , :miembro-cynthia-2 , :miembro-cynthia-3 , :miembro-cynthia-4 , :miembro-cynthia-5 .
+
+:miembro-cynthia-1 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-garchomp ; :mote "Garchomp" ; :nivel 62 ;
+    :tieneNaturaleza :naturaleza-jolly ; :habilidadElegida :habilidad-sand-veil ; :llevaObjeto :objeto-focus-sash ;
+    :usaMovimiento :mov-earthquake , :mov-dragon-pulse , :mov-outrage , :mov-swords-dance ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 0 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 0 .
+
+:miembro-cynthia-2 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-roserade ; :mote "Roserade" ; :nivel 58 ;
+    :tieneNaturaleza :naturaleza-timid ; :habilidadElegida :habilidad-natural-cure ; :llevaObjeto :objeto-leftovers ;
+    :usaMovimiento :mov-energy-ball , :mov-aromatherapy , :mov-sludge-bomb , :mov-shadow-ball ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 0 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 0 .
+
+:miembro-cynthia-3 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-togekiss ; :mote "Togekiss" ; :nivel 60 ;
+    :tieneNaturaleza :naturaleza-calm ; :habilidadElegida :habilidad-serene-grace ; :llevaObjeto :objeto-leftovers ;
+    :usaMovimiento :mov-roost , :mov-air-slash , :mov-dazzling-gleam , :mov-thunder-wave ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 0 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 0 .
+
+:miembro-cynthia-4 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-lucario ; :mote "Lucario" ; :nivel 60 ;
+    :tieneNaturaleza :naturaleza-adamant ; :habilidadElegida :habilidad-steadfast ; :llevaObjeto :objeto-life-orb ;
+    :usaMovimiento :mov-aura-sphere , :mov-close-combat , :mov-extreme-speed , :mov-crunch ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 0 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 0 .
+
+:miembro-cynthia-5 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-gastrodon ; :mote "Gastrodon" ; :nivel 58 ;
+    :tieneNaturaleza :naturaleza-bold ; :habilidadElegida :habilidad-sticky-hold ; :llevaObjeto :objeto-sitrus-berry ;
+    :usaMovimiento :mov-surf , :mov-recover , :mov-scald , :mov-earth-power ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 0 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 0 .
+
+###################################################################
+# 2. EQUIPO DEMO (:equipo-demo), el de la consigna C9
+#    Entrenador de ejemplo con 6 miembros. Qué demuestra, con los
+#    multiplicadores calculados por el producto de los dos tipos:
+#
+#  - Miembro con dos tipos y x4: Gyarados (Agua/Volador) recibe x4 de
+#    Eléctrico (x2 por Agua y x2 por Volador). Garchomp (Dragón/Tierra)
+#    recibe x4 de Hielo y Charizard (Fuego/Volador) x4 de Roca.
+#  - Inmunidad que anula una debilidad: Gastrodon (Agua/Tierra) es
+#    inmune (x0) a Eléctrico; Agua sola sería débil (x2), pero Tierra
+#    la anula. Garchomp (Tierra) también es inmune a Eléctrico.
+#  - Debilidad compartida por >= 3 miembros: Eléctrico. Gyarados (x4),
+#    Charizard (x2) y Togekiss (x2) son débiles; Gastrodon y Garchomp
+#    son inmunes; Lucario es neutro (x1). Cuenta como debilidad compartida
+#    aunque dos miembros la anulen.
+#  - Hielo: Garchomp (x4) y Togekiss (x2) son débiles; Gyarados (x1) y Lucario (x0,5) no.
+#  - Sugerencias esperadas (consulta 5): especies que resistan o sean
+#    inmunes a Eléctrico, p. ej. de tipo Tierra o Planta.
+#  - Validación (§3.1): niveles 1-100, IV 0-31, EV <= 252 y total <= 510
+#    (cada miembro suma 508), habilidad de la variedad
+#    (normal u oculta), <= 4 movimientos que la variedad aprende.
+###################################################################
+
+:entrenador-ejemplo a :Entrenador ; :nombre "Entrenador de ejemplo"@es ;
+    :descripcion "Entrenador ficticio dueño del equipo demo."@es ;
+    :tieneEquipo :equipo-demo .
+
+:equipo-demo a :Equipo ; :nombre "Equipo demo"@es ;
+    :descripcion "Equipo de ejemplo con x4, inmunidad y debilidad compartida (Eléctrico); ver comentarios del archivo."@es ;
+    :tieneMiembro :miembro-demo-1 , :miembro-demo-2 , :miembro-demo-3 , :miembro-demo-4 , :miembro-demo-5 , :miembro-demo-6 .
+
+# Agua/Volador: x4 a Eléctrico.
+:miembro-demo-1 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-gyarados ; :mote "Leviatán" ; :nivel 50 ;
+    :tieneNaturaleza :naturaleza-adamant ; :habilidadElegida :habilidad-intimidate ; :llevaObjeto :objeto-leftovers ;
+    :usaMovimiento :mov-waterfall , :mov-earthquake , :mov-dragon-dance , :mov-ice-fang ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 4 ; :evAtaque 252 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 252 .
+
+# Agua/Tierra: inmune (x0) a Eléctrico.
+:miembro-demo-2 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-gastrodon ; :mote "Babosa" ; :nivel 50 ;
+    :tieneNaturaleza :naturaleza-bold ; :habilidadElegida :habilidad-storm-drain ; :llevaObjeto :objeto-leftovers ;
+    :usaMovimiento :mov-scald , :mov-recover , :mov-earth-power , :mov-stealth-rock ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 252 ; :evAtaque 0 ; :evDefensa 252 ; :evAtaqueEsp 4 ; :evDefensaEsp 0 ; :evVelocidad 0 .
+
+# Fuego/Volador: x4 a Roca, x2 a Eléctrico.
+:miembro-demo-3 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-charizard ; :mote "Dracaña" ; :nivel 50 ;
+    :tieneNaturaleza :naturaleza-timid ; :habilidadElegida :habilidad-blaze ; :llevaObjeto :objeto-life-orb ;
+    :usaMovimiento :mov-flamethrower , :mov-air-slash , :mov-roost , :mov-dragon-pulse ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 4 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 252 ; :evDefensaEsp 0 ; :evVelocidad 252 .
+
+# Hada/Volador: x2 a Eléctrico (debilidad compartida).
+:miembro-demo-4 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-togekiss ; :mote "Plumita" ; :nivel 50 ;
+    :tieneNaturaleza :naturaleza-calm ; :habilidadElegida :habilidad-serene-grace ; :llevaObjeto :objeto-sitrus-berry ;
+    :usaMovimiento :mov-air-slash , :mov-dazzling-gleam , :mov-roost , :mov-thunder-wave ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 252 ; :evAtaque 0 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 252 ; :evVelocidad 4 .
+
+# Dragón/Tierra: x4 a Hielo, inmune a Eléctrico.
+:miembro-demo-5 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-garchomp ; :mote "Tiburón" ; :nivel 50 ;
+    :tieneNaturaleza :naturaleza-jolly ; :habilidadElegida :habilidad-rough-skin ; :llevaObjeto :objeto-focus-sash ;
+    :usaMovimiento :mov-earthquake , :mov-outrage , :mov-swords-dance , :mov-stealth-rock ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 4 ; :evAtaque 252 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 252 .
+
+# Lucha/Acero: ejemplo de miembro con habilidad oculta (Justiciero).
+:miembro-demo-6 a :MiembroDeEquipo ;
+    :esDeVariedad :variedad-lucario ; :mote "Aura" ; :nivel 50 ;
+    :tieneNaturaleza :naturaleza-adamant ; :habilidadElegida :habilidad-justified ; :llevaObjeto :objeto-choice-band ;
+    :usaMovimiento :mov-close-combat , :mov-extreme-speed , :mov-crunch , :mov-swords-dance ;
+    :ivPs 31 ; :ivAtaque 31 ; :ivDefensa 31 ; :ivAtaqueEsp 31 ; :ivDefensaEsp 31 ; :ivVelocidad 31 ;
+    :evPs 4 ; :evAtaque 252 ; :evDefensa 0 ; :evAtaqueEsp 0 ; :evDefensaEsp 0 ; :evVelocidad 252 .

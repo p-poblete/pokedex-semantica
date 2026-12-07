@@ -1,0 +1,423 @@
+# Datos propios del catálogo (grafo/propio): migración del avance 2 a la
+# ontología v2 y a la política de IRIs de la especificación (§3.1).
+# - Cada especie tiene una variedad por defecto (:variedad-<slug>) que recibe
+#   tipos, habilidades, movimientos, estadísticas base, altura y peso.
+# - Habilidades y movimientos usan los slugs reales de PokeAPI (p. ej.
+#   :habilidad-blaze, :mov-energy-ball); los IRI del avance (:energibola,
+#   :habilidad-mar-llamas...) se renombraron.
+# - Los 18 tipos llevan la tabla de efectividad actual. Sentido:
+#   A :debilContra B = el defensor A recibe x2 del atacante B;
+#   :resistenteContra = x0,5; :inmuneContra = x0. Sin relación = x1.
+# - La evolución va reificada (:Evolucion); :evolucionaA NO se afirma: la
+#   deduce el razonador con la cadena :esOrigenDe o :hacia.
+# Generado a partir de PokeAPI (2026-12-06); fuente única de este grafo: este archivo.
+@prefix :     <http://ejemplo.org/pokedex#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+
+###################################################################
+# 1. TIPOS ELEMENTALES (18) y su efectividad
+###################################################################
+
+:tipo-normal a :Tipo ; :nombre "Normal"@es .
+:tipo-fuego a :Tipo ; :nombre "Fuego"@es .
+:tipo-agua a :Tipo ; :nombre "Agua"@es .
+:tipo-electrico a :Tipo ; :nombre "Eléctrico"@es .
+:tipo-planta a :Tipo ; :nombre "Planta"@es .
+:tipo-hielo a :Tipo ; :nombre "Hielo"@es .
+:tipo-lucha a :Tipo ; :nombre "Lucha"@es .
+:tipo-veneno a :Tipo ; :nombre "Veneno"@es .
+:tipo-tierra a :Tipo ; :nombre "Tierra"@es .
+:tipo-volador a :Tipo ; :nombre "Volador"@es .
+:tipo-psiquico a :Tipo ; :nombre "Psíquico"@es .
+:tipo-bicho a :Tipo ; :nombre "Bicho"@es .
+:tipo-roca a :Tipo ; :nombre "Roca"@es .
+:tipo-fantasma a :Tipo ; :nombre "Fantasma"@es .
+:tipo-dragon a :Tipo ; :nombre "Dragón"@es .
+:tipo-siniestro a :Tipo ; :nombre "Siniestro"@es .
+:tipo-acero a :Tipo ; :nombre "Acero"@es .
+:tipo-hada a :Tipo ; :nombre "Hada"@es .
+:tipo-normal :debilContra :tipo-lucha .
+:tipo-normal :inmuneContra :tipo-fantasma .
+:tipo-fuego :debilContra :tipo-tierra , :tipo-roca , :tipo-agua .
+:tipo-fuego :resistenteContra :tipo-bicho , :tipo-acero , :tipo-fuego , :tipo-planta , :tipo-hielo , :tipo-hada .
+:tipo-agua :debilContra :tipo-planta , :tipo-electrico .
+:tipo-agua :resistenteContra :tipo-acero , :tipo-fuego , :tipo-agua , :tipo-hielo .
+:tipo-electrico :debilContra :tipo-tierra .
+:tipo-electrico :resistenteContra :tipo-volador , :tipo-acero , :tipo-electrico .
+:tipo-planta :debilContra :tipo-volador , :tipo-veneno , :tipo-bicho , :tipo-fuego , :tipo-hielo .
+:tipo-planta :resistenteContra :tipo-tierra , :tipo-agua , :tipo-planta , :tipo-electrico .
+:tipo-hielo :debilContra :tipo-lucha , :tipo-roca , :tipo-acero , :tipo-fuego .
+:tipo-hielo :resistenteContra :tipo-hielo .
+:tipo-lucha :debilContra :tipo-volador , :tipo-psiquico , :tipo-hada .
+:tipo-lucha :resistenteContra :tipo-roca , :tipo-bicho , :tipo-siniestro .
+:tipo-veneno :debilContra :tipo-tierra , :tipo-psiquico .
+:tipo-veneno :resistenteContra :tipo-lucha , :tipo-veneno , :tipo-bicho , :tipo-planta , :tipo-hada .
+:tipo-tierra :debilContra :tipo-agua , :tipo-planta , :tipo-hielo .
+:tipo-tierra :resistenteContra :tipo-veneno , :tipo-roca .
+:tipo-tierra :inmuneContra :tipo-electrico .
+:tipo-volador :debilContra :tipo-roca , :tipo-electrico , :tipo-hielo .
+:tipo-volador :resistenteContra :tipo-lucha , :tipo-bicho , :tipo-planta .
+:tipo-volador :inmuneContra :tipo-tierra .
+:tipo-psiquico :debilContra :tipo-bicho , :tipo-fantasma , :tipo-siniestro .
+:tipo-psiquico :resistenteContra :tipo-lucha , :tipo-psiquico .
+:tipo-bicho :debilContra :tipo-volador , :tipo-roca , :tipo-fuego .
+:tipo-bicho :resistenteContra :tipo-lucha , :tipo-tierra , :tipo-planta .
+:tipo-roca :debilContra :tipo-lucha , :tipo-tierra , :tipo-acero , :tipo-agua , :tipo-planta .
+:tipo-roca :resistenteContra :tipo-normal , :tipo-volador , :tipo-veneno , :tipo-fuego .
+:tipo-fantasma :debilContra :tipo-fantasma , :tipo-siniestro .
+:tipo-fantasma :resistenteContra :tipo-veneno , :tipo-bicho .
+:tipo-fantasma :inmuneContra :tipo-normal , :tipo-lucha .
+:tipo-dragon :debilContra :tipo-hielo , :tipo-dragon , :tipo-hada .
+:tipo-dragon :resistenteContra :tipo-fuego , :tipo-agua , :tipo-planta , :tipo-electrico .
+:tipo-siniestro :debilContra :tipo-lucha , :tipo-bicho , :tipo-hada .
+:tipo-siniestro :resistenteContra :tipo-fantasma , :tipo-siniestro .
+:tipo-siniestro :inmuneContra :tipo-psiquico .
+:tipo-acero :debilContra :tipo-lucha , :tipo-tierra , :tipo-fuego .
+:tipo-acero :resistenteContra :tipo-normal , :tipo-volador , :tipo-roca , :tipo-bicho , :tipo-acero , :tipo-planta , :tipo-psiquico , :tipo-hielo , :tipo-dragon , :tipo-hada .
+:tipo-acero :inmuneContra :tipo-veneno .
+:tipo-hada :debilContra :tipo-veneno , :tipo-acero .
+:tipo-hada :resistenteContra :tipo-lucha , :tipo-bicho , :tipo-siniestro .
+:tipo-hada :inmuneContra :tipo-dragon .
+
+###################################################################
+# 2. ESTADÍSTICAS (6), NATURALEZAS (25) y OBJETOS
+###################################################################
+
+:stat-hp a :Estadistica ; :nombre "PS"@es .
+:stat-attack a :Estadistica ; :nombre "Ataque"@es .
+:stat-defense a :Estadistica ; :nombre "Defensa"@es .
+:stat-special-attack a :Estadistica ; :nombre "Ataque Especial"@es .
+:stat-special-defense a :Estadistica ; :nombre "Defensa Especial"@es .
+:stat-speed a :Estadistica ; :nombre "Velocidad"@es .
+
+:naturaleza-hardy a :Naturaleza ; :nombre "Fuerte"@es .
+:naturaleza-lonely a :Naturaleza ; :nombre "Huraña"@es ; :aumenta :stat-attack ; :disminuye :stat-defense .
+:naturaleza-brave a :Naturaleza ; :nombre "Audaz"@es ; :aumenta :stat-attack ; :disminuye :stat-speed .
+:naturaleza-adamant a :Naturaleza ; :nombre "Firme"@es ; :aumenta :stat-attack ; :disminuye :stat-special-attack .
+:naturaleza-naughty a :Naturaleza ; :nombre "Pícara"@es ; :aumenta :stat-attack ; :disminuye :stat-special-defense .
+:naturaleza-bold a :Naturaleza ; :nombre "Osada"@es ; :aumenta :stat-defense ; :disminuye :stat-attack .
+:naturaleza-docile a :Naturaleza ; :nombre "Dócil"@es .
+:naturaleza-relaxed a :Naturaleza ; :nombre "Plácida"@es ; :aumenta :stat-defense ; :disminuye :stat-speed .
+:naturaleza-impish a :Naturaleza ; :nombre "Agitada"@es ; :aumenta :stat-defense ; :disminuye :stat-special-attack .
+:naturaleza-lax a :Naturaleza ; :nombre "Floja"@es ; :aumenta :stat-defense ; :disminuye :stat-special-defense .
+:naturaleza-timid a :Naturaleza ; :nombre "Miedosa"@es ; :aumenta :stat-speed ; :disminuye :stat-attack .
+:naturaleza-hasty a :Naturaleza ; :nombre "Activa"@es ; :aumenta :stat-speed ; :disminuye :stat-defense .
+:naturaleza-serious a :Naturaleza ; :nombre "Seria"@es .
+:naturaleza-jolly a :Naturaleza ; :nombre "Alegre"@es ; :aumenta :stat-speed ; :disminuye :stat-special-attack .
+:naturaleza-naive a :Naturaleza ; :nombre "Ingenua"@es ; :aumenta :stat-speed ; :disminuye :stat-special-defense .
+:naturaleza-modest a :Naturaleza ; :nombre "Modesta"@es ; :aumenta :stat-special-attack ; :disminuye :stat-attack .
+:naturaleza-mild a :Naturaleza ; :nombre "Afable"@es ; :aumenta :stat-special-attack ; :disminuye :stat-defense .
+:naturaleza-quiet a :Naturaleza ; :nombre "Mansa"@es ; :aumenta :stat-special-attack ; :disminuye :stat-speed .
+:naturaleza-bashful a :Naturaleza ; :nombre "Tímida"@es .
+:naturaleza-rash a :Naturaleza ; :nombre "Alocada"@es ; :aumenta :stat-special-attack ; :disminuye :stat-special-defense .
+:naturaleza-calm a :Naturaleza ; :nombre "Serena"@es ; :aumenta :stat-special-defense ; :disminuye :stat-attack .
+:naturaleza-gentle a :Naturaleza ; :nombre "Amable"@es ; :aumenta :stat-special-defense ; :disminuye :stat-defense .
+:naturaleza-sassy a :Naturaleza ; :nombre "Grosera"@es ; :aumenta :stat-special-defense ; :disminuye :stat-speed .
+:naturaleza-careful a :Naturaleza ; :nombre "Cauta"@es ; :aumenta :stat-special-defense ; :disminuye :stat-special-attack .
+:naturaleza-quirky a :Naturaleza ; :nombre "Rara"@es .
+# Las 5 naturalezas neutras (hardy, docile, serious, bashful, quirky) no tienen aumenta ni disminuye.
+
+:objeto-leftovers a :ObjetoEquipable ; :nombre "Restos"@es .
+:objeto-life-orb a :ObjetoEquipable ; :nombre "Vidasfera"@es .
+:objeto-choice-band a :ObjetoEquipable ; :nombre "Cinta Elección"@es .
+:objeto-sitrus-berry a :ObjetoEquipable ; :nombre "Baya Zidra"@es .
+:objeto-focus-sash a :ObjetoEquipable ; :nombre "Banda Aguante"@es .
+:objeto-fire-stone a :ObjetoEvolutivo ; :nombre "Piedra Fuego"@es .
+
+###################################################################
+# 3. GENERACIONES y REGIONES
+###################################################################
+
+:generacion-1 a :Generacion ; :nombre "Primera generación"@es ; :anioLanzamiento 1996 ; :descripcion "Pokémon Rojo y Verde (Japón, 1996); región Kanto."@es .
+:generacion-4 a :Generacion ; :nombre "Cuarta generación"@es ; :anioLanzamiento 2006 ; :descripcion "Pokémon Diamante y Perla (Japón, 2006); región Sinnoh."@es .
+:region-kanto a :Region ; :nombre "Kanto"@es ; :descripcion "Región de la primera generación, basada en Japón oriental."@es .
+:region-sinnoh a :Region ; :nombre "Sinnoh"@es ; :descripcion "Región de la cuarta generación, basada en la isla de Hokkaido."@es .
+
+###################################################################
+# 4. DISPARADORES DE EVOLUCIÓN y CLASES DE DAÑO
+###################################################################
+
+:disparador-level-up a :Disparador ; :nombre "Subir de nivel"@es .
+:disparador-trade a :Disparador ; :nombre "Intercambio"@es .
+:disparador-use-item a :Disparador ; :nombre "Usar objeto"@es .
+:danio-physical a :ClaseDeDanio ; :nombre "Físico"@es .
+:danio-special a :ClaseDeDanio ; :nombre "Especial"@es .
+:danio-status a :ClaseDeDanio ; :nombre "Estado"@es .
+
+###################################################################
+# 5. HABILIDADES (26)
+###################################################################
+
+:habilidad-blaze a :Habilidad ; :nombre "Mar Llamas"@es ; :descripcion "Potencia sus movimientos de tipo Fuego cuando le quedan pocos PS."@es .
+:habilidad-chlorophyll a :Habilidad ; :nombre "Clorofila"@es ; :descripcion "Aumenta su Velocidad cuando hace sol."@es .
+:habilidad-competitive a :Habilidad ; :nombre "Tenacidad"@es ; :descripcion "Aumenta mucho su Ataque Especial cuando el rival le reduce cualquiera de sus características."@es .
+:habilidad-hustle a :Habilidad ; :nombre "Entusiasmo"@es ; :descripcion "Aumenta su Ataque, pero reduce su Precisión."@es .
+:habilidad-inner-focus a :Habilidad ; :nombre "Fuerza Mental"@es ; :descripcion "Gracias a su profunda concentración, no se amedrenta ante los ataques de otros Pokémon ni sufre los efectos de Intimidación."@es .
+:habilidad-intimidate a :Habilidad ; :nombre "Intimidación"@es ; :descripcion "Al entrar en combate, amilana al rival de tal manera que reduce su Ataque."@es .
+:habilidad-justified a :Habilidad ; :nombre "Justiciero"@es ; :descripcion "Si lo alcanza un movimiento de tipo Siniestro, aumenta el Ataque debido a su integridad."@es .
+:habilidad-lightning-rod a :Habilidad ; :nombre "Pararrayos"@es ; :descripcion "Atrae y neutraliza los movimientos de tipo Eléctrico, que además le aumentan el Ataque Especial."@es .
+:habilidad-moxie a :Habilidad ; :nombre "Autoestima"@es ; :descripcion "Al debilitar a un objetivo, su confianza se refuerza de tal manera que aumenta su Ataque."@es .
+:habilidad-natural-cure a :Habilidad ; :nombre "Cura Natural"@es ; :descripcion "Sus problemas de estado desaparecen cuando se retira del combate."@es .
+:habilidad-overgrow a :Habilidad ; :nombre "Espesura"@es ; :descripcion "Potencia sus movimientos de tipo Planta cuando le quedan pocos PS."@es .
+:habilidad-poison-point a :Habilidad ; :nombre "Punto Tóxico"@es ; :descripcion "Puede envenenar al Pokémon que lo ataque con un movimiento de contacto."@es .
+:habilidad-rattled a :Habilidad ; :nombre "Cobardía"@es ; :descripcion "Si lo alcanza un ataque de tipo Siniestro, Bicho o Fantasma, o si sufre los efectos de Intimidación, el miedo hace que aumente su Velocidad."@es .
+:habilidad-rough-skin a :Habilidad ; :nombre "Piel Tosca"@es ; :descripcion "Hiere con su piel áspera al Pokémon que lo ataque con un movimiento de contacto."@es .
+:habilidad-sand-force a :Habilidad ; :nombre "Poder Arena"@es ; :descripcion "Potencia los movimientos de tipo Tierra, Acero y Roca durante las tormentas de arena."@es .
+:habilidad-sand-veil a :Habilidad ; :nombre "Velo Arena"@es ; :descripcion "Aumenta su Evasión durante las tormentas de arena."@es .
+:habilidad-serene-grace a :Habilidad ; :nombre "Dicha"@es ; :descripcion "Aumenta la probabilidad de que los movimientos causen efectos secundarios."@es .
+:habilidad-solar-power a :Habilidad ; :nombre "Poder Solar"@es ; :descripcion "Si hace sol, aumenta su Ataque Especial, pero pierde PS en cada turno."@es .
+:habilidad-static a :Habilidad ; :nombre "Electricidad Estática"@es ; :descripcion "La electricidad estática que lo envuelve puede paralizar al Pokémon que lo ataque con un movimiento de contacto."@es .
+:habilidad-steadfast a :Habilidad ; :nombre "Impasible"@es ; :descripcion "Cada vez que se amedrenta, aumenta su Velocidad debido a su voluntad inquebrantable."@es .
+:habilidad-sticky-hold a :Habilidad ; :nombre "Viscosidad"@es ; :descripcion "Los objetos se quedan pegados a su cuerpo, por lo que no pueden robárselos."@es .
+:habilidad-storm-drain a :Habilidad ; :nombre "Colector"@es ; :descripcion "Atrae y neutraliza los movimientos de tipo Agua, que además le aumentan el Ataque Especial."@es .
+:habilidad-super-luck a :Habilidad ; :nombre "Afortunado"@es ; :descripcion "Su buena suerte aumenta la probabilidad de asestar golpes críticos."@es .
+:habilidad-swift-swim a :Habilidad ; :nombre "Nado Rápido"@es ; :descripcion "Aumenta su Velocidad cuando llueve."@es .
+:habilidad-technician a :Habilidad ; :nombre "Experto"@es ; :descripcion "Aumenta la potencia de sus movimientos débiles."@es .
+:habilidad-torrent a :Habilidad ; :nombre "Torrente"@es ; :descripcion "Potencia sus movimientos de tipo Agua cuando le quedan pocos PS."@es .
+
+###################################################################
+# 6. MOVIMIENTOS (30)
+###################################################################
+
+:mov-air-slash a :Movimiento ; :nombre "Tajo Aéreo"@es ; :tipoDeMovimiento :tipo-volador ; :claseDeDanio :danio-special ; :potencia 75 ; :descripcion "Ataca con un viento afilado que incluso corta el aire. También puede amedrentar al objetivo."@es .
+:mov-aromatherapy a :Movimiento ; :nombre "Aromaterapia"@es ; :tipoDeMovimiento :tipo-planta ; :claseDeDanio :danio-status ; :esCurativo true ; :descripcion "Cura los problemas de estado de todo el equipo."@es .
+:mov-aura-sphere a :Movimiento ; :nombre "Esfera Aural"@es ; :tipoDeMovimiento :tipo-lucha ; :claseDeDanio :danio-special ; :potencia 80 ; :descripcion "Libera una inmensa descarga de aura desde su interior."@es .
+:mov-close-combat a :Movimiento ; :nombre "A Bocajarro"@es ; :tipoDeMovimiento :tipo-lucha ; :claseDeDanio :danio-physical ; :potencia 120 ; :descripcion "Ataca ferozmente al objetivo sin protegerse, lo cual reduce la Defensa y la Defensa Especial del usuario durante un breve período de tiempo."@es .
+:mov-crunch a :Movimiento ; :nombre "Triturar"@es ; :tipoDeMovimiento :tipo-siniestro ; :claseDeDanio :danio-physical ; :potencia 80 ; :descripcion "Tritura con afilados colmillos y puede reducir la Defensa del objetivo."@es .
+:mov-dazzling-gleam a :Movimiento ; :nombre "Brillo Mágico"@es ; :tipoDeMovimiento :tipo-hada ; :claseDeDanio :danio-special ; :potencia 80 ; :descripcion "Inflige daño al objetivo con una potente luz."@es .
+:mov-dragon-dance a :Movimiento ; :nombre "Danza Dragón"@es ; :tipoDeMovimiento :tipo-dragon ; :claseDeDanio :danio-status ; :descripcion "Frenética danza mística que aumenta el Ataque y la Velocidad."@es .
+:mov-dragon-pulse a :Movimiento ; :nombre "Pulso Dragón"@es ; :tipoDeMovimiento :tipo-dragon ; :claseDeDanio :danio-special ; :potencia 85 ; :descripcion "Abre mucho la boca y libera una onda de choque con la que ataca al objetivo."@es .
+:mov-earth-power a :Movimiento ; :nombre "Tierra Viva"@es ; :tipoDeMovimiento :tipo-tierra ; :claseDeDanio :danio-special ; :potencia 90 ; :descripcion "La tierra a los pies del objetivo erupciona violentamente. Puede reducir la Defensa Especial del objetivo."@es .
+:mov-earthquake a :Movimiento ; :nombre "Terremoto"@es ; :tipoDeMovimiento :tipo-tierra ; :claseDeDanio :danio-physical ; :potencia 100 ; :descripcion "Un terremoto que causa daño a su alrededor."@es .
+:mov-energy-ball a :Movimiento ; :nombre "Energibola"@es ; :tipoDeMovimiento :tipo-planta ; :claseDeDanio :danio-special ; :potencia 90 ; :descripcion "Aúna fuerzas de la naturaleza y libera su ataque. Puede reducir la Defensa Especial del objetivo."@es .
+:mov-extreme-speed a :Movimiento ; :nombre "Velocidad Extrema"@es ; :tipoDeMovimiento :tipo-normal ; :claseDeDanio :danio-physical ; :potencia 80 ; :descripcion "Carga contra el objetivo a velocidad extrema y lo ataca."@es .
+:mov-flamethrower a :Movimiento ; :nombre "Lanzallamas"@es ; :tipoDeMovimiento :tipo-fuego ; :claseDeDanio :danio-special ; :potencia 90 ; :descripcion "Ataca con una gran ráfaga de fuego que puede causar quemaduras al objetivo."@es .
+:mov-hydro-pump a :Movimiento ; :nombre "Hidrobomba"@es ; :tipoDeMovimiento :tipo-agua ; :claseDeDanio :danio-special ; :potencia 110 ; :descripcion "Lanza una gran masa de agua a presión para atacar."@es .
+:mov-ice-fang a :Movimiento ; :nombre "Colmillo Hielo"@es ; :tipoDeMovimiento :tipo-hielo ; :claseDeDanio :danio-physical ; :potencia 65 ; :descripcion "El usuario muerde al objetivo con colmillos helados y puede hacer que se amedrente o se congele."@es .
+:mov-leech-seed a :Movimiento ; :nombre "Drenadoras"@es ; :tipoDeMovimiento :tipo-planta ; :claseDeDanio :danio-status ; :descripcion "Planta semillas que absorben PS del objetivo poco a poco y que le sirven para recuperarse."@es .
+:mov-outrage a :Movimiento ; :nombre "Enfado"@es ; :tipoDeMovimiento :tipo-dragon ; :claseDeDanio :danio-physical ; :potencia 120 ; :descripcion "El usuario ataca enfurecido y, después, se queda confuso."@es .
+:mov-razor-leaf a :Movimiento ; :nombre "Hoja Afilada"@es ; :tipoDeMovimiento :tipo-planta ; :claseDeDanio :danio-physical ; :potencia 55 ; :descripcion "Corta con hojas afiladas. Suele asestar un golpe crítico."@es .
+:mov-recover a :Movimiento ; :nombre "Recuperación"@es ; :tipoDeMovimiento :tipo-normal ; :claseDeDanio :danio-status ; :esCurativo true ; :descripcion "El usuario regenera sus células y recupera PS."@es .
+:mov-roost a :Movimiento ; :nombre "Respiro"@es ; :tipoDeMovimiento :tipo-volador ; :claseDeDanio :danio-status ; :esCurativo true ; :descripcion "Aterriza sobre la superficie para descansar. Restaura hasta la mitad de sus PS máximos."@es .
+:mov-scald a :Movimiento ; :nombre "Escaldar"@es ; :tipoDeMovimiento :tipo-agua ; :claseDeDanio :danio-special ; :potencia 80 ; :descripcion "Ataca arrojando agua hirviendo al objetivo. Puede causar quemaduras."@es .
+:mov-shadow-ball a :Movimiento ; :nombre "Bola Sombra"@es ; :tipoDeMovimiento :tipo-fantasma ; :claseDeDanio :danio-special ; :potencia 80 ; :descripcion "Lanza una bola oscura que puede reducir la Defensa Especial del objetivo."@es .
+:mov-sludge-bomb a :Movimiento ; :nombre "Bomba Lodo"@es ; :tipoDeMovimiento :tipo-veneno ; :claseDeDanio :danio-special ; :potencia 90 ; :descripcion "Ataca arrojando residuos al objetivo. Puede llegar a envenenar."@es .
+:mov-splash a :Movimiento ; :nombre "Salpicadura"@es ; :tipoDeMovimiento :tipo-normal ; :claseDeDanio :danio-status ; :descripcion "No tiene ningún efecto. Solo salpica."@es .
+:mov-stealth-rock a :Movimiento ; :nombre "Trampa Rocas"@es ; :tipoDeMovimiento :tipo-roca ; :claseDeDanio :danio-status ; :descripcion "Hace flotar innumerables rocas delante de sí mismo que hieren a quienes entren en contacto con ellas."@es .
+:mov-surf a :Movimiento ; :nombre "Surf"@es ; :tipoDeMovimiento :tipo-agua ; :claseDeDanio :danio-special ; :potencia 90 ; :descripcion "Una ola gigante que causa daño a su alrededor."@es .
+:mov-swords-dance a :Movimiento ; :nombre "Danza Espada"@es ; :tipoDeMovimiento :tipo-normal ; :claseDeDanio :danio-status ; :descripcion "Este frenético baile de combate aumenta el Ataque durante un tiempo."@es .
+:mov-thunder-wave a :Movimiento ; :nombre "Onda Trueno"@es ; :tipoDeMovimiento :tipo-electrico ; :claseDeDanio :danio-status ; :descripcion "Una ligera descarga que paraliza al objetivo."@es .
+:mov-thunderbolt a :Movimiento ; :nombre "Rayo"@es ; :tipoDeMovimiento :tipo-electrico ; :claseDeDanio :danio-special ; :potencia 90 ; :descripcion "Potente ataque eléctrico que puede paralizar al objetivo."@es .
+:mov-waterfall a :Movimiento ; :nombre "Cascada"@es ; :tipoDeMovimiento :tipo-agua ; :claseDeDanio :danio-physical ; :potencia 80 ; :descripcion "Embiste con un gran impulso y puede llegar a amedrentar al objetivo."@es .
+
+###################################################################
+# 7. ESPECIES (15) y sus variedades por defecto
+###################################################################
+
+# --- Magikarp
+:magikarp a :EspeciePokemon ; :nombre "Magikarp"@es ; :idNacional 129 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto , :region-sinnoh ;
+    :tieneVariedad :variedad-magikarp ; :variedadPorDefecto :variedad-magikarp .
+:variedad-magikarp a :Variedad ; :nombre "Magikarp"@es ;
+    :altura "0.9"^^xsd:decimal ; :peso "10.0"^^xsd:decimal ;
+    :esDeTipo :tipo-agua ;
+    :tieneHabilidad :habilidad-swift-swim ;
+    :tieneHabilidadOculta :habilidad-rattled ;
+    :aprendeMovimiento :mov-splash ;
+    :psBase 20 ; :ataqueBase 10 ; :defensaBase 55 ; :ataqueEspBase 15 ; :defensaEspBase 20 ; :velocidadBase 80 .
+
+# --- Gyarados
+:gyarados a :EspeciePokemon ; :nombre "Gyarados"@es ; :idNacional 130 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto , :region-sinnoh ;
+    :tieneVariedad :variedad-gyarados ; :variedadPorDefecto :variedad-gyarados .
+:variedad-gyarados a :Variedad ; :nombre "Gyarados"@es ;
+    :altura "6.5"^^xsd:decimal ; :peso "235.0"^^xsd:decimal ;
+    :esDeTipo :tipo-agua , :tipo-volador ;
+    :tieneHabilidad :habilidad-intimidate ;
+    :tieneHabilidadOculta :habilidad-moxie ;
+    :aprendeMovimiento :mov-hydro-pump , :mov-dragon-dance , :mov-waterfall , :mov-earthquake , :mov-ice-fang ;
+    :psBase 95 ; :ataqueBase 125 ; :defensaBase 79 ; :ataqueEspBase 60 ; :defensaEspBase 100 ; :velocidadBase 81 .
+
+# --- Charmander
+:charmander a :EspeciePokemon ; :nombre "Charmander"@es ; :idNacional 4 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto ;
+    :tieneVariedad :variedad-charmander ; :variedadPorDefecto :variedad-charmander .
+:variedad-charmander a :Variedad ; :nombre "Charmander"@es ;
+    :altura "0.6"^^xsd:decimal ; :peso "8.5"^^xsd:decimal ;
+    :esDeTipo :tipo-fuego ;
+    :tieneHabilidad :habilidad-blaze ;
+    :tieneHabilidadOculta :habilidad-solar-power ;
+    :aprendeMovimiento :mov-flamethrower ;
+    :psBase 39 ; :ataqueBase 52 ; :defensaBase 43 ; :ataqueEspBase 60 ; :defensaEspBase 50 ; :velocidadBase 65 .
+
+# --- Charmeleon
+:charmeleon a :EspeciePokemon ; :nombre "Charmeleon"@es ; :idNacional 5 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto ;
+    :tieneVariedad :variedad-charmeleon ; :variedadPorDefecto :variedad-charmeleon .
+:variedad-charmeleon a :Variedad ; :nombre "Charmeleon"@es ;
+    :altura "1.1"^^xsd:decimal ; :peso "19.0"^^xsd:decimal ;
+    :esDeTipo :tipo-fuego ;
+    :tieneHabilidad :habilidad-blaze ;
+    :tieneHabilidadOculta :habilidad-solar-power ;
+    :aprendeMovimiento :mov-flamethrower ;
+    :psBase 58 ; :ataqueBase 64 ; :defensaBase 58 ; :ataqueEspBase 80 ; :defensaEspBase 65 ; :velocidadBase 80 .
+
+# --- Charizard
+:charizard a :EspeciePokemon ; :nombre "Charizard"@es ; :idNacional 6 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto ;
+    :tieneVariedad :variedad-charizard ; :variedadPorDefecto :variedad-charizard .
+:variedad-charizard a :Variedad ; :nombre "Charizard"@es ;
+    :altura "1.7"^^xsd:decimal ; :peso "90.5"^^xsd:decimal ;
+    :esDeTipo :tipo-fuego , :tipo-volador ;
+    :tieneHabilidad :habilidad-blaze ;
+    :tieneHabilidadOculta :habilidad-solar-power ;
+    :aprendeMovimiento :mov-flamethrower , :mov-air-slash , :mov-roost , :mov-dragon-pulse ;
+    :psBase 78 ; :ataqueBase 84 ; :defensaBase 78 ; :ataqueEspBase 109 ; :defensaEspBase 85 ; :velocidadBase 100 .
+
+# --- Pikachu
+:pikachu a :EspeciePokemon ; :nombre "Pikachu"@es ; :idNacional 25 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto ;
+    :tieneVariedad :variedad-pikachu ; :variedadPorDefecto :variedad-pikachu .
+:variedad-pikachu a :Variedad ; :nombre "Pikachu"@es ;
+    :altura "0.4"^^xsd:decimal ; :peso "6.0"^^xsd:decimal ;
+    :esDeTipo :tipo-electrico ;
+    :tieneHabilidad :habilidad-static ;
+    :tieneHabilidadOculta :habilidad-lightning-rod ;
+    :aprendeMovimiento :mov-thunderbolt , :mov-thunder-wave ;
+    :psBase 35 ; :ataqueBase 55 ; :defensaBase 40 ; :ataqueEspBase 50 ; :defensaEspBase 50 ; :velocidadBase 90 .
+
+# --- Bulbasaur
+:bulbasaur a :EspeciePokemon ; :nombre "Bulbasaur"@es ; :idNacional 1 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-1 ; :apareceEn :region-kanto ;
+    :tieneVariedad :variedad-bulbasaur ; :variedadPorDefecto :variedad-bulbasaur .
+:variedad-bulbasaur a :Variedad ; :nombre "Bulbasaur"@es ;
+    :altura "0.7"^^xsd:decimal ; :peso "6.9"^^xsd:decimal ;
+    :esDeTipo :tipo-planta , :tipo-veneno ;
+    :tieneHabilidad :habilidad-overgrow ;
+    :tieneHabilidadOculta :habilidad-chlorophyll ;
+    :aprendeMovimiento :mov-razor-leaf , :mov-leech-seed ;
+    :psBase 45 ; :ataqueBase 49 ; :defensaBase 49 ; :ataqueEspBase 65 ; :defensaEspBase 65 ; :velocidadBase 45 .
+
+# --- Piplup
+:piplup a :EspeciePokemon ; :nombre "Piplup"@es ; :idNacional 393 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-piplup ; :variedadPorDefecto :variedad-piplup .
+:variedad-piplup a :Variedad ; :nombre "Piplup"@es ;
+    :altura "0.4"^^xsd:decimal ; :peso "5.2"^^xsd:decimal ;
+    :esDeTipo :tipo-agua ;
+    :tieneHabilidad :habilidad-torrent ;
+    :tieneHabilidadOculta :habilidad-competitive ;
+    :psBase 53 ; :ataqueBase 51 ; :defensaBase 53 ; :ataqueEspBase 61 ; :defensaEspBase 56 ; :velocidadBase 40 .
+
+# --- Prinplup
+:prinplup a :EspeciePokemon ; :nombre "Prinplup"@es ; :idNacional 394 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-prinplup ; :variedadPorDefecto :variedad-prinplup .
+:variedad-prinplup a :Variedad ; :nombre "Prinplup"@es ;
+    :altura "0.8"^^xsd:decimal ; :peso "23.0"^^xsd:decimal ;
+    :esDeTipo :tipo-agua ;
+    :tieneHabilidad :habilidad-torrent ;
+    :tieneHabilidadOculta :habilidad-competitive ;
+    :psBase 64 ; :ataqueBase 66 ; :defensaBase 68 ; :ataqueEspBase 81 ; :defensaEspBase 76 ; :velocidadBase 50 .
+
+# --- Empoleon
+:empoleon a :EspeciePokemon ; :nombre "Empoleon"@es ; :idNacional 395 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-empoleon ; :variedadPorDefecto :variedad-empoleon .
+:variedad-empoleon a :Variedad ; :nombre "Empoleon"@es ;
+    :altura "1.7"^^xsd:decimal ; :peso "84.5"^^xsd:decimal ;
+    :esDeTipo :tipo-agua , :tipo-acero ;
+    :tieneHabilidad :habilidad-torrent ;
+    :tieneHabilidadOculta :habilidad-competitive ;
+    :aprendeMovimiento :mov-hydro-pump ;
+    :psBase 84 ; :ataqueBase 86 ; :defensaBase 88 ; :ataqueEspBase 111 ; :defensaEspBase 101 ; :velocidadBase 60 .
+
+# --- Roserade
+:roserade a :EspeciePokemon ; :nombre "Roserade"@es ; :idNacional 407 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-roserade ; :variedadPorDefecto :variedad-roserade .
+:variedad-roserade a :Variedad ; :nombre "Roserade"@es ;
+    :altura "0.9"^^xsd:decimal ; :peso "14.5"^^xsd:decimal ;
+    :esDeTipo :tipo-planta , :tipo-veneno ;
+    :tieneHabilidad :habilidad-natural-cure , :habilidad-poison-point ;
+    :tieneHabilidadOculta :habilidad-technician ;
+    :aprendeMovimiento :mov-energy-ball , :mov-aromatherapy , :mov-sludge-bomb , :mov-shadow-ball ;
+    :psBase 60 ; :ataqueBase 70 ; :defensaBase 65 ; :ataqueEspBase 125 ; :defensaEspBase 105 ; :velocidadBase 90 .
+
+# --- Gastrodon
+:gastrodon a :EspeciePokemon ; :nombre "Gastrodon"@es ; :idNacional 423 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-gastrodon ; :variedadPorDefecto :variedad-gastrodon .
+:variedad-gastrodon a :Variedad ; :nombre "Gastrodon"@es ;
+    :altura "0.9"^^xsd:decimal ; :peso "29.9"^^xsd:decimal ;
+    :esDeTipo :tipo-agua , :tipo-tierra ;
+    :tieneHabilidad :habilidad-sticky-hold , :habilidad-storm-drain ;
+    :tieneHabilidadOculta :habilidad-sand-force ;
+    :aprendeMovimiento :mov-surf , :mov-recover , :mov-scald , :mov-earth-power , :mov-stealth-rock ;
+    :psBase 111 ; :ataqueBase 83 ; :defensaBase 68 ; :ataqueEspBase 92 ; :defensaEspBase 82 ; :velocidadBase 39 .
+
+# --- Lucario
+:lucario a :EspeciePokemon ; :nombre "Lucario"@es ; :idNacional 448 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-lucario ; :variedadPorDefecto :variedad-lucario .
+:variedad-lucario a :Variedad ; :nombre "Lucario"@es ;
+    :altura "1.2"^^xsd:decimal ; :peso "54.0"^^xsd:decimal ;
+    :esDeTipo :tipo-lucha , :tipo-acero ;
+    :tieneHabilidad :habilidad-steadfast , :habilidad-inner-focus ;
+    :tieneHabilidadOculta :habilidad-justified ;
+    :aprendeMovimiento :mov-aura-sphere , :mov-close-combat , :mov-extreme-speed , :mov-crunch , :mov-swords-dance ;
+    :psBase 70 ; :ataqueBase 110 ; :defensaBase 70 ; :ataqueEspBase 115 ; :defensaEspBase 70 ; :velocidadBase 90 .
+
+# --- Garchomp
+:garchomp a :EspeciePokemon ; :nombre "Garchomp"@es ; :idNacional 445 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-garchomp ; :variedadPorDefecto :variedad-garchomp .
+:variedad-garchomp a :Variedad ; :nombre "Garchomp"@es ;
+    :altura "1.9"^^xsd:decimal ; :peso "95.0"^^xsd:decimal ;
+    :esDeTipo :tipo-dragon , :tipo-tierra ;
+    :tieneHabilidad :habilidad-sand-veil ;
+    :tieneHabilidadOculta :habilidad-rough-skin ;
+    :aprendeMovimiento :mov-earthquake , :mov-dragon-pulse , :mov-outrage , :mov-swords-dance , :mov-stealth-rock ;
+    :psBase 108 ; :ataqueBase 130 ; :defensaBase 95 ; :ataqueEspBase 80 ; :defensaEspBase 85 ; :velocidadBase 102 .
+
+# --- Togekiss
+:togekiss a :EspeciePokemon ; :nombre "Togekiss"@es ; :idNacional 468 ;
+    :esLegendaria false ; :esMitica false ; :esBebe false ;
+    :debutaEn :generacion-4 ; :apareceEn :region-sinnoh ;
+    :tieneVariedad :variedad-togekiss ; :variedadPorDefecto :variedad-togekiss .
+:variedad-togekiss a :Variedad ; :nombre "Togekiss"@es ;
+    :altura "1.5"^^xsd:decimal ; :peso "38.0"^^xsd:decimal ;
+    :esDeTipo :tipo-hada , :tipo-volador ;
+    :tieneHabilidad :habilidad-hustle , :habilidad-serene-grace ;
+    :tieneHabilidadOculta :habilidad-super-luck ;
+    :aprendeMovimiento :mov-roost , :mov-air-slash , :mov-dazzling-gleam , :mov-thunder-wave ;
+    :psBase 85 ; :ataqueBase 50 ; :defensaBase 95 ; :ataqueEspBase 120 ; :defensaEspBase 115 ; :velocidadBase 80 .
+
+
+###################################################################
+# 8. EVOLUCIONES REIFICADAS (nodos :Evolucion; :evolucionaA se deduce)
+###################################################################
+
+:evolucion-magikarp-gyarados a :Evolucion ; :desde :magikarp ; :hacia :gyarados ; :disparador :disparador-level-up ; :nivelMinimo 20 .
+:evolucion-charmander-charmeleon a :Evolucion ; :desde :charmander ; :hacia :charmeleon ; :disparador :disparador-level-up ; :nivelMinimo 16 .
+:evolucion-charmeleon-charizard a :Evolucion ; :desde :charmeleon ; :hacia :charizard ; :disparador :disparador-level-up ; :nivelMinimo 36 .
+:evolucion-piplup-prinplup a :Evolucion ; :desde :piplup ; :hacia :prinplup ; :disparador :disparador-level-up ; :nivelMinimo 16 .
+:evolucion-prinplup-empoleon a :Evolucion ; :desde :prinplup ; :hacia :empoleon ; :disparador :disparador-level-up ; :nivelMinimo 36 .

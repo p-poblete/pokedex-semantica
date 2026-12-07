@@ -1,0 +1,61 @@
+@prefix :        <http://ejemplo.org/pokedex#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix dbr:     <http://dbpedia.org/resource/> .
+
+# Alineación de la ontología Pokémon con schema.org (grafo/ontologia junto a pokedex.owl).
+# No se usa owl:imports: ambos archivos se cargan juntos en el mismo grafo.
+<http://ejemplo.org/pokedex-alineamiento> a owl:Ontology ;
+    owl:versionInfo "2.0" ;
+    rdfs:label "Alineamiento de la ontología Pokémon con schema.org y DBpedia"@es .
+
+# Declaraciones mínimas de los términos externos (mantienen el archivo en OWL 2 DL).
+schema:name        a owl:DatatypeProperty .
+schema:description a owl:DatatypeProperty .
+schema:height      a owl:DatatypeProperty .
+schema:weight      a owl:DatatypeProperty .
+schema:member      a owl:ObjectProperty .
+schema:Person      a owl:Class .
+schema:Place       a owl:Class .
+schema:Collection  a owl:Class .
+
+###################################################################
+# 1. PROPIEDADES EQUIVALENTES (owl:equivalentProperty)
+###################################################################
+# Misma función semántica, expresada en nuestra convención de unidades.
+:nombre       owl:equivalentProperty schema:name .         # rótulo principal
+:descripcion  owl:equivalentProperty schema:description .  # resumen legible
+:altura       owl:equivalentProperty schema:height .       # metros
+:peso         owl:equivalentProperty schema:weight .       # kilogramos
+
+###################################################################
+# 2. CLASES (rdfs:subClassOf DELIBERADO, no equivalencia)
+#    La inclusión es estricta: schema:Person también cubre personas
+#    reales y de otros dominios; schema:Place, cualquier lugar, y
+#    schema:Collection, cualquier colección. Declarar equivalencia
+#    inventaría una identidad que no existe.
+###################################################################
+:Entrenador  rdfs:subClassOf schema:Person .
+:Region      rdfs:subClassOf schema:Place .
+:Equipo      rdfs:subClassOf schema:Collection .   # un equipo es una colección de miembros
+
+###################################################################
+# 3. ENLACES DE IDENTIDAD A DBPEDIA (owl:sameAs)
+#    Los individuos modelan ESPECIES (no ejemplares): DBpedia describe
+#    el mismo referente. Comprobado el 2026-12-06 con SPARQL ASK
+#    (dbpedia.org/sparql) que cada recurso existe y tiene tipo.
+#    Los enlaces a Wikidata los añade el ETL (corte 2).
+###################################################################
+:charizard owl:sameAs dbr:Charizard .
+:garchomp  owl:sameAs dbr:Garchomp .
+:lucario   owl:sameAs dbr:Lucario .
+
+###################################################################
+# 4. ENLACES A POKEAPI (rdfs:seeAlso)
+#    Son documentos JSON de la API REST, no la entidad: no son sameAs.
+###################################################################
+:magikarp rdfs:seeAlso <https://pokeapi.co/api/v2/pokemon-species/129/> .
+:gyarados rdfs:seeAlso <https://pokeapi.co/api/v2/pokemon-species/130/> .

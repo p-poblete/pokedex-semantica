@@ -1,0 +1,38 @@
+services:
+  fuseki:
+    build: ./fuseki
+    restart: unless-stopped
+    volumes:
+      - fuseki-data:/fuseki-base/databases   # TDB2 persistente (incluye equipos de usuario)
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:3030/$$/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    # Sin "ports": el 3030 solo es accesible dentro de la red de Docker.
+
+  cargador:
+    build: ./scripts
+    depends_on:
+      fuseki:
+        condition: service_healthy
+    volumes:
+      - ./:/app:ro
+    environment:
+      FUSEKI_URL: http://fuseki:3030/pokedex
+    command: ["python", "scripts/cargar.py"]
+    restart: "no"
+
+  # Perfil dev: publica Fuseki solo en 127.0.0.1:3030 mediante un proxy TCP.
+  fuseki-dev:
+    profiles: ["dev"]
+    image: alpine/socat:1.8.0.3
+    command: ["TCP-LISTEN:3030,fork,reuseaddr", "TCP:fuseki:3030"]
+    ports:
+      - "127.0.0.1:3030:3030"
+    depends_on:
+      fuseki:
+        condition: service_healthy
+
+volumes:
+  fuseki-data:

@@ -1,0 +1,2047 @@
+@prefix : <http://ejemplo.org/pokedex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+:abomasnow owl:sameAs <http://www.wikidata.org/entity/Q2554742> .
+
+:abra owl:sameAs <http://www.wikidata.org/entity/Q11268253> .
+
+:absol owl:sameAs <http://www.wikidata.org/entity/Q2312330> .
+
+:accelgor owl:sameAs <http://www.wikidata.org/entity/Q3604071> .
+
+:aegislash owl:sameAs <http://www.wikidata.org/entity/Q16524649> .
+
+:aerodactyl owl:sameAs <http://www.wikidata.org/entity/Q1376918> .
+
+:aggron owl:sameAs <http://www.wikidata.org/entity/Q2738591> .
+
+:aipom owl:sameAs <http://www.wikidata.org/entity/Q2487582> .
+
+:alakazam owl:sameAs <http://www.wikidata.org/entity/Q2069801> .
+
+:alcremie owl:sameAs <http://www.wikidata.org/entity/Q66309869> .
+
+:alomomola owl:sameAs <http://www.wikidata.org/entity/Q3612877> .
+
+:altaria owl:sameAs <http://www.wikidata.org/entity/Q2345405> .
+
+:amaura owl:sameAs <http://www.wikidata.org/entity/Q16525794> .
+
+:ambipom owl:sameAs <http://www.wikidata.org/entity/Q2707210> .
+
+:amoonguss owl:sameAs <http://www.wikidata.org/entity/Q3614506> .
+
+:ampharos owl:sameAs <http://www.wikidata.org/entity/Q2739040> .
+
+:annihilape owl:sameAs <http://www.wikidata.org/entity/Q116699141> .
+
+:anorith owl:sameAs <http://www.wikidata.org/entity/Q2739260> .
+
+:appletun owl:sameAs <http://www.wikidata.org/entity/Q78595149> .
+
+:applin owl:sameAs <http://www.wikidata.org/entity/Q78595086> .
+
+:araquanid owl:sameAs <http://www.wikidata.org/entity/Q27896593> .
+
+:arbok owl:sameAs <http://www.wikidata.org/entity/Q1289969> .
+
+:arboliva owl:sameAs <http://www.wikidata.org/entity/Q116698541> .
+
+:arcanine owl:sameAs <http://www.wikidata.org/entity/Q2486279> .
+
+:arceus owl:sameAs <http://www.wikidata.org/entity/Q1334381> .
+
+:archaludon owl:sameAs <http://www.wikidata.org/entity/Q121303274> .
+
+:archen owl:sameAs <http://www.wikidata.org/entity/Q3621482> .
+
+:archeops owl:sameAs <http://www.wikidata.org/entity/Q3621495> .
+
+:arctibax owl:sameAs <http://www.wikidata.org/entity/Q116699175> .
+
+:arctovish owl:sameAs <http://www.wikidata.org/entity/Q76878468> .
+
+:arctozolt owl:sameAs <http://www.wikidata.org/entity/Q78469848> .
+
+:ariados owl:sameAs <http://www.wikidata.org/entity/Q1062028> .
+
+:armaldo owl:sameAs <http://www.wikidata.org/entity/Q2250891> .
+
+:armarouge owl:sameAs <http://www.wikidata.org/entity/Q113883079> .
+
+:aromatisse owl:sameAs <http://www.wikidata.org/entity/Q16528660> .
+
+:aron owl:sameAs <http://www.wikidata.org/entity/Q2738589> .
+
+:arrokuda owl:sameAs <http://www.wikidata.org/entity/Q79271515> .
+
+:articuno owl:sameAs <http://www.wikidata.org/entity/Q2070430> .
+
+:audino owl:sameAs <http://www.wikidata.org/entity/Q3629484> .
+
+:aurorus owl:sameAs <http://www.wikidata.org/entity/Q17622057> .
+
+:avalugg owl:sameAs <http://www.wikidata.org/entity/Q16530193> .
+
+:axew owl:sameAs <http://www.wikidata.org/entity/Q3631335> .
+
+:azelf owl:sameAs <http://www.wikidata.org/entity/Q2312250> .
+
+:azumarill owl:sameAs <http://www.wikidata.org/entity/Q2705265> .
+
+:azurill owl:sameAs <http://www.wikidata.org/entity/Q2739480> .
+
+:bagon owl:sameAs <http://www.wikidata.org/entity/Q2641725> .
+
+:baltoy owl:sameAs <http://www.wikidata.org/entity/Q2739401> .
+
+:banette owl:sameAs <http://www.wikidata.org/entity/Q2720334> .
+
+:barbaracle owl:sameAs <http://www.wikidata.org/entity/Q16531090> .
+
+:barboach owl:sameAs <http://www.wikidata.org/entity/Q2254297> .
+
+:barraskewda owl:sameAs <http://www.wikidata.org/entity/Q79271821> .
+
+:basculegion owl:sameAs <http://www.wikidata.org/entity/Q108150859> .
+
+:basculin owl:sameAs <http://www.wikidata.org/entity/Q3635531> .
+
+:bastiodon owl:sameAs <http://www.wikidata.org/entity/Q2631167> .
+
+:baxcalibur owl:sameAs <http://www.wikidata.org/entity/Q116699177> .
+
+:bayleef owl:sameAs <http://www.wikidata.org/entity/Q2489048> .
+
+:beartic owl:sameAs <http://www.wikidata.org/entity/Q3637177> .
+
+:beautifly owl:sameAs <http://www.wikidata.org/entity/Q2632215> .
+
+:beedrill owl:sameAs <http://www.wikidata.org/entity/Q2014761> .
+
+:beheeyem owl:sameAs <http://www.wikidata.org/entity/Q3637473> .
+
+:beldum owl:sameAs <http://www.wikidata.org/entity/Q2639444> .
+
+:bellibolt owl:sameAs <http://www.wikidata.org/entity/Q114664519> .
+
+:bellossom owl:sameAs <http://www.wikidata.org/entity/Q2706532> .
+
+:bellsprout owl:sameAs <http://www.wikidata.org/entity/Q2362097> .
+
+:bergmite owl:sameAs <http://www.wikidata.org/entity/Q16532081> .
+
+:bewear owl:sameAs <http://www.wikidata.org/entity/Q25918173> .
+
+:bibarel owl:sameAs <http://www.wikidata.org/entity/Q1404514> .
+
+:bidoof owl:sameAs <http://www.wikidata.org/entity/Q2573412> .
+
+:binacle owl:sameAs <http://www.wikidata.org/entity/Q16532642> .
+
+:bisharp owl:sameAs <http://www.wikidata.org/entity/Q3640423> .
+
+:blacephalon owl:sameAs <http://www.wikidata.org/entity/Q41791949> .
+
+:blastoise owl:sameAs <http://www.wikidata.org/entity/Q1752154> .
+
+:blaziken owl:sameAs <http://www.wikidata.org/entity/Q2345747> .
+
+:blipbug owl:sameAs <http://www.wikidata.org/entity/Q76329664> .
+
+:blissey owl:sameAs <http://www.wikidata.org/entity/Q2632558> .
+
+:blitzle owl:sameAs <http://www.wikidata.org/entity/Q3640972> .
+
+:boldore owl:sameAs <http://www.wikidata.org/entity/Q9300720> .
+
+:boltund owl:sameAs <http://www.wikidata.org/entity/Q76878474> .
+
+:bombirdier owl:sameAs <http://www.wikidata.org/entity/Q116698651> .
+
+:bonsly owl:sameAs <http://www.wikidata.org/entity/Q2739251> .
+
+:bouffalant owl:sameAs <http://www.wikidata.org/entity/Q3643136> .
+
+:bounsweet owl:sameAs <http://www.wikidata.org/entity/Q25933052> .
+
+:braixen owl:sameAs <http://www.wikidata.org/entity/Q16166749> .
+
+:brambleghast owl:sameAs <http://www.wikidata.org/entity/Q116698590> .
+
+:bramblin owl:sameAs <http://www.wikidata.org/entity/Q116698587> .
+
+:braviary owl:sameAs <http://www.wikidata.org/entity/Q3643950> .
+
+:breloom owl:sameAs <http://www.wikidata.org/entity/Q2721198> .
+
+:brionne owl:sameAs <http://www.wikidata.org/entity/Q27095698> .
+
+:bronzong owl:sameAs <http://www.wikidata.org/entity/Q2573464> .
+
+:bronzor owl:sameAs <http://www.wikidata.org/entity/Q2573347> .
+
+:brute-bonnet owl:sameAs <http://www.wikidata.org/entity/Q116699154> .
+
+:bruxish owl:sameAs <http://www.wikidata.org/entity/Q25336679> .
+
+:budew owl:sameAs <http://www.wikidata.org/entity/Q2479491> .
+
+:buizel owl:sameAs <http://www.wikidata.org/entity/Q2054005> .
+
+:bulbasaur owl:sameAs <http://www.wikidata.org/entity/Q847571> .
+
+:buneary owl:sameAs <http://www.wikidata.org/entity/Q2485700> .
+
+:bunnelby owl:sameAs <http://www.wikidata.org/entity/Q17589192> .
+
+:burmy owl:sameAs <http://www.wikidata.org/entity/Q2720866> .
+
+:butterfree owl:sameAs <http://www.wikidata.org/entity/Q1252891> .
+
+:buzzwole owl:sameAs <http://www.wikidata.org/entity/Q26898013> .
+
+:cacnea owl:sameAs <http://www.wikidata.org/entity/Q11078354> .
+
+:cacturne owl:sameAs <http://www.wikidata.org/entity/Q2706423> .
+
+:calyrex owl:sameAs <http://www.wikidata.org/entity/Q88602754> .
+
+:camerupt owl:sameAs <http://www.wikidata.org/entity/Q2251292> .
+
+:capsakid owl:sameAs <http://www.wikidata.org/entity/Q116698598> .
+
+:carbink owl:sameAs <http://www.wikidata.org/entity/Q16536668> .
+
+:carkol owl:sameAs <http://www.wikidata.org/entity/Q76878475> .
+
+:carnivine owl:sameAs <http://www.wikidata.org/entity/Q2543464> .
+
+:carracosta owl:sameAs <http://www.wikidata.org/entity/Q3660691> .
+
+:carvanha owl:sameAs <http://www.wikidata.org/entity/Q2739427> .
+
+:cascoon owl:sameAs <http://www.wikidata.org/entity/Q2738491> .
+
+:castform owl:sameAs <http://www.wikidata.org/entity/Q2252028> .
+
+:caterpie owl:sameAs <http://www.wikidata.org/entity/Q1651039> .
+
+:celebi owl:sameAs <http://www.wikidata.org/entity/Q82598> .
+
+:celesteela owl:sameAs <http://www.wikidata.org/entity/Q27896982> .
+
+:centiskorch owl:sameAs <http://www.wikidata.org/entity/Q79335562> .
+
+:ceruledge owl:sameAs <http://www.wikidata.org/entity/Q113883139> .
+
+:cetitan owl:sameAs <http://www.wikidata.org/entity/Q113404348> .
+
+:cetoddle owl:sameAs <http://www.wikidata.org/entity/Q116699119> .
+
+:chandelure owl:sameAs <http://www.wikidata.org/entity/Q3666104> .
+
+:chansey owl:sameAs <http://www.wikidata.org/entity/Q2738885> .
+
+:charcadet owl:sameAs <http://www.wikidata.org/entity/Q116698558> .
+
+:charizard owl:sameAs <http://www.wikidata.org/entity/Q844940> .
+
+:charjabug owl:sameAs <http://www.wikidata.org/entity/Q25336687> .
+
+:charmander owl:sameAs <http://www.wikidata.org/entity/Q3178753> .
+
+:charmeleon owl:sameAs <http://www.wikidata.org/entity/Q1637365> .
+
+:chatot owl:sameAs <http://www.wikidata.org/entity/Q284239> .
+
+:cherrim owl:sameAs <http://www.wikidata.org/entity/Q2517453> .
+
+:cherubi owl:sameAs <http://www.wikidata.org/entity/Q2554698> .
+
+:chesnaught owl:sameAs <http://www.wikidata.org/entity/Q16539557> .
+
+:chespin owl:sameAs <http://www.wikidata.org/entity/Q12478616> .
+
+:chewtle owl:sameAs <http://www.wikidata.org/entity/Q76878477> .
+
+:chi-yu owl:sameAs <http://www.wikidata.org/entity/Q116699192> .
+
+:chien-pao owl:sameAs <http://www.wikidata.org/entity/Q116699188> .
+
+:chikorita owl:sameAs <http://www.wikidata.org/entity/Q1260580> .
+
+:chimchar owl:sameAs <http://www.wikidata.org/entity/Q1196448> .
+
+:chimecho owl:sameAs <http://www.wikidata.org/entity/Q1028721> .
+
+:chinchou owl:sameAs <http://www.wikidata.org/entity/Q2739442> .
+
+:chingling owl:sameAs <http://www.wikidata.org/entity/Q2646868> .
+
+:cinccino owl:sameAs <http://www.wikidata.org/entity/Q3677003> .
+
+:cinderace owl:sameAs <http://www.wikidata.org/entity/Q75385341> .
+
+:clamperl owl:sameAs <http://www.wikidata.org/entity/Q2739243> .
+
+:clauncher owl:sameAs <http://www.wikidata.org/entity/Q16542339> .
+
+:clawitzer owl:sameAs <http://www.wikidata.org/entity/Q16542347> .
+
+:claydol owl:sameAs <http://www.wikidata.org/entity/Q2250912> .
+
+:clefable owl:sameAs <http://www.wikidata.org/entity/Q2643423> .
+
+:clefairy owl:sameAs <http://www.wikidata.org/entity/Q1307681> .
+
+:cleffa owl:sameAs <http://www.wikidata.org/entity/Q2625943> .
+
+:clobbopus owl:sameAs <http://www.wikidata.org/entity/Q79336273> .
+
+:clodsire owl:sameAs <http://www.wikidata.org/entity/Q115731520> .
+
+:cloyster owl:sameAs <http://www.wikidata.org/entity/Q2363270> .
+
+:coalossal owl:sameAs <http://www.wikidata.org/entity/Q76878479> .
+
+:cobalion owl:sameAs <http://www.wikidata.org/entity/Q3681851> .
+
+:cofagrigus owl:sameAs <http://www.wikidata.org/entity/Q3682290> .
+
+:combee owl:sameAs <http://www.wikidata.org/entity/Q2291147> .
+
+:combusken owl:sameAs <http://www.wikidata.org/entity/Q2293464> .
+
+:comfey owl:sameAs <http://www.wikidata.org/entity/Q25933050> .
+
+:conkeldurr owl:sameAs <http://www.wikidata.org/entity/Q3687010> .
+
+:copperajah owl:sameAs <http://www.wikidata.org/entity/Q78546333> .
+
+:corphish owl:sameAs <http://www.wikidata.org/entity/Q2641246> .
+
+:corsola owl:sameAs <http://www.wikidata.org/entity/Q2708006> .
+
+:corviknight owl:sameAs <http://www.wikidata.org/entity/Q64438489> .
+
+:corvisquire owl:sameAs <http://www.wikidata.org/entity/Q76411762> .
+
+:cosmoem owl:sameAs <http://www.wikidata.org/entity/Q27896866> .
+
+:cosmog owl:sameAs <http://www.wikidata.org/entity/Q27642651> .
+
+:cottonee owl:sameAs <http://www.wikidata.org/entity/Q3695983> .
+
+:crabominable owl:sameAs <http://www.wikidata.org/entity/Q27896770> .
+
+:crabrawler owl:sameAs <http://www.wikidata.org/entity/Q26402496> .
+
+:cradily owl:sameAs <http://www.wikidata.org/entity/Q2738278> .
+
+:cramorant owl:sameAs <http://www.wikidata.org/entity/Q71178738> .
+
+:cranidos owl:sameAs <http://www.wikidata.org/entity/Q2486025> .
+
+:crawdaunt owl:sameAs <http://www.wikidata.org/entity/Q2250440> .
+
+:cresselia owl:sameAs <http://www.wikidata.org/entity/Q2485649> .
+
+:croagunk owl:sameAs <http://www.wikidata.org/entity/Q2707239> .
+
+:crobat owl:sameAs <http://www.wikidata.org/entity/Q2481075> .
+
+:crocalor owl:sameAs <http://www.wikidata.org/entity/Q116698501> .
+
+:croconaw owl:sameAs <http://www.wikidata.org/entity/Q2347124> .
+
+:crustle owl:sameAs <http://www.wikidata.org/entity/Q3698795> .
+
+:cryogonal owl:sameAs <http://www.wikidata.org/entity/Q3698823> .
+
+:cubchoo owl:sameAs <http://www.wikidata.org/entity/Q3699045> .
+
+:cubone owl:sameAs <http://www.wikidata.org/entity/Q2738893> .
+
+:cufant owl:sameAs <http://www.wikidata.org/entity/Q78546911> .
+
+:cursola owl:sameAs <http://www.wikidata.org/entity/Q79233743> .
+
+:cutiefly owl:sameAs <http://www.wikidata.org/entity/Q25336684> .
+
+:cyclizar owl:sameAs <http://www.wikidata.org/entity/Q113577830> .
+
+:cyndaquil owl:sameAs <http://www.wikidata.org/entity/Q1274650> .
+
+:dachsbun owl:sameAs <http://www.wikidata.org/entity/Q116698535> .
+
+:darkrai owl:sameAs <http://www.wikidata.org/entity/Q1332938> .
+
+:darmanitan owl:sameAs <http://www.wikidata.org/entity/Q3702793> .
+
+:dartrix owl:sameAs <http://www.wikidata.org/entity/Q27095670> .
+
+:darumaka owl:sameAs <http://www.wikidata.org/entity/Q3702860> .
+
+:decidueye owl:sameAs <http://www.wikidata.org/entity/Q27642392> .
+
+:dedenne owl:sameAs <http://www.wikidata.org/entity/Q16549046> .
+
+:deerling owl:sameAs <http://www.wikidata.org/entity/Q3704689> .
+
+:deino owl:sameAs <http://www.wikidata.org/entity/Q3704808> .
+
+:delcatty owl:sameAs <http://www.wikidata.org/entity/Q2705145> .
+
+:delibird owl:sameAs <http://www.wikidata.org/entity/Q2721181> .
+
+:delphox owl:sameAs <http://www.wikidata.org/entity/Q16170122> .
+
+:deoxys owl:sameAs <http://www.wikidata.org/entity/Q1149851> .
+
+:dewgong owl:sameAs <http://www.wikidata.org/entity/Q2337491> .
+
+:dewott owl:sameAs <http://www.wikidata.org/entity/Q3706351> .
+
+:dewpider owl:sameAs <http://www.wikidata.org/entity/Q27896619> .
+
+:dhelmise owl:sameAs <http://www.wikidata.org/entity/Q27915720> .
+
+:dialga owl:sameAs <http://www.wikidata.org/entity/Q1191156> .
+
+:diancie owl:sameAs <http://www.wikidata.org/entity/Q16549476> .
+
+:diggersby owl:sameAs <http://www.wikidata.org/entity/Q16549683> .
+
+:diglett owl:sameAs <http://www.wikidata.org/entity/Q2084464> .
+
+:dipplin owl:sameAs <http://www.wikidata.org/entity/Q121303237> .
+
+:ditto owl:sameAs <http://www.wikidata.org/entity/Q3362536> .
+
+:dodrio owl:sameAs <http://www.wikidata.org/entity/Q2739048> .
+
+:doduo owl:sameAs <http://www.wikidata.org/entity/Q2487549> .
+
+:dolliv owl:sameAs <http://www.wikidata.org/entity/Q116698538> .
+
+:dondozo owl:sameAs <http://www.wikidata.org/entity/Q115977954> .
+
+:donphan owl:sameAs <http://www.wikidata.org/entity/Q2705992> .
+
+:dottler owl:sameAs <http://www.wikidata.org/entity/Q76878491> .
+
+:doublade owl:sameAs <http://www.wikidata.org/entity/Q16550600> .
+
+:dracovish owl:sameAs <http://www.wikidata.org/entity/Q78446483> .
+
+:dracozolt owl:sameAs <http://www.wikidata.org/entity/Q78544696> .
+
+:dragalge owl:sameAs <http://www.wikidata.org/entity/Q16550650> .
+
+:dragapult owl:sameAs <http://www.wikidata.org/entity/Q78443116> .
+
+:dragonair owl:sameAs <http://www.wikidata.org/entity/Q2331169> .
+
+:dragonite owl:sameAs <http://www.wikidata.org/entity/Q1191234> .
+
+:drakloak owl:sameAs <http://www.wikidata.org/entity/Q78194266> .
+
+:drampa owl:sameAs <http://www.wikidata.org/entity/Q25403239> .
+
+:drapion owl:sameAs <http://www.wikidata.org/entity/Q2573809> .
+
+:dratini owl:sameAs <http://www.wikidata.org/entity/Q2312176> .
+
+:drednaw owl:sameAs <http://www.wikidata.org/entity/Q64514440> .
+
+:dreepy owl:sameAs <http://www.wikidata.org/entity/Q76878498> .
+
+:drifblim owl:sameAs <http://www.wikidata.org/entity/Q1404485> .
+
+:drifloon owl:sameAs <http://www.wikidata.org/entity/Q1404500> .
+
+:drilbur owl:sameAs <http://www.wikidata.org/entity/Q3715361> .
+
+:drizzile owl:sameAs <http://www.wikidata.org/entity/Q75384466> .
+
+:drowzee owl:sameAs <http://www.wikidata.org/entity/Q3715485> .
+
+:druddigon owl:sameAs <http://www.wikidata.org/entity/Q3715489> .
+
+:dubwool owl:sameAs <http://www.wikidata.org/entity/Q76878515> .
+
+:ducklett owl:sameAs <http://www.wikidata.org/entity/Q3715911> .
+
+:dudunsparce owl:sameAs <http://www.wikidata.org/entity/Q116699145> .
+
+:dugtrio owl:sameAs <http://www.wikidata.org/entity/Q2632419> .
+
+:dunsparce owl:sameAs <http://www.wikidata.org/entity/Q2720920> .
+
+:duosion owl:sameAs <http://www.wikidata.org/entity/Q3716428> .
+
+:duraludon owl:sameAs <http://www.wikidata.org/entity/Q66357280> .
+
+:durant owl:sameAs <http://www.wikidata.org/entity/Q9300114> .
+
+:dusclops owl:sameAs <http://www.wikidata.org/entity/Q2631253> .
+
+:dusknoir owl:sameAs <http://www.wikidata.org/entity/Q2273390> .
+
+:duskull owl:sameAs <http://www.wikidata.org/entity/Q2251305> .
+
+:dustox owl:sameAs <http://www.wikidata.org/entity/Q2251165> .
+
+:dwebble owl:sameAs <http://www.wikidata.org/entity/Q3716819> .
+
+:eelektrik owl:sameAs <http://www.wikidata.org/entity/Q3720111> .
+
+:eelektross owl:sameAs <http://www.wikidata.org/entity/Q3720112> .
+
+:eevee owl:sameAs <http://www.wikidata.org/entity/Q1263559> .
+
+:eiscue owl:sameAs <http://www.wikidata.org/entity/Q78548464> .
+
+:ekans owl:sameAs <http://www.wikidata.org/entity/Q1266064> .
+
+:eldegoss owl:sameAs <http://www.wikidata.org/entity/Q76878557> .
+
+:electabuzz owl:sameAs <http://www.wikidata.org/entity/Q2481085> .
+
+:electivire owl:sameAs <http://www.wikidata.org/entity/Q2291749> .
+
+:electrike owl:sameAs <http://www.wikidata.org/entity/Q2739566> .
+
+:electrode owl:sameAs <http://www.wikidata.org/entity/Q2704989> .
+
+:elekid owl:sameAs <http://www.wikidata.org/entity/Q2739453> .
+
+:elgyem owl:sameAs <http://www.wikidata.org/entity/Q3722882> .
+
+:emboar owl:sameAs <http://www.wikidata.org/entity/Q3724076> .
+
+:emolga owl:sameAs <http://www.wikidata.org/entity/Q3724751> .
+
+:empoleon owl:sameAs <http://www.wikidata.org/entity/Q2479496> .
+
+:enamorus owl:sameAs <http://www.wikidata.org/entity/Q110879767> .
+
+:entei owl:sameAs <http://www.wikidata.org/entity/Q1261997> .
+
+:escavalier owl:sameAs <http://www.wikidata.org/entity/Q3732829> .
+
+:espathra owl:sameAs <http://www.wikidata.org/entity/Q116698614> .
+
+:espeon owl:sameAs <http://www.wikidata.org/entity/Q199502> .
+
+:espurr owl:sameAs <http://www.wikidata.org/entity/Q16554490> .
+
+:eternatus owl:sameAs <http://www.wikidata.org/entity/Q78444438> .
+
+:excadrill owl:sameAs <http://www.wikidata.org/entity/Q3735894> .
+
+:exeggcute owl:sameAs <http://www.wikidata.org/entity/Q2488669> .
+
+:exeggutor owl:sameAs <http://www.wikidata.org/entity/Q10423175> .
+
+:exploud owl:sameAs <http://www.wikidata.org/entity/Q2704911> .
+
+:falinks owl:sameAs <http://www.wikidata.org/entity/Q76878577> .
+
+:farfetchd owl:sameAs <http://www.wikidata.org/entity/Q2706297> .
+
+:farigiraf owl:sameAs <http://www.wikidata.org/entity/Q114452053> .
+
+:fearow owl:sameAs <http://www.wikidata.org/entity/Q2087817> .
+
+:feebas owl:sameAs <http://www.wikidata.org/entity/Q2639502> .
+
+:fennekin owl:sameAs <http://www.wikidata.org/entity/Q12482861> .
+
+:feraligatr owl:sameAs <http://www.wikidata.org/entity/Q2345769> .
+
+:ferroseed owl:sameAs <http://www.wikidata.org/entity/Q3743267> .
+
+:ferrothorn owl:sameAs <http://www.wikidata.org/entity/Q3743274> .
+
+:fezandipiti owl:sameAs <http://www.wikidata.org/entity/Q121303293> .
+
+:fidough owl:sameAs <http://www.wikidata.org/entity/Q113404503> .
+
+:finizen owl:sameAs <http://www.wikidata.org/entity/Q116698731> .
+
+:finneon owl:sameAs <http://www.wikidata.org/entity/Q2573495> .
+
+:flaaffy owl:sameAs <http://www.wikidata.org/entity/Q2251328> .
+
+:flabebe owl:sameAs <http://www.wikidata.org/entity/Q16556244> .
+
+:flamigo owl:sameAs <http://www.wikidata.org/entity/Q116699117> .
+
+:flapple owl:sameAs <http://www.wikidata.org/entity/Q78595114> .
+
+:flareon owl:sameAs <http://www.wikidata.org/entity/Q1294354> .
+
+:fletchinder owl:sameAs <http://www.wikidata.org/entity/Q16556291> .
+
+:fletchling owl:sameAs <http://www.wikidata.org/entity/Q13580502> .
+
+:flittle owl:sameAs <http://www.wikidata.org/entity/Q116698610> .
+
+:floatzel owl:sameAs <http://www.wikidata.org/entity/Q2629957> .
+
+:floette owl:sameAs <http://www.wikidata.org/entity/Q16556294> .
+
+:floragato owl:sameAs <http://www.wikidata.org/entity/Q116698483> .
+
+:florges owl:sameAs <http://www.wikidata.org/entity/Q16556309> .
+
+:flutter-mane owl:sameAs <http://www.wikidata.org/entity/Q116699155> .
+
+:flygon owl:sameAs <http://www.wikidata.org/entity/Q1193213> .
+
+:fomantis owl:sameAs <http://www.wikidata.org/entity/Q26206551> .
+
+:foongus owl:sameAs <http://www.wikidata.org/entity/Q3747541> .
+
+:forretress owl:sameAs <http://www.wikidata.org/entity/Q1062055> .
+
+:fraxure owl:sameAs <http://www.wikidata.org/entity/Q3752506> .
+
+:frigibax owl:sameAs <http://www.wikidata.org/entity/Q116699174> .
+
+:frillish owl:sameAs <http://www.wikidata.org/entity/Q3753329> .
+
+:froakie owl:sameAs <http://www.wikidata.org/entity/Q12483127> .
+
+:frogadier owl:sameAs <http://www.wikidata.org/entity/Q16557758> .
+
+:froslass owl:sameAs <http://www.wikidata.org/entity/Q2541368> .
+
+:frosmoth owl:sameAs <http://www.wikidata.org/entity/Q76878600> .
+
+:fuecoco owl:sameAs <http://www.wikidata.org/entity/Q111033346> .
+
+:furfrou owl:sameAs <http://www.wikidata.org/entity/Q16557928> .
+
+:furret owl:sameAs <http://www.wikidata.org/entity/Q2633084> .
+
+:gabite owl:sameAs <http://www.wikidata.org/entity/Q2554679> .
+
+:gallade owl:sameAs <http://www.wikidata.org/entity/Q2719312> .
+
+:galvantula owl:sameAs <http://www.wikidata.org/entity/Q3757879> .
+
+:garbodor owl:sameAs <http://www.wikidata.org/entity/Q3758187> .
+
+:garchomp owl:sameAs <http://www.wikidata.org/entity/Q1074576> .
+
+:gardevoir owl:sameAs <http://www.wikidata.org/entity/Q2344718> .
+
+:garganacl owl:sameAs <http://www.wikidata.org/entity/Q116698555> .
+
+:gastly owl:sameAs <http://www.wikidata.org/entity/Q2312388> .
+
+:gastrodon owl:sameAs <http://www.wikidata.org/entity/Q2311762> .
+
+:genesect owl:sameAs <http://www.wikidata.org/entity/Q2699291> .
+
+:gengar owl:sameAs <http://www.wikidata.org/entity/Q2250743> .
+
+:geodude owl:sameAs <http://www.wikidata.org/entity/Q2366194> .
+
+:gholdengo owl:sameAs <http://www.wikidata.org/entity/Q115731517> .
+
+:gible owl:sameAs <http://www.wikidata.org/entity/Q2554661> .
+
+:gigalith owl:sameAs <http://www.wikidata.org/entity/Q3764051> .
+
+:gimmighoul owl:sameAs <http://www.wikidata.org/entity/Q115117784> .
+
+:girafarig owl:sameAs <http://www.wikidata.org/entity/Q2708029> .
+
+:giratina owl:sameAs <http://www.wikidata.org/entity/Q1377505> .
+
+:glaceon owl:sameAs <http://www.wikidata.org/entity/Q2089880> .
+
+:glalie owl:sameAs <http://www.wikidata.org/entity/Q2705393> .
+
+:glameow owl:sameAs <http://www.wikidata.org/entity/Q2720845> .
+
+:glastrier owl:sameAs <http://www.wikidata.org/entity/Q100772614> .
+
+:gligar owl:sameAs <http://www.wikidata.org/entity/Q2487484> .
+
+:glimmet owl:sameAs <http://www.wikidata.org/entity/Q116699031> .
+
+:glimmora owl:sameAs <http://www.wikidata.org/entity/Q116699058> .
+
+:gliscor owl:sameAs <http://www.wikidata.org/entity/Q2712347> .
+
+:gloom owl:sameAs <http://www.wikidata.org/entity/Q2632507> .
+
+:gogoat owl:sameAs <http://www.wikidata.org/entity/Q16561316> .
+
+:golbat owl:sameAs <http://www.wikidata.org/entity/Q2345661> .
+
+:goldeen owl:sameAs <http://www.wikidata.org/entity/Q2486013> .
+
+:golduck owl:sameAs <http://www.wikidata.org/entity/Q2346528> .
+
+:golem owl:sameAs <http://www.wikidata.org/entity/Q2739523> .
+
+:golett owl:sameAs <http://www.wikidata.org/entity/Q3773102> .
+
+:golisopod owl:sameAs <http://www.wikidata.org/entity/Q27897032> .
+
+:golurk owl:sameAs <http://www.wikidata.org/entity/Q3773194> .
+
+:goodra owl:sameAs <http://www.wikidata.org/entity/Q16561438> .
+
+:goomy owl:sameAs <http://www.wikidata.org/entity/Q16561444> .
+
+:gorebyss owl:sameAs <http://www.wikidata.org/entity/Q2251339> .
+
+:gossifleur owl:sameAs <http://www.wikidata.org/entity/Q76878615> .
+
+:gothita owl:sameAs <http://www.wikidata.org/entity/Q3773645> .
+
+:gothitelle owl:sameAs <http://www.wikidata.org/entity/Q3773644> .
+
+:gothorita owl:sameAs <http://www.wikidata.org/entity/Q3773646> .
+
+:gouging-fire owl:sameAs <http://www.wikidata.org/entity/Q123861558> .
+
+:gourgeist owl:sameAs <http://www.wikidata.org/entity/Q16561499> .
+
+:grafaiai owl:sameAs <http://www.wikidata.org/entity/Q113664280> .
+
+:granbull owl:sameAs <http://www.wikidata.org/entity/Q2738841> .
+
+:grapploct owl:sameAs <http://www.wikidata.org/entity/Q79336486> .
+
+:graveler owl:sameAs <http://www.wikidata.org/entity/Q2704704> .
+
+:great-tusk owl:sameAs <http://www.wikidata.org/entity/Q116699150> .
+
+:greavard owl:sameAs <http://www.wikidata.org/entity/Q114863864> .
+
+:greedent owl:sameAs <http://www.wikidata.org/entity/Q76330590> .
+
+:greninja owl:sameAs <http://www.wikidata.org/entity/Q16562007> .
+
+:grimer owl:sameAs <http://www.wikidata.org/entity/Q2363316> .
+
+:grimmsnarl owl:sameAs <http://www.wikidata.org/entity/Q79270144> .
+
+:grookey owl:sameAs <http://www.wikidata.org/entity/Q61905515> .
+
+:grotle owl:sameAs <http://www.wikidata.org/entity/Q2343222> .
+
+:groudon owl:sameAs <http://www.wikidata.org/entity/Q1191422> .
+
+:grovyle owl:sameAs <http://www.wikidata.org/entity/Q2345717> .
+
+:growlithe owl:sameAs <http://www.wikidata.org/entity/Q2312415> .
+
+:grubbin owl:sameAs <http://www.wikidata.org/entity/Q25336697> .
+
+:grumpig owl:sameAs <http://www.wikidata.org/entity/Q1069919> .
+
+:gulpin owl:sameAs <http://www.wikidata.org/entity/Q2739415> .
+
+:gumshoos owl:sameAs <http://www.wikidata.org/entity/Q26206541> .
+
+:gurdurr owl:sameAs <http://www.wikidata.org/entity/Q3779849> .
+
+:guzzlord owl:sameAs <http://www.wikidata.org/entity/Q27862466> .
+
+:gyarados owl:sameAs <http://www.wikidata.org/entity/Q11074074> .
+
+:hakamo-o owl:sameAs <http://www.wikidata.org/entity/Q27299997> .
+
+:happiny owl:sameAs <http://www.wikidata.org/entity/Q2706543> .
+
+:hariyama owl:sameAs <http://www.wikidata.org/entity/Q2250410> .
+
+:hatenna owl:sameAs <http://www.wikidata.org/entity/Q79969153> .
+
+:hatterene owl:sameAs <http://www.wikidata.org/entity/Q79969227> .
+
+:hattrem owl:sameAs <http://www.wikidata.org/entity/Q79969183> .
+
+:haunter owl:sameAs <http://www.wikidata.org/entity/Q2264879> .
+
+:hawlucha owl:sameAs <http://www.wikidata.org/entity/Q16562897> .
+
+:haxorus owl:sameAs <http://www.wikidata.org/entity/Q3783778> .
+
+:heatmor owl:sameAs <http://www.wikidata.org/entity/Q3783998> .
+
+:heatran owl:sameAs <http://www.wikidata.org/entity/Q3784004> .
+
+:heliolisk owl:sameAs <http://www.wikidata.org/entity/Q16563079> .
+
+:helioptile owl:sameAs <http://www.wikidata.org/entity/Q16563082> .
+
+:heracross owl:sameAs <http://www.wikidata.org/entity/Q2330420> .
+
+:herdier owl:sameAs <http://www.wikidata.org/entity/Q3785168> .
+
+:hippopotas owl:sameAs <http://www.wikidata.org/entity/Q2554622> .
+
+:hippowdon owl:sameAs <http://www.wikidata.org/entity/Q2720799> .
+
+:hitmonchan owl:sameAs <http://www.wikidata.org/entity/Q2365078> .
+
+:hitmonlee owl:sameAs <http://www.wikidata.org/entity/Q2345268> .
+
+:hitmontop owl:sameAs <http://www.wikidata.org/entity/Q2738977> .
+
+:ho-oh owl:sameAs <http://www.wikidata.org/entity/Q1211413> .
+
+:honchkrow owl:sameAs <http://www.wikidata.org/entity/Q2630929> .
+
+:honedge owl:sameAs <http://www.wikidata.org/entity/Q16563618> .
+
+:hoopa owl:sameAs <http://www.wikidata.org/entity/Q18826862> .
+
+:hoothoot owl:sameAs <http://www.wikidata.org/entity/Q2641300> .
+
+:hoppip owl:sameAs <http://www.wikidata.org/entity/Q2721298> .
+
+:horsea owl:sameAs <http://www.wikidata.org/entity/Q2485675> .
+
+:houndoom owl:sameAs <http://www.wikidata.org/entity/Q2481122> .
+
+:houndour owl:sameAs <http://www.wikidata.org/entity/Q13099447> .
+
+:houndstone owl:sameAs <http://www.wikidata.org/entity/Q116699106> .
+
+:huntail owl:sameAs <http://www.wikidata.org/entity/Q2251280> .
+
+:hydrapple owl:sameAs <http://www.wikidata.org/entity/Q123861562> .
+
+:hydreigon owl:sameAs <http://www.wikidata.org/entity/Q3787796> .
+
+:hypno owl:sameAs <http://www.wikidata.org/entity/Q3787897> .
+
+:igglybuff owl:sameAs <http://www.wikidata.org/entity/Q2739085> .
+
+:illumise owl:sameAs <http://www.wikidata.org/entity/Q2312305> .
+
+:impidimp owl:sameAs <http://www.wikidata.org/entity/Q64869415> .
+
+:incineroar owl:sameAs <http://www.wikidata.org/entity/Q27642474> .
+
+:indeedee owl:sameAs <http://www.wikidata.org/entity/Q78548083> .
+
+:infernape owl:sameAs <http://www.wikidata.org/entity/Q2478353> .
+
+:inkay owl:sameAs <http://www.wikidata.org/entity/Q16565842> .
+
+:inteleon owl:sameAs <http://www.wikidata.org/entity/Q75384571> .
+
+:iron-boulder owl:sameAs <http://www.wikidata.org/entity/Q123861543> .
+
+:iron-bundle owl:sameAs <http://www.wikidata.org/entity/Q116699165> .
+
+:iron-crown owl:sameAs <http://www.wikidata.org/entity/Q121303240> .
+
+:iron-hands owl:sameAs <http://www.wikidata.org/entity/Q116699168> .
+
+:iron-jugulis owl:sameAs <http://www.wikidata.org/entity/Q116699169> .
+
+:iron-leaves owl:sameAs <http://www.wikidata.org/entity/Q119680605> .
+
+:iron-moth owl:sameAs <http://www.wikidata.org/entity/Q116699170> .
+
+:iron-thorns owl:sameAs <http://www.wikidata.org/entity/Q116699173> .
+
+:iron-treads owl:sameAs <http://www.wikidata.org/entity/Q116699163> .
+
+:iron-valiant owl:sameAs <http://www.wikidata.org/entity/Q116699195> .
+
+:ivysaur owl:sameAs <http://www.wikidata.org/entity/Q1636903> .
+
+:jangmo-o owl:sameAs <http://www.wikidata.org/entity/Q26820416> .
+
+:jellicent owl:sameAs <http://www.wikidata.org/entity/Q3807844> .
+
+:jigglypuff owl:sameAs <http://www.wikidata.org/entity/Q1753198> .
+
+:jirachi owl:sameAs <http://www.wikidata.org/entity/Q1149833> .
+
+:jolteon owl:sameAs <http://www.wikidata.org/entity/Q1276295> .
+
+:joltik owl:sameAs <http://www.wikidata.org/entity/Q3809846> .
+
+:jumpluff owl:sameAs <http://www.wikidata.org/entity/Q2721278> .
+
+:jynx owl:sameAs <http://www.wikidata.org/entity/Q1744723> .
+
+:kabuto owl:sameAs <http://www.wikidata.org/entity/Q2641693> .
+
+:kabutops owl:sameAs <http://www.wikidata.org/entity/Q2632784> .
+
+:kadabra owl:sameAs <http://www.wikidata.org/entity/Q2269206> .
+
+:kakuna owl:sameAs <http://www.wikidata.org/entity/Q1778696> .
+
+:kangaskhan owl:sameAs <http://www.wikidata.org/entity/Q2487517> .
+
+:karrablast owl:sameAs <http://www.wikidata.org/entity/Q3813124> .
+
+:kartana owl:sameAs <http://www.wikidata.org/entity/Q27915742> .
+
+:kecleon owl:sameAs <http://www.wikidata.org/entity/Q2720910> .
+
+:keldeo owl:sameAs <http://www.wikidata.org/entity/Q3194838> .
+
+:kilowattrel owl:sameAs <http://www.wikidata.org/entity/Q116698574> .
+
+:kingambit owl:sameAs <http://www.wikidata.org/entity/Q116698220> .
+
+:kingdra owl:sameAs <http://www.wikidata.org/entity/Q2291733> .
+
+:kingler owl:sameAs <http://www.wikidata.org/entity/Q1560547> .
+
+:kirlia owl:sameAs <http://www.wikidata.org/entity/Q2344731> .
+
+:klang owl:sameAs <http://www.wikidata.org/entity/Q3815794> .
+
+:klawf owl:sameAs <http://www.wikidata.org/entity/Q113883178> .
+
+:kleavor owl:sameAs <http://www.wikidata.org/entity/Q109278805> .
+
+:klefki owl:sameAs <http://www.wikidata.org/entity/Q16203349> .
+
+:klink owl:sameAs <http://www.wikidata.org/entity/Q3249900> .
+
+:klinklang owl:sameAs <http://www.wikidata.org/entity/Q3815850> .
+
+:koffing owl:sameAs <http://www.wikidata.org/entity/Q2084869> .
+
+:komala owl:sameAs <http://www.wikidata.org/entity/Q25548653> .
+
+:kommo-o owl:sameAs <http://www.wikidata.org/entity/Q27299998> .
+
+:koraidon owl:sameAs <http://www.wikidata.org/entity/Q112194660> .
+
+:krabby owl:sameAs <http://www.wikidata.org/entity/Q2312359> .
+
+:kricketot owl:sameAs <http://www.wikidata.org/entity/Q2547936> .
+
+:kricketune owl:sameAs <http://www.wikidata.org/entity/Q1087605> .
+
+:krokorok owl:sameAs <http://www.wikidata.org/entity/Q3817129> .
+
+:krookodile owl:sameAs <http://www.wikidata.org/entity/Q3817141> .
+
+:kubfu owl:sameAs <http://www.wikidata.org/entity/Q85986405> .
+
+:kyogre owl:sameAs <http://www.wikidata.org/entity/Q1149882> .
+
+:kyurem owl:sameAs <http://www.wikidata.org/entity/Q3817730> .
+
+:lairon owl:sameAs <http://www.wikidata.org/entity/Q2739375> .
+
+:lampent owl:sameAs <http://www.wikidata.org/entity/Q3826529> .
+
+:landorus owl:sameAs <http://www.wikidata.org/entity/Q4799212> .
+
+:lanturn owl:sameAs <http://www.wikidata.org/entity/Q1069910> .
+
+:lapras owl:sameAs <http://www.wikidata.org/entity/Q2481108> .
+
+:larvesta owl:sameAs <http://www.wikidata.org/entity/Q3827231> .
+
+:larvitar owl:sameAs <http://www.wikidata.org/entity/Q2720930> .
+
+:latias owl:sameAs <http://www.wikidata.org/entity/Q1207806> .
+
+:latios owl:sameAs <http://www.wikidata.org/entity/Q1191736> .
+
+:leafeon owl:sameAs <http://www.wikidata.org/entity/Q2312281> .
+
+:leavanny owl:sameAs <http://www.wikidata.org/entity/Q3829302> .
+
+:lechonk owl:sameAs <http://www.wikidata.org/entity/Q112194613> .
+
+:ledian owl:sameAs <http://www.wikidata.org/entity/Q2738875> .
+
+:ledyba owl:sameAs <http://www.wikidata.org/entity/Q2641670> .
+
+:lickilicky owl:sameAs <http://www.wikidata.org/entity/Q2310001> .
+
+:lickitung owl:sameAs <http://www.wikidata.org/entity/Q2488460> .
+
+:liepard owl:sameAs <http://www.wikidata.org/entity/Q3832118> .
+
+:lileep owl:sameAs <http://www.wikidata.org/entity/Q2488079> .
+
+:lilligant owl:sameAs <http://www.wikidata.org/entity/Q3832417> .
+
+:lillipup owl:sameAs <http://www.wikidata.org/entity/Q3832416> .
+
+:linoone owl:sameAs <http://www.wikidata.org/entity/Q2251317> .
+
+:litleo owl:sameAs <http://www.wikidata.org/entity/Q16573026> .
+
+:litten owl:sameAs <http://www.wikidata.org/entity/Q24041628> .
+
+:litwick owl:sameAs <http://www.wikidata.org/entity/Q3835089> .
+
+:lokix owl:sameAs <http://www.wikidata.org/entity/Q116698518> .
+
+:lombre owl:sameAs <http://www.wikidata.org/entity/Q2633097> .
+
+:lopunny owl:sameAs <http://www.wikidata.org/entity/Q2311829> .
+
+:lotad owl:sameAs <http://www.wikidata.org/entity/Q2633091> .
+
+:loudred owl:sameAs <http://www.wikidata.org/entity/Q2739013> .
+
+:lucario owl:sameAs <http://www.wikidata.org/entity/Q1154303> .
+
+:ludicolo owl:sameAs <http://www.wikidata.org/entity/Q2705222> .
+
+:lugia owl:sameAs <http://www.wikidata.org/entity/Q1207792> .
+
+:lumineon owl:sameAs <http://www.wikidata.org/entity/Q2311798> .
+
+:lunala owl:sameAs <http://www.wikidata.org/entity/Q24285958> .
+
+:lunatone owl:sameAs <http://www.wikidata.org/entity/Q2739559> .
+
+:lurantis owl:sameAs <http://www.wikidata.org/entity/Q26206552> .
+
+:luvdisc owl:sameAs <http://www.wikidata.org/entity/Q12696323> .
+
+:luxio owl:sameAs <http://www.wikidata.org/entity/Q2291740> .
+
+:luxray owl:sameAs <http://www.wikidata.org/entity/Q2708556> .
+
+:lycanroc owl:sameAs <http://www.wikidata.org/entity/Q26945304> .
+
+:mabosstiff owl:sameAs <http://www.wikidata.org/entity/Q116698584> .
+
+:machamp owl:sameAs <http://www.wikidata.org/entity/Q2480053> .
+
+:machoke owl:sameAs <http://www.wikidata.org/entity/Q2482234> .
+
+:machop owl:sameAs <http://www.wikidata.org/entity/Q2312891> .
+
+:magby owl:sameAs <http://www.wikidata.org/entity/Q2641333> .
+
+:magcargo owl:sameAs <http://www.wikidata.org/entity/Q2705207> .
+
+:magearna owl:sameAs <http://www.wikidata.org/entity/Q24041783> .
+
+:magikarp owl:sameAs <http://www.wikidata.org/entity/Q2822418> .
+
+:magmar owl:sameAs <http://www.wikidata.org/entity/Q2488178> .
+
+:magmortar owl:sameAs <http://www.wikidata.org/entity/Q2521418> .
+
+:magnemite owl:sameAs <http://www.wikidata.org/entity/Q2488150> .
+
+:magneton owl:sameAs <http://www.wikidata.org/entity/Q2483469> .
+
+:magnezone owl:sameAs <http://www.wikidata.org/entity/Q2526010> .
+
+:makuhita owl:sameAs <http://www.wikidata.org/entity/Q2739467> .
+
+:malamar owl:sameAs <http://www.wikidata.org/entity/Q16575150> .
+
+:mamoswine owl:sameAs <http://www.wikidata.org/entity/Q2291335> .
+
+:manaphy owl:sameAs <http://www.wikidata.org/entity/Q3844268> .
+
+:mandibuzz owl:sameAs <http://www.wikidata.org/entity/Q3844409> .
+
+:manectric owl:sameAs <http://www.wikidata.org/entity/Q2706153> .
+
+:mankey owl:sameAs <http://www.wikidata.org/entity/Q2022294> .
+
+:mantine owl:sameAs <http://www.wikidata.org/entity/Q2704967> .
+
+:mantyke owl:sameAs <http://www.wikidata.org/entity/Q2720823> .
+
+:maractus owl:sameAs <http://www.wikidata.org/entity/Q3845266> .
+
+:mareanie owl:sameAs <http://www.wikidata.org/entity/Q27910288> .
+
+:mareep owl:sameAs <http://www.wikidata.org/entity/Q2708079> .
+
+:marill owl:sameAs <http://www.wikidata.org/entity/Q2705258> .
+
+:marowak owl:sameAs <http://www.wikidata.org/entity/Q2721419> .
+
+:marshadow owl:sameAs <http://www.wikidata.org/entity/Q27915786> .
+
+:marshtomp owl:sameAs <http://www.wikidata.org/entity/Q2345800> .
+
+:maschiff owl:sameAs <http://www.wikidata.org/entity/Q116698583> .
+
+:masquerain owl:sameAs <http://www.wikidata.org/entity/Q2632772> .
+
+:maushold owl:sameAs <http://www.wikidata.org/entity/Q116698531> .
+
+:mawile owl:sameAs <http://www.wikidata.org/entity/Q2739365> .
+
+:medicham owl:sameAs <http://www.wikidata.org/entity/Q2738295> .
+
+:meditite owl:sameAs <http://www.wikidata.org/entity/Q2739514> .
+
+:meganium owl:sameAs <http://www.wikidata.org/entity/Q2346130> .
+
+:melmetal owl:sameAs <http://www.wikidata.org/entity/Q57708897> .
+
+:meloetta owl:sameAs <http://www.wikidata.org/entity/Q3854292> .
+
+:meltan owl:sameAs <http://www.wikidata.org/entity/Q56747534> .
+
+:meowscarada owl:sameAs <http://www.wikidata.org/entity/Q115728459> .
+
+:meowstic owl:sameAs <http://www.wikidata.org/entity/Q16577854> .
+
+:mesprit owl:sameAs <http://www.wikidata.org/entity/Q2488762> .
+
+:metagross owl:sameAs <http://www.wikidata.org/entity/Q1193206> .
+
+:metang owl:sameAs <http://www.wikidata.org/entity/Q2631846> .
+
+:metapod owl:sameAs <http://www.wikidata.org/entity/Q1646079> .
+
+:mew owl:sameAs <http://www.wikidata.org/entity/Q12342580> .
+
+:mewtwo owl:sameAs <http://www.wikidata.org/entity/Q2141803> .
+
+:mienfoo owl:sameAs <http://www.wikidata.org/entity/Q3857107> .
+
+:mienshao owl:sameAs <http://www.wikidata.org/entity/Q3857109> .
+
+:mightyena owl:sameAs <http://www.wikidata.org/entity/Q2704893> .
+
+:milcery owl:sameAs <http://www.wikidata.org/entity/Q78594262> .
+
+:milotic owl:sameAs <http://www.wikidata.org/entity/Q2339422> .
+
+:miltank owl:sameAs <http://www.wikidata.org/entity/Q2706437> .
+
+:mime-jr owl:sameAs <http://www.wikidata.org/entity/Q11113744> .
+
+:mimikyu owl:sameAs <http://www.wikidata.org/entity/Q25918172> .
+
+:minccino owl:sameAs <http://www.wikidata.org/entity/Q3858322> .
+
+:minior owl:sameAs <http://www.wikidata.org/entity/Q26206540> .
+
+:minun owl:sameAs <http://www.wikidata.org/entity/Q2706077> .
+
+:miraidon owl:sameAs <http://www.wikidata.org/entity/Q112194664> .
+
+:misdreavus owl:sameAs <http://www.wikidata.org/entity/Q2279824> .
+
+:mismagius owl:sameAs <http://www.wikidata.org/entity/Q12697882> .
+
+:moltres owl:sameAs <http://www.wikidata.org/entity/Q1149263> .
+
+:monferno owl:sameAs <http://www.wikidata.org/entity/Q2342597> .
+
+:morelull owl:sameAs <http://www.wikidata.org/entity/Q26257683> .
+
+:morgrem owl:sameAs <http://www.wikidata.org/entity/Q79270133> .
+
+:morpeko owl:sameAs <http://www.wikidata.org/entity/Q66316814> .
+
+:mothim owl:sameAs <http://www.wikidata.org/entity/Q2259474> .
+
+:mr-mime owl:sameAs <http://www.wikidata.org/entity/Q2720054> .
+
+:mr-rime owl:sameAs <http://www.wikidata.org/entity/Q79232896> .
+
+:mudbray owl:sameAs <http://www.wikidata.org/entity/Q26206556> .
+
+:mudkip owl:sameAs <http://www.wikidata.org/entity/Q1253950> .
+
+:mudsdale owl:sameAs <http://www.wikidata.org/entity/Q25933055> .
+
+:muk owl:sameAs <http://www.wikidata.org/entity/Q2488577> .
+
+:munchlax owl:sameAs <http://www.wikidata.org/entity/Q2363391> .
+
+:munkidori owl:sameAs <http://www.wikidata.org/entity/Q121303299> .
+
+:munna owl:sameAs <http://www.wikidata.org/entity/Q3867214> .
+
+:murkrow owl:sameAs <http://www.wikidata.org/entity/Q12698585> .
+
+:musharna owl:sameAs <http://www.wikidata.org/entity/Q3868502> .
+
+:nacli owl:sameAs <http://www.wikidata.org/entity/Q116698550> .
+
+:naclstack owl:sameAs <http://www.wikidata.org/entity/Q116698553> .
+
+:naganadel owl:sameAs <http://www.wikidata.org/entity/Q42861394> .
+
+:natu owl:sameAs <http://www.wikidata.org/entity/Q2251176> .
+
+:necrozma owl:sameAs <http://www.wikidata.org/entity/Q27915721> .
+
+:nickit owl:sameAs <http://www.wikidata.org/entity/Q76878842> .
+
+:nidoking owl:sameAs <http://www.wikidata.org/entity/Q2069879> .
+
+:nidoqueen owl:sameAs <http://www.wikidata.org/entity/Q2017561> .
+
+:nidoran-f owl:sameAs <http://www.wikidata.org/entity/Q2725378> .
+
+:nidoran-m owl:sameAs <http://www.wikidata.org/entity/Q2555228> .
+
+:nidorina owl:sameAs <http://www.wikidata.org/entity/Q1998207> .
+
+:nidorino owl:sameAs <http://www.wikidata.org/entity/Q2089008> .
+
+:nihilego owl:sameAs <http://www.wikidata.org/entity/Q26820618> .
+
+:nincada owl:sameAs <http://www.wikidata.org/entity/Q2738710> .
+
+:ninetales owl:sameAs <http://www.wikidata.org/entity/Q2295359> .
+
+:ninjask owl:sameAs <http://www.wikidata.org/entity/Q2738776> .
+
+:noctowl owl:sameAs <http://www.wikidata.org/entity/Q2629662> .
+
+:noibat owl:sameAs <http://www.wikidata.org/entity/Q16582772> .
+
+:noivern owl:sameAs <http://www.wikidata.org/entity/Q16582774> .
+
+:nosepass owl:sameAs <http://www.wikidata.org/entity/Q2257728> .
+
+:numel owl:sameAs <http://www.wikidata.org/entity/Q2311710> .
+
+:nuzleaf owl:sameAs <http://www.wikidata.org/entity/Q2705216> .
+
+:nymble owl:sameAs <http://www.wikidata.org/entity/Q116698517> .
+
+:obstagoon owl:sameAs <http://www.wikidata.org/entity/Q66361501> .
+
+:octillery owl:sameAs <http://www.wikidata.org/entity/Q2720269> .
+
+:oddish owl:sameAs <http://www.wikidata.org/entity/Q2002874> .
+
+:ogerpon owl:sameAs <http://www.wikidata.org/entity/Q121303288> .
+
+:oinkologne owl:sameAs <http://www.wikidata.org/entity/Q116698509> .
+
+:okidogi owl:sameAs <http://www.wikidata.org/entity/Q121303300> .
+
+:omanyte owl:sameAs <http://www.wikidata.org/entity/Q2488054> .
+
+:omastar owl:sameAs <http://www.wikidata.org/entity/Q2704958> .
+
+:onix owl:sameAs <http://www.wikidata.org/entity/Q2632441> .
+
+:oranguru owl:sameAs <http://www.wikidata.org/entity/Q26945302> .
+
+:orbeetle owl:sameAs <http://www.wikidata.org/entity/Q76878882> .
+
+:oricorio owl:sameAs <http://www.wikidata.org/entity/Q26206534> .
+
+:orthworm owl:sameAs <http://www.wikidata.org/entity/Q116698954> .
+
+:oshawott owl:sameAs <http://www.wikidata.org/entity/Q31859> .
+
+:overqwil owl:sameAs <http://www.wikidata.org/entity/Q110879768> .
+
+:pachirisu owl:sameAs <http://www.wikidata.org/entity/Q6498629> .
+
+:palafin owl:sameAs <http://www.wikidata.org/entity/Q116698775> .
+
+:palkia owl:sameAs <http://www.wikidata.org/entity/Q1351499> .
+
+:palossand owl:sameAs <http://www.wikidata.org/entity/Q26251437> .
+
+:palpitoad owl:sameAs <http://www.wikidata.org/entity/Q3892832> .
+
+:pancham owl:sameAs <http://www.wikidata.org/entity/Q16586691> .
+
+:pangoro owl:sameAs <http://www.wikidata.org/entity/Q16586713> .
+
+:panpour owl:sameAs <http://www.wikidata.org/entity/Q3893390> .
+
+:pansage owl:sameAs <http://www.wikidata.org/entity/Q3893394> .
+
+:pansear owl:sameAs <http://www.wikidata.org/entity/Q3893393> .
+
+:paras owl:sameAs <http://www.wikidata.org/entity/Q2362740> .
+
+:parasect owl:sameAs <http://www.wikidata.org/entity/Q2632395> .
+
+:passimian owl:sameAs <http://www.wikidata.org/entity/Q26945300> .
+
+:patrat owl:sameAs <http://www.wikidata.org/entity/Q3897671> .
+
+:pawmi owl:sameAs <http://www.wikidata.org/entity/Q112194612> .
+
+:pawmo owl:sameAs <http://www.wikidata.org/entity/Q116698521> .
+
+:pawmot owl:sameAs <http://www.wikidata.org/entity/Q116698523> .
+
+:pawniard owl:sameAs <http://www.wikidata.org/entity/Q3898388> .
+
+:pecharunt owl:sameAs <http://www.wikidata.org/entity/Q123861467> .
+
+:pelipper owl:sameAs <http://www.wikidata.org/entity/Q1069898> .
+
+:perrserker owl:sameAs <http://www.wikidata.org/entity/Q79234016> .
+
+:petilil owl:sameAs <http://www.wikidata.org/entity/Q3900984> .
+
+:phanpy owl:sameAs <http://www.wikidata.org/entity/Q2641707> .
+
+:phantump owl:sameAs <http://www.wikidata.org/entity/Q16589888> .
+
+:pheromosa owl:sameAs <http://www.wikidata.org/entity/Q26898043> .
+
+:phione owl:sameAs <http://www.wikidata.org/entity/Q1348916> .
+
+:pichu owl:sameAs <http://www.wikidata.org/entity/Q2070694> .
+
+:pidgeot owl:sameAs <http://www.wikidata.org/entity/Q2337000> .
+
+:pidgeotto owl:sameAs <http://www.wikidata.org/entity/Q2090182> .
+
+:pidgey owl:sameAs <http://www.wikidata.org/entity/Q1769892> .
+
+:pidove owl:sameAs <http://www.wikidata.org/entity/Q3902717> .
+
+:pignite owl:sameAs <http://www.wikidata.org/entity/Q3904919> .
+
+:pikachu owl:sameAs <http://www.wikidata.org/entity/Q9351> .
+
+:pikipek owl:sameAs <http://www.wikidata.org/entity/Q25336706> .
+
+:piloswine owl:sameAs <http://www.wikidata.org/entity/Q2539955> .
+
+:pincurchin owl:sameAs <http://www.wikidata.org/entity/Q76879054> .
+
+:pineco owl:sameAs <http://www.wikidata.org/entity/Q2708044> .
+
+:pinsir owl:sameAs <http://www.wikidata.org/entity/Q2485612> .
+
+:piplup owl:sameAs <http://www.wikidata.org/entity/Q1207768> .
+
+:plusle owl:sameAs <http://www.wikidata.org/entity/Q2738494> .
+
+:poipole owl:sameAs <http://www.wikidata.org/entity/Q41791928> .
+
+:politoed owl:sameAs <http://www.wikidata.org/entity/Q2739213> .
+
+:poliwag owl:sameAs <http://www.wikidata.org/entity/Q2312199> .
+
+:poliwhirl owl:sameAs <http://www.wikidata.org/entity/Q2346542> .
+
+:poliwrath owl:sameAs <http://www.wikidata.org/entity/Q2485914> .
+
+:poltchageist owl:sameAs <http://www.wikidata.org/entity/Q121789338> .
+
+:polteageist owl:sameAs <http://www.wikidata.org/entity/Q68409329> .
+
+:ponyta owl:sameAs <http://www.wikidata.org/entity/Q2019398> .
+
+:poochyena owl:sameAs <http://www.wikidata.org/entity/Q2487459> .
+
+:popplio owl:sameAs <http://www.wikidata.org/entity/Q24041639> .
+
+:porygon owl:sameAs <http://www.wikidata.org/entity/Q2331051> .
+
+:porygon-z owl:sameAs <http://www.wikidata.org/entity/Q2720260> .
+
+:porygon2 owl:sameAs <http://www.wikidata.org/entity/Q2469713> .
+
+:primarina owl:sameAs <http://www.wikidata.org/entity/Q27642520> .
+
+:primeape owl:sameAs <http://www.wikidata.org/entity/Q2343485> .
+
+:prinplup owl:sameAs <http://www.wikidata.org/entity/Q2631317> .
+
+:probopass owl:sameAs <http://www.wikidata.org/entity/Q2530066> .
+
+:psyduck owl:sameAs <http://www.wikidata.org/entity/Q2089060> .
+
+:pumpkaboo owl:sameAs <http://www.wikidata.org/entity/Q16592958> .
+
+:pupitar owl:sameAs <http://www.wikidata.org/entity/Q2705707> .
+
+:purrloin owl:sameAs <http://www.wikidata.org/entity/Q3925978> .
+
+:purugly owl:sameAs <http://www.wikidata.org/entity/Q2267755> .
+
+:pyroar owl:sameAs <http://www.wikidata.org/entity/Q16593136> .
+
+:pyukumuku owl:sameAs <http://www.wikidata.org/entity/Q26257679> .
+
+:quagsire owl:sameAs <http://www.wikidata.org/entity/Q2738858> .
+
+:quaquaval owl:sameAs <http://www.wikidata.org/entity/Q115731515> .
+
+:quaxly owl:sameAs <http://www.wikidata.org/entity/Q111033410> .
+
+:quaxwell owl:sameAs <http://www.wikidata.org/entity/Q116698507> .
+
+:quilava owl:sameAs <http://www.wikidata.org/entity/Q2295660> .
+
+:quilladin owl:sameAs <http://www.wikidata.org/entity/Q16593800> .
+
+:qwilfish owl:sameAs <http://www.wikidata.org/entity/Q2739501> .
+
+:raboot owl:sameAs <http://www.wikidata.org/entity/Q76400761> .
+
+:rabsca owl:sameAs <http://www.wikidata.org/entity/Q116698607> .
+
+:raging-bolt owl:sameAs <http://www.wikidata.org/entity/Q121303239> .
+
+:raikou owl:sameAs <http://www.wikidata.org/entity/Q2090128> .
+
+:ralts owl:sameAs <http://www.wikidata.org/entity/Q2481096> .
+
+:rampardos owl:sameAs <http://www.wikidata.org/entity/Q2520480> .
+
+:rapidash owl:sameAs <http://www.wikidata.org/entity/Q2343449> .
+
+:raticate owl:sameAs <http://www.wikidata.org/entity/Q2265115> .
+
+:rattata owl:sameAs <http://www.wikidata.org/entity/Q2252880> .
+
+:rayquaza owl:sameAs <http://www.wikidata.org/entity/Q1149899> .
+
+:regice owl:sameAs <http://www.wikidata.org/entity/Q11127805> .
+
+:regidrago owl:sameAs <http://www.wikidata.org/entity/Q96116696> .
+
+:regieleki owl:sameAs <http://www.wikidata.org/entity/Q96129266> .
+
+:regigigas owl:sameAs <http://www.wikidata.org/entity/Q1196430> .
+
+:regirock owl:sameAs <http://www.wikidata.org/entity/Q1266682> .
+
+:registeel owl:sameAs <http://www.wikidata.org/entity/Q1263237> .
+
+:relicanth owl:sameAs <http://www.wikidata.org/entity/Q2720894> .
+
+:rellor owl:sameAs <http://www.wikidata.org/entity/Q116698604> .
+
+:remoraid owl:sameAs <http://www.wikidata.org/entity/Q2573376> .
+
+:reshiram owl:sameAs <http://www.wikidata.org/entity/Q1135054> .
+
+:reuniclus owl:sameAs <http://www.wikidata.org/entity/Q6453280> .
+
+:revavroom owl:sameAs <http://www.wikidata.org/entity/Q116698875> .
+
+:rhydon owl:sameAs <http://www.wikidata.org/entity/Q2704980> .
+
+:rhyhorn owl:sameAs <http://www.wikidata.org/entity/Q2633248> .
+
+:rhyperior owl:sameAs <http://www.wikidata.org/entity/Q2714588> .
+
+:ribombee owl:sameAs <http://www.wikidata.org/entity/Q27300715> .
+
+:rillaboom owl:sameAs <http://www.wikidata.org/entity/Q76331074> .
+
+:riolu owl:sameAs <http://www.wikidata.org/entity/Q2556606> .
+
+:roaring-moon owl:sameAs <http://www.wikidata.org/entity/Q116699194> .
+
+:rockruff owl:sameAs <http://www.wikidata.org/entity/Q25403382> .
+
+:roggenrola owl:sameAs <http://www.wikidata.org/entity/Q3940133> .
+
+:rolycoly owl:sameAs <http://www.wikidata.org/entity/Q66312046> .
+
+:rookidee owl:sameAs <http://www.wikidata.org/entity/Q76411752> .
+
+:roselia owl:sameAs <http://www.wikidata.org/entity/Q2345491> .
+
+:roserade owl:sameAs <http://www.wikidata.org/entity/Q2478910> .
+
+:rotom owl:sameAs <http://www.wikidata.org/entity/Q2363721> .
+
+:rowlet owl:sameAs <http://www.wikidata.org/entity/Q24041607> .
+
+:rufflet owl:sameAs <http://www.wikidata.org/entity/Q3942334> .
+
+:runerigus owl:sameAs <http://www.wikidata.org/entity/Q79194368> .
+
+:sableye owl:sameAs <http://www.wikidata.org/entity/Q2739580> .
+
+:salamence owl:sameAs <http://www.wikidata.org/entity/Q1324894> .
+
+:salandit owl:sameAs <http://www.wikidata.org/entity/Q25578610> .
+
+:salazzle owl:sameAs <http://www.wikidata.org/entity/Q27915693> .
+
+:samurott owl:sameAs <http://www.wikidata.org/entity/Q3946697> .
+
+:sandaconda owl:sameAs <http://www.wikidata.org/entity/Q79270537> .
+
+:sandile owl:sameAs <http://www.wikidata.org/entity/Q3948122> .
+
+:sandshrew owl:sameAs <http://www.wikidata.org/entity/Q2002398> .
+
+:sandslash owl:sameAs <http://www.wikidata.org/entity/Q2345521> .
+
+:sandy-shocks owl:sameAs <http://www.wikidata.org/entity/Q116699162> .
+
+:sandygast owl:sameAs <http://www.wikidata.org/entity/Q26251385> .
+
+:sawk owl:sameAs <http://www.wikidata.org/entity/Q3951174> .
+
+:sawsbuck owl:sameAs <http://www.wikidata.org/entity/Q3951175> .
+
+:scatterbug owl:sameAs <http://www.wikidata.org/entity/Q13580503> .
+
+:sceptile owl:sameAs <http://www.wikidata.org/entity/Q2481134> .
+
+:scizor owl:sameAs <http://www.wikidata.org/entity/Q2547395> .
+
+:scolipede owl:sameAs <http://www.wikidata.org/entity/Q3952667> .
+
+:scorbunny owl:sameAs <http://www.wikidata.org/entity/Q61905431> .
+
+:scovillain owl:sameAs <http://www.wikidata.org/entity/Q116698602> .
+
+:scrafty owl:sameAs <http://www.wikidata.org/entity/Q3953029> .
+
+:scraggy owl:sameAs <http://www.wikidata.org/entity/Q3953030> .
+
+:scream-tail owl:sameAs <http://www.wikidata.org/entity/Q116699153> .
+
+:scyther owl:sameAs <http://www.wikidata.org/entity/Q2704949> .
+
+:seadra owl:sameAs <http://www.wikidata.org/entity/Q2608251> .
+
+:seaking owl:sameAs <http://www.wikidata.org/entity/Q2601709> .
+
+:sealeo owl:sameAs <http://www.wikidata.org/entity/Q2706238> .
+
+:seedot owl:sameAs <http://www.wikidata.org/entity/Q32006> .
+
+:seel owl:sameAs <http://www.wikidata.org/entity/Q1274670> .
+
+:seismitoad owl:sameAs <http://www.wikidata.org/entity/Q3954674> .
+
+:sentret owl:sameAs <http://www.wikidata.org/entity/Q2480062> .
+
+:serperior owl:sameAs <http://www.wikidata.org/entity/Q3957945> .
+
+:servine owl:sameAs <http://www.wikidata.org/entity/Q3958042> .
+
+:seviper owl:sameAs <http://www.wikidata.org/entity/Q2705326> .
+
+:sewaddle owl:sameAs <http://www.wikidata.org/entity/Q3958550> .
+
+:sharpedo owl:sameAs <http://www.wikidata.org/entity/Q2738319> .
+
+:shaymin owl:sameAs <http://www.wikidata.org/entity/Q1377489> .
+
+:shedinja owl:sameAs <http://www.wikidata.org/entity/Q2705396> .
+
+:shelgon owl:sameAs <http://www.wikidata.org/entity/Q2631861> .
+
+:shellder owl:sameAs <http://www.wikidata.org/entity/Q2312221> .
+
+:shellos owl:sameAs <http://www.wikidata.org/entity/Q2573482> .
+
+:shelmet owl:sameAs <http://www.wikidata.org/entity/Q3959362> .
+
+:shieldon owl:sameAs <http://www.wikidata.org/entity/Q2720877> .
+
+:shiftry owl:sameAs <http://www.wikidata.org/entity/Q2706165> .
+
+:shiinotic owl:sameAs <http://www.wikidata.org/entity/Q27910435> .
+
+:shinx owl:sameAs <http://www.wikidata.org/entity/Q2725445> .
+
+:shroodle owl:sameAs <http://www.wikidata.org/entity/Q116698585> .
+
+:shroomish owl:sameAs <http://www.wikidata.org/entity/Q2251142> .
+
+:shuckle owl:sameAs <http://www.wikidata.org/entity/Q2708483> .
+
+:shuppet owl:sameAs <http://www.wikidata.org/entity/Q2573279> .
+
+:sigilyph owl:sameAs <http://www.wikidata.org/entity/Q3960308> .
+
+:silcoon owl:sameAs <http://www.wikidata.org/entity/Q2739009> .
+
+:silicobra owl:sameAs <http://www.wikidata.org/entity/Q79270504> .
+
+:silvally owl:sameAs <http://www.wikidata.org/entity/Q27299994> .
+
+:simipour owl:sameAs <http://www.wikidata.org/entity/Q3961061> .
+
+:simisage owl:sameAs <http://www.wikidata.org/entity/Q3961062> .
+
+:simisear owl:sameAs <http://www.wikidata.org/entity/Q3961064> .
+
+:sinistcha owl:sameAs <http://www.wikidata.org/entity/Q122534516> .
+
+:sinistea owl:sameAs <http://www.wikidata.org/entity/Q79408088> .
+
+:sirfetchd owl:sameAs <http://www.wikidata.org/entity/Q71132640> .
+
+:sizzlipede owl:sameAs <http://www.wikidata.org/entity/Q79335533> .
+
+:skarmory owl:sameAs <http://www.wikidata.org/entity/Q2720941> .
+
+:skeledirge owl:sameAs <http://www.wikidata.org/entity/Q115731516> .
+
+:skiddo owl:sameAs <http://www.wikidata.org/entity/Q16606751> .
+
+:skiploom owl:sameAs <http://www.wikidata.org/entity/Q2547792> .
+
+:skitty owl:sameAs <http://www.wikidata.org/entity/Q2641226> .
+
+:skorupi owl:sameAs <http://www.wikidata.org/entity/Q2311726> .
+
+:skrelp owl:sameAs <http://www.wikidata.org/entity/Q16606765> .
+
+:skuntank owl:sameAs <http://www.wikidata.org/entity/Q2273594> .
+
+:skwovet owl:sameAs <http://www.wikidata.org/entity/Q76329604> .
+
+:slaking owl:sameAs <http://www.wikidata.org/entity/Q2705999> .
+
+:slakoth owl:sameAs <http://www.wikidata.org/entity/Q2641945> .
+
+:sliggoo owl:sameAs <http://www.wikidata.org/entity/Q16606799> .
+
+:slither-wing owl:sameAs <http://www.wikidata.org/entity/Q116699159> .
+
+:slowbro owl:sameAs <http://www.wikidata.org/entity/Q2485973> .
+
+:slowking owl:sameAs <http://www.wikidata.org/entity/Q2705272> .
+
+:slowpoke owl:sameAs <http://www.wikidata.org/entity/Q2312152> .
+
+:slugma owl:sameAs <http://www.wikidata.org/entity/Q2705040> .
+
+:slurpuff owl:sameAs <http://www.wikidata.org/entity/Q16606823> .
+
+:smeargle owl:sameAs <http://www.wikidata.org/entity/Q2641269> .
+
+:smoliv owl:sameAs <http://www.wikidata.org/entity/Q112194615> .
+
+:smoochum owl:sameAs <http://www.wikidata.org/entity/Q2641769> .
+
+:sneasel owl:sameAs <http://www.wikidata.org/entity/Q2362724> .
+
+:sneasler owl:sameAs <http://www.wikidata.org/entity/Q110879769> .
+
+:snivy owl:sameAs <http://www.wikidata.org/entity/Q1211312> .
+
+:snom owl:sameAs <http://www.wikidata.org/entity/Q76879430> .
+
+:snorlax owl:sameAs <http://www.wikidata.org/entity/Q2480066> .
+
+:snorunt owl:sameAs <http://www.wikidata.org/entity/Q2624818> .
+
+:snover owl:sameAs <http://www.wikidata.org/entity/Q2554718> .
+
+:snubbull owl:sameAs <http://www.wikidata.org/entity/Q2254313> .
+
+:sobble owl:sameAs <http://www.wikidata.org/entity/Q61905521> .
+
+:solgaleo owl:sameAs <http://www.wikidata.org/entity/Q26414547> .
+
+:solosis owl:sameAs <http://www.wikidata.org/entity/Q3964441> .
+
+:solrock owl:sameAs <http://www.wikidata.org/entity/Q2738273> .
+
+:spearow owl:sameAs <http://www.wikidata.org/entity/Q2021999> .
+
+:spectrier owl:sameAs <http://www.wikidata.org/entity/Q100772217> .
+
+:spewpa owl:sameAs <http://www.wikidata.org/entity/Q13580504> .
+
+:spheal owl:sameAs <http://www.wikidata.org/entity/Q1293591> .
+
+:spidops owl:sameAs <http://www.wikidata.org/entity/Q116698514> .
+
+:spinarak owl:sameAs <http://www.wikidata.org/entity/Q2642366> .
+
+:spinda owl:sameAs <http://www.wikidata.org/entity/Q2721212> .
+
+:spiritomb owl:sameAs <http://www.wikidata.org/entity/Q2720807> .
+
+:spoink owl:sameAs <http://www.wikidata.org/entity/Q2739595> .
+
+:sprigatito owl:sameAs <http://www.wikidata.org/entity/Q111033404> .
+
+:spritzee owl:sameAs <http://www.wikidata.org/entity/Q16608209> .
+
+:squawkabilly owl:sameAs <http://www.wikidata.org/entity/Q116698545> .
+
+:squirtle owl:sameAs <http://www.wikidata.org/entity/Q845294> .
+
+:stakataka owl:sameAs <http://www.wikidata.org/entity/Q41796518> .
+
+:stantler owl:sameAs <http://www.wikidata.org/entity/Q2725460> .
+
+:staraptor owl:sameAs <http://www.wikidata.org/entity/Q12709644> .
+
+:staravia owl:sameAs <http://www.wikidata.org/entity/Q12709643> .
+
+:starly owl:sameAs <http://www.wikidata.org/entity/Q2362119> .
+
+:starmie owl:sameAs <http://www.wikidata.org/entity/Q2632550> .
+
+:staryu owl:sameAs <http://www.wikidata.org/entity/Q2363425> .
+
+:steelix owl:sameAs <http://www.wikidata.org/entity/Q2479522> .
+
+:steenee owl:sameAs <http://www.wikidata.org/entity/Q27300091> .
+
+:stonjourner owl:sameAs <http://www.wikidata.org/entity/Q78552196> .
+
+:stoutland owl:sameAs <http://www.wikidata.org/entity/Q3974563> .
+
+:stufful owl:sameAs <http://www.wikidata.org/entity/Q26251513> .
+
+:stunfisk owl:sameAs <http://www.wikidata.org/entity/Q3976334> .
+
+:stunky owl:sameAs <http://www.wikidata.org/entity/Q2723677> .
+
+:sudowoodo owl:sameAs <http://www.wikidata.org/entity/Q2738060> .
+
+:suicune owl:sameAs <http://www.wikidata.org/entity/Q11083025> .
+
+:sunflora owl:sameAs <http://www.wikidata.org/entity/Q2738640> .
+
+:sunkern owl:sameAs <http://www.wikidata.org/entity/Q2739217> .
+
+:surskit owl:sameAs <http://www.wikidata.org/entity/Q2739493> .
+
+:swablu owl:sameAs <http://www.wikidata.org/entity/Q2639474> .
+
+:swadloon owl:sameAs <http://www.wikidata.org/entity/Q3978568> .
+
+:swalot owl:sameAs <http://www.wikidata.org/entity/Q2251235> .
+
+:swampert owl:sameAs <http://www.wikidata.org/entity/Q2360787> .
+
+:swanna owl:sameAs <http://www.wikidata.org/entity/Q3978584> .
+
+:swellow owl:sameAs <http://www.wikidata.org/entity/Q2738326> .
+
+:swinub owl:sameAs <http://www.wikidata.org/entity/Q2573311> .
+
+:swirlix owl:sameAs <http://www.wikidata.org/entity/Q16611675> .
+
+:swoobat owl:sameAs <http://www.wikidata.org/entity/Q3978974> .
+
+:sylveon owl:sameAs <http://www.wikidata.org/entity/Q4502668> .
+
+:tadbulb owl:sameAs <http://www.wikidata.org/entity/Q116698561> .
+
+:taillow owl:sameAs <http://www.wikidata.org/entity/Q2257707> .
+
+:talonflame owl:sameAs <http://www.wikidata.org/entity/Q16612125> .
+
+:tandemaus owl:sameAs <http://www.wikidata.org/entity/Q116698529> .
+
+:tangela owl:sameAs <http://www.wikidata.org/entity/Q2358480> .
+
+:tangrowth owl:sameAs <http://www.wikidata.org/entity/Q2547762> .
+
+:tapu-bulu owl:sameAs <http://www.wikidata.org/entity/Q27642609> .
+
+:tapu-fini owl:sameAs <http://www.wikidata.org/entity/Q27642615> .
+
+:tapu-koko owl:sameAs <http://www.wikidata.org/entity/Q25403244> .
+
+:tapu-lele owl:sameAs <http://www.wikidata.org/entity/Q27642581> .
+
+:tarountula owl:sameAs <http://www.wikidata.org/entity/Q116698513> .
+
+:tatsugiri owl:sameAs <http://www.wikidata.org/entity/Q116699139> .
+
+:tauros owl:sameAs <http://www.wikidata.org/entity/Q2469793> .
+
+:teddiursa owl:sameAs <http://www.wikidata.org/entity/Q2739485> .
+
+:tentacool owl:sameAs <http://www.wikidata.org/entity/Q2363353> .
+
+:tentacruel owl:sameAs <http://www.wikidata.org/entity/Q2345553> .
+
+:tepig owl:sameAs <http://www.wikidata.org/entity/Q1364194> .
+
+:terapagos owl:sameAs <http://www.wikidata.org/entity/Q121303238> .
+
+:terrakion owl:sameAs <http://www.wikidata.org/entity/Q3984591> .
+
+:thievul owl:sameAs <http://www.wikidata.org/entity/Q76879432> .
+
+:throh owl:sameAs <http://www.wikidata.org/entity/Q3990889> .
+
+:thundurus owl:sameAs <http://www.wikidata.org/entity/Q3990967> .
+
+:thwackey owl:sameAs <http://www.wikidata.org/entity/Q76331035> .
+
+:timburr owl:sameAs <http://www.wikidata.org/entity/Q3991400> .
+
+:ting-lu owl:sameAs <http://www.wikidata.org/entity/Q116699190> .
+
+:tinkatink owl:sameAs <http://www.wikidata.org/entity/Q116698616> .
+
+:tinkaton owl:sameAs <http://www.wikidata.org/entity/Q115731518> .
+
+:tinkatuff owl:sameAs <http://www.wikidata.org/entity/Q116698623> .
+
+:tirtouga owl:sameAs <http://www.wikidata.org/entity/Q3991780> .
+
+:toedscool owl:sameAs <http://www.wikidata.org/entity/Q116698592> .
+
+:toedscruel owl:sameAs <http://www.wikidata.org/entity/Q116698594> .
+
+:togedemaru owl:sameAs <http://www.wikidata.org/entity/Q25403238> .
+
+:togekiss owl:sameAs <http://www.wikidata.org/entity/Q2712034> .
+
+:togepi owl:sameAs <http://www.wikidata.org/entity/Q2273579> .
+
+:togetic owl:sameAs <http://www.wikidata.org/entity/Q2738900> .
+
+:torchic owl:sameAs <http://www.wikidata.org/entity/Q1077257> .
+
+:torkoal owl:sameAs <http://www.wikidata.org/entity/Q11077385> .
+
+:tornadus owl:sameAs <http://www.wikidata.org/entity/Q3993881> .
+
+:torracat owl:sameAs <http://www.wikidata.org/entity/Q27095690> .
+
+:torterra owl:sameAs <http://www.wikidata.org/entity/Q2292647> .
+
+:totodile owl:sameAs <http://www.wikidata.org/entity/Q11131085> .
+
+:toucannon owl:sameAs <http://www.wikidata.org/entity/Q27910275> .
+
+:toxapex owl:sameAs <http://www.wikidata.org/entity/Q27910303> .
+
+:toxel owl:sameAs <http://www.wikidata.org/entity/Q79272046> .
+
+:toxicroak owl:sameAs <http://www.wikidata.org/entity/Q2265012> .
+
+:toxtricity owl:sameAs <http://www.wikidata.org/entity/Q79272085> .
+
+:tranquill owl:sameAs <http://www.wikidata.org/entity/Q3997453> .
+
+:trapinch owl:sameAs <http://www.wikidata.org/entity/Q2639935> .
+
+:treecko owl:sameAs <http://www.wikidata.org/entity/Q1064477> .
+
+:trevenant owl:sameAs <http://www.wikidata.org/entity/Q16617658> .
+
+:tropius owl:sameAs <http://www.wikidata.org/entity/Q2641745> .
+
+:trubbish owl:sameAs <http://www.wikidata.org/entity/Q3999805> .
+
+:trumbeak owl:sameAs <http://www.wikidata.org/entity/Q27910274> .
+
+:tsareena owl:sameAs <http://www.wikidata.org/entity/Q27300092> .
+
+:turtonator owl:sameAs <http://www.wikidata.org/entity/Q26390549> .
+
+:turtwig owl:sameAs <http://www.wikidata.org/entity/Q1149867> .
+
+:tympole owl:sameAs <http://www.wikidata.org/entity/Q4001164> .
+
+:tynamo owl:sameAs <http://www.wikidata.org/entity/Q4001167> .
+
+:type-null owl:sameAs <http://www.wikidata.org/entity/Q26820356> .
+
+:typhlosion owl:sameAs <http://www.wikidata.org/entity/Q2295649> .
+
+:tyranitar owl:sameAs <http://www.wikidata.org/entity/Q12008042> .
+
+:tyrantrum owl:sameAs <http://www.wikidata.org/entity/Q16618512> .
+
+:tyrogue owl:sameAs <http://www.wikidata.org/entity/Q2312590> .
+
+:tyrunt owl:sameAs <http://www.wikidata.org/entity/Q16618518> .
+
+:umbreon owl:sameAs <http://www.wikidata.org/entity/Q1282019> .
+
+:unfezant owl:sameAs <http://www.wikidata.org/entity/Q4004647> .
+
+:unown owl:sameAs <http://www.wikidata.org/entity/Q2037718> .
+
+:ursaluna owl:sameAs <http://www.wikidata.org/entity/Q111010465> .
+
+:ursaring owl:sameAs <http://www.wikidata.org/entity/Q2293566> .
+
+:urshifu owl:sameAs <http://www.wikidata.org/entity/Q97224215> .
+
+:uxie owl:sameAs <http://www.wikidata.org/entity/Q11121600> .
+
+:vanillish owl:sameAs <http://www.wikidata.org/entity/Q4008588> .
+
+:vanillite owl:sameAs <http://www.wikidata.org/entity/Q1778519> .
+
+:vanilluxe owl:sameAs <http://www.wikidata.org/entity/Q4008590> .
+
+:vaporeon owl:sameAs <http://www.wikidata.org/entity/Q1265834> .
+
+:varoom owl:sameAs <http://www.wikidata.org/entity/Q119628349> .
+
+:veluza owl:sameAs <http://www.wikidata.org/entity/Q116699124> .
+
+:venipede owl:sameAs <http://www.wikidata.org/entity/Q4009681> .
+
+:venomoth owl:sameAs <http://www.wikidata.org/entity/Q2624812> .
+
+:venonat owl:sameAs <http://www.wikidata.org/entity/Q2486048> .
+
+:venusaur owl:sameAs <http://www.wikidata.org/entity/Q2283930> .
+
+:vespiquen owl:sameAs <http://www.wikidata.org/entity/Q2259013> .
+
+:vibrava owl:sameAs <http://www.wikidata.org/entity/Q2738481> .
+
+:victini owl:sameAs <http://www.wikidata.org/entity/Q1203633> .
+
+:victreebel owl:sameAs <http://www.wikidata.org/entity/Q2346474> .
+
+:vigoroth owl:sameAs <http://www.wikidata.org/entity/Q12712292> .
+
+:vikavolt owl:sameAs <http://www.wikidata.org/entity/Q25336704> .
+
+:vileplume owl:sameAs <http://www.wikidata.org/entity/Q2346488> .
+
+:virizion owl:sameAs <http://www.wikidata.org/entity/Q4014557> .
+
+:vivillon owl:sameAs <http://www.wikidata.org/entity/Q13580505> .
+
+:volbeat owl:sameAs <http://www.wikidata.org/entity/Q2739390> .
+
+:volcanion owl:sameAs <http://www.wikidata.org/entity/Q17639684> .
+
+:volcarona owl:sameAs <http://www.wikidata.org/entity/Q4016093> .
+
+:voltorb owl:sameAs <http://www.wikidata.org/entity/Q2488127> .
+
+:vullaby owl:sameAs <http://www.wikidata.org/entity/Q4016631> .
+
+:vulpix owl:sameAs <http://www.wikidata.org/entity/Q2739954> .
+
+:wailmer owl:sameAs <http://www.wikidata.org/entity/Q2632518> .
+
+:wailord owl:sameAs <http://www.wikidata.org/entity/Q2632503> .
+
+:walking-wake owl:sameAs <http://www.wikidata.org/entity/Q119680584> .
+
+:walrein owl:sameAs <http://www.wikidata.org/entity/Q2631869> .
+
+:wartortle owl:sameAs <http://www.wikidata.org/entity/Q1752151> .
+
+:watchog owl:sameAs <http://www.wikidata.org/entity/Q4018510> .
+
+:wattrel owl:sameAs <http://www.wikidata.org/entity/Q116698569> .
+
+:weavile owl:sameAs <http://www.wikidata.org/entity/Q2480336> .
+
+:weedle owl:sameAs <http://www.wikidata.org/entity/Q1778712> .
+
+:weepinbell owl:sameAs <http://www.wikidata.org/entity/Q2485997> .
+
+:weezing owl:sameAs <http://www.wikidata.org/entity/Q2632815> .
+
+:whimsicott owl:sameAs <http://www.wikidata.org/entity/Q4019480> .
+
+:whirlipede owl:sameAs <http://www.wikidata.org/entity/Q4019485> .
+
+:whiscash owl:sameAs <http://www.wikidata.org/entity/Q2251355> .
+
+:whismur owl:sameAs <http://www.wikidata.org/entity/Q2739508> .
+
+:wigglytuff owl:sameAs <http://www.wikidata.org/entity/Q960615> .
+
+:wiglett owl:sameAs <http://www.wikidata.org/entity/Q114296104> .
+
+:wimpod owl:sameAs <http://www.wikidata.org/entity/Q25933047> .
+
+:wingull owl:sameAs <http://www.wikidata.org/entity/Q2257748> .
+
+:wishiwashi owl:sameAs <http://www.wikidata.org/entity/Q26251296> .
+
+:wo-chien owl:sameAs <http://www.wikidata.org/entity/Q116699186> .
+
+:wobbuffet owl:sameAs <http://www.wikidata.org/entity/Q2265281> .
+
+:woobat owl:sameAs <http://www.wikidata.org/entity/Q4020777> .
+
+:wooloo owl:sameAs <http://www.wikidata.org/entity/Q64431781> .
+
+:wooper owl:sameAs <http://www.wikidata.org/entity/Q2708013> .
+
+:wormadam owl:sameAs <http://www.wikidata.org/entity/Q2631407> .
+
+:wugtrio owl:sameAs <http://www.wikidata.org/entity/Q116698634> .
+
+:wurmple owl:sameAs <http://www.wikidata.org/entity/Q2708066> .
+
+:wynaut owl:sameAs <http://www.wikidata.org/entity/Q2708327> .
+
+:wyrdeer owl:sameAs <http://www.wikidata.org/entity/Q108152800> .
+
+:xatu owl:sameAs <http://www.wikidata.org/entity/Q2738669> .
+
+:xerneas owl:sameAs <http://www.wikidata.org/entity/Q12524951> .
+
+:xurkitree owl:sameAs <http://www.wikidata.org/entity/Q27862459> .
+
+:yamask owl:sameAs <http://www.wikidata.org/entity/Q4022460> .
+
+:yamper owl:sameAs <http://www.wikidata.org/entity/Q64625010> .
+
+:yanma owl:sameAs <http://www.wikidata.org/entity/Q2738633> .
+
+:yanmega owl:sameAs <http://www.wikidata.org/entity/Q2720275> .
+
+:yungoos owl:sameAs <http://www.wikidata.org/entity/Q25402645> .
+
+:yveltal owl:sameAs <http://www.wikidata.org/entity/Q12525374> .
+
+:zacian owl:sameAs <http://www.wikidata.org/entity/Q64569431> .
+
+:zamazenta owl:sameAs <http://www.wikidata.org/entity/Q64576285> .
+
+:zangoose owl:sameAs <http://www.wikidata.org/entity/Q2345757> .
+
+:zapdos owl:sameAs <http://www.wikidata.org/entity/Q1080327> .
+
+:zarude owl:sameAs <http://www.wikidata.org/entity/Q89103866> .
+
+:zebstrika owl:sameAs <http://www.wikidata.org/entity/Q4023976> .
+
+:zekrom owl:sameAs <http://www.wikidata.org/entity/Q1049265> .
+
+:zeraora owl:sameAs <http://www.wikidata.org/entity/Q42862227> .
+
+:zigzagoon owl:sameAs <http://www.wikidata.org/entity/Q2573441> .
+
+:zoroark owl:sameAs <http://www.wikidata.org/entity/Q2426042> .
+
+:zorua owl:sameAs <http://www.wikidata.org/entity/Q1156259> .
+
+:zubat owl:sameAs <http://www.wikidata.org/entity/Q2279803> .
+
+:zweilous owl:sameAs <http://www.wikidata.org/entity/Q4025041> .
+
+:zygarde owl:sameAs <http://www.wikidata.org/entity/Q16623960> .
+
