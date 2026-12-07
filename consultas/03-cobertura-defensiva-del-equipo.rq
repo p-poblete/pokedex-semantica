@@ -1,0 +1,39 @@
+# Consulta 3: cobertura defensiva del equipo (GROUP BY, COUNT/SUM, HAVING).
+# Propósito: para cada tipo atacante, cuántos miembros son débiles (>1), neutros (=1),
+#   resistentes (0<m<1) o inmunes (=0). Solo se listan los tipos frente a los que hay al menos un débil.
+#   Multiplicador por miembro: suma de exponentes por tipo de su variedad, con inmunidad (§3.1).
+# Parámetros: VALUES ?equipo (IRI del equipo). Por defecto :equipo-demo; la API lo cambia por otro equipo existente.
+# Resultado esperado: una fila por tipo atacante, ordenada por nº de débiles. En el demo, Eléctrico: 3 débiles y 2 inmunes.
+PREFIX : <http://ejemplo.org/pokedex#>
+
+SELECT ?atacante ?nombre
+       (SUM(IF(?m > 1, 1, 0)) AS ?debiles)
+       (SUM(IF(?m = 1, 1, 0)) AS ?neutros)
+       (SUM(IF(?m > 0 && ?m < 1, 1, 0)) AS ?resistentes)
+       (SUM(IF(?m = 0, 1, 0)) AS ?inmunes)
+WHERE {
+  {
+    SELECT ?mi ?atacante (SUM(?ex) AS ?suma) (MAX(?inm) AS ?inmune)
+    WHERE {
+      {
+        SELECT DISTINCT ?mi ?atacante ?def ?ex ?inm
+        WHERE {
+          VALUES ?equipo { :equipo-demo }
+          ?equipo :tieneMiembro ?mi .
+          ?mi :esDeVariedad ?var .
+          ?var :esDeTipo ?def .
+          ?atacante a :Tipo .
+          BIND(IF(EXISTS { ?def :inmuneContra ?atacante }, 1, 0) AS ?inm)
+          BIND(IF(EXISTS { ?def :debilContra ?atacante }, 1,
+                  IF(EXISTS { ?def :resistenteContra ?atacante }, -1, 0)) AS ?ex)
+        }
+      }
+    }
+    GROUP BY ?mi ?atacante
+  }
+  BIND(IF(?inmune = 1, 0, IF(?suma >= 2, 4, IF(?suma = 1, 2, IF(?suma = 0, 1, IF(?suma = -1, 0.5, 0.25))))) AS ?m)
+  ?atacante :nombre ?nombre .
+}
+GROUP BY ?atacante ?nombre
+HAVING (SUM(IF(?m > 1, 1, 0)) > 0)
+ORDER BY DESC(?debiles) ?nombre

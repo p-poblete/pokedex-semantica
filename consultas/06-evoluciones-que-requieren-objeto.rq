@@ -1,0 +1,15 @@
+# Consulta 6: líneas evolutivas que requieren un objeto (pregunta de la propuesta inicial).
+# Propósito: listar cada paso evolutivo (nodo Evolucion) que necesita un objeto, con su disparador.
+# Parámetros: ninguno.
+# Resultado esperado: una fila por evolución (desde, hacia, objeto, disparador), ordenada por objeto.
+PREFIX : <http://ejemplo.org/pokedex#>
+
+SELECT DISTINCT ?objeto ?desde ?hacia ?disparador
+WHERE {
+  ?ev a :Evolucion ; :desde ?d ; :hacia ?h ; :requiereObjeto ?o .
+  ?o :nombre ?objeto .
+  ?d :nombre ?desde .
+  ?h :nombre ?hacia .
+  OPTIONAL { ?ev :disparador ?t . ?t :nombre ?disparador . FILTER(LANGMATCHES(LANG(?disparador), "es")) }
+}
+ORDER BY ?objeto ?desde

@@ -1,0 +1,32 @@
+# Consulta 9: crear, editar y borrar equipos y miembros (SPARQL Update).
+# Propósito: muestra las operaciones INSERT/DELETE que la app usa por dentro. Siempre escriben en
+#   GRAPH <.../grafo/equipos-usuario>; los literales del usuario (nombre, mote) los escapa rdflib.
+# Parámetros: ejemplo con el equipo :equipo-mi-equipo; la app sustituye los valores ya validados.
+# Resultado esperado: NO se ejecuta desde POST /consultas (solo se muestra). Su efecto se comprueba
+#   en la vista Equipos (corte 5): el cambio aparece en GET /equipos y en el análisis.
+PREFIX :    <http://ejemplo.org/pokedex#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Crear equipo con un miembro
+INSERT DATA {
+  GRAPH <http://ejemplo.org/pokedex/grafo/equipos-usuario> {
+    :entrenador-local :tieneEquipo :equipo-mi-equipo .
+    :equipo-mi-equipo a :Equipo ; :nombre "Mi equipo"@es ; :tieneMiembro :miembro-mi-equipo-1 .
+    :miembro-mi-equipo-1 a :MiembroDeEquipo ; :esDeVariedad :variedad-quagsire ; :nivel 50 .
+  }
+} ;
+
+# Editar: cambiar el nombre del equipo
+WITH <http://ejemplo.org/pokedex/grafo/equipos-usuario>
+DELETE { :equipo-mi-equipo :nombre ?viejo }
+INSERT { :equipo-mi-equipo :nombre "Equipo renombrado"@es }
+WHERE  { :equipo-mi-equipo :nombre ?viejo } ;
+
+# Borrar el equipo y sus miembros
+WITH <http://ejemplo.org/pokedex/grafo/equipos-usuario>
+DELETE { ?m ?p ?o }
+WHERE  { :equipo-mi-equipo :tieneMiembro ?m . ?m ?p ?o } ;
+WITH <http://ejemplo.org/pokedex/grafo/equipos-usuario>
+DELETE WHERE { :equipo-mi-equipo ?p ?o } ;
+WITH <http://ejemplo.org/pokedex/grafo/equipos-usuario>
+DELETE WHERE { :entrenador-local :tieneEquipo :equipo-mi-equipo }

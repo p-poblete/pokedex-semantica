@@ -1,0 +1,34 @@
+# Consulta 7: ¿tiene el equipo una debilidad compartida por 3 o más miembros? (ASK)
+# Propósito: responder sí/no con la misma regla de §3.7: algún tipo atacante frente al que
+#   3 o más miembros tienen multiplicador > 1.
+# Parámetros: VALUES ?equipo (IRI del equipo). Por defecto :equipo-demo.
+# Resultado esperado: true para el equipo demo (Eléctrico).
+PREFIX : <http://ejemplo.org/pokedex#>
+
+ASK {
+  SELECT ?atacante
+  WHERE {
+    {
+      SELECT ?mi ?atacante (SUM(?ex) AS ?suma) (MAX(?inm) AS ?inmune)
+      WHERE {
+        {
+          SELECT DISTINCT ?mi ?atacante ?def ?ex ?inm
+          WHERE {
+            VALUES ?equipo { :equipo-demo }
+            ?equipo :tieneMiembro ?mi .
+            ?mi :esDeVariedad ?var .
+            ?var :esDeTipo ?def .
+            ?atacante a :Tipo .
+            BIND(IF(EXISTS { ?def :inmuneContra ?atacante }, 1, 0) AS ?inm)
+            BIND(IF(EXISTS { ?def :debilContra ?atacante }, 1,
+                    IF(EXISTS { ?def :resistenteContra ?atacante }, -1, 0)) AS ?ex)
+          }
+        }
+      }
+      GROUP BY ?mi ?atacante
+    }
+    BIND(IF(?inmune = 1, 0, IF(?suma >= 2, 4, IF(?suma = 1, 2, IF(?suma = 0, 1, IF(?suma = -1, 0.5, 0.25))))) AS ?m)
+  }
+  GROUP BY ?atacante
+  HAVING (SUM(IF(?m > 1, 1, 0)) >= 3)
+}

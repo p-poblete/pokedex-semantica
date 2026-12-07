@@ -1,0 +1,26 @@
+# Consulta 8: exportar el equipo como grafo schema: (CONSTRUCT).
+# Propósito: demostrar la alineación de vocabularios. La plantilla emite schema:Collection,
+#   schema:name y schema:member a partir de las propiedades propias (:Equipo, :nombre, :tieneMiembro),
+#   sin depender de la inferencia; por eso sirve también para los equipos de usuario.
+# Parámetros: VALUES ?equipo (IRI del equipo). Por defecto :equipo-demo.
+# Resultado esperado: un grafo Turtle con el equipo (schema:Collection, nombre) y sus miembros (nombre = mote o variedad).
+PREFIX :       <http://ejemplo.org/pokedex#>
+PREFIX schema: <http://schema.org/>
+
+CONSTRUCT {
+  ?equipo a schema:Collection ;
+          schema:name ?nombreEquipo ;
+          schema:member ?miembro .
+  ?miembro schema:name ?nombreMiembro .
+}
+WHERE {
+  VALUES ?equipo { :equipo-demo }
+  ?equipo a :Equipo ; :nombre ?nombreEquipo .
+  OPTIONAL {
+    ?equipo :tieneMiembro ?miembro .
+    ?miembro :esDeVariedad ?var .
+    OPTIONAL { ?miembro :mote ?mote }
+    OPTIONAL { ?var :nombre ?nomVar }
+    BIND(COALESCE(?mote, ?nomVar) AS ?nombreMiembro)
+  }
+}

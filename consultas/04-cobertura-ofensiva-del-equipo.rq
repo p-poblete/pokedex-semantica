@@ -1,0 +1,21 @@
+# Consulta 4: cobertura ofensiva del equipo.
+# Propósito: a qué tipos defensores golpean con ventaja (×2) los movimientos elegidos por los miembros,
+#   según el tipoDeMovimiento. Se excluyen los MovimientoEstado (clase deducida por el razonador).
+#   La ventaja se lee de la tabla de tipos: defensor :debilContra tipo del movimiento.
+# Parámetros: VALUES ?equipo (IRI del equipo). Por defecto :equipo-demo.
+# Resultado esperado: una fila por tipo defensor cubierto, con nº de movimientos distintos y sus nombres.
+PREFIX : <http://ejemplo.org/pokedex#>
+
+SELECT ?defensor ?nombre
+       (COUNT(DISTINCT ?mov) AS ?movimientos)
+       (GROUP_CONCAT(DISTINCT ?nomMov; separator=", ") AS ?cuales)
+WHERE {
+  VALUES ?equipo { :equipo-demo }
+  ?equipo :tieneMiembro ?mi .
+  ?mi :usaMovimiento ?mov .
+  ?mov :tipoDeMovimiento ?tipoMov ; :nombre ?nomMov .
+  FILTER NOT EXISTS { ?mov a :MovimientoEstado }
+  ?defensor :debilContra ?tipoMov ; :nombre ?nombre .
+}
+GROUP BY ?defensor ?nombre
+ORDER BY DESC(?movimientos) ?nombre

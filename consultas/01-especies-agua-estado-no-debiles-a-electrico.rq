@@ -1,0 +1,29 @@
+# Consulta 1: búsqueda semántica (pregunta de la propuesta inicial).
+# Propósito: especies de tipo Agua que aprenden algún movimiento de estado y no son débiles a Eléctrico.
+#   Se evalúa sobre la variedadPorDefecto de cada especie (§3.1). Con 1 o 2 tipos, la variedad es
+#   débil (×2 o ×4) si uno de sus tipos es débil al atacante y ningún tipo suyo lo resiste ni es inmune;
+#   esa condición se descarta con FILTER NOT EXISTS.
+#   MovimientoEstado es una clase definida: la deduce el razonador (grafo/inferido) a partir de claseDeDanio.
+# Parámetros: ninguno (tipo atacante fijo en VALUES ?atacante).
+# Resultado esperado: una fila por especie (id, nombre, nº de movimientos de estado).
+#   Incluye a Quagsire (Agua/Tierra: ×0, inmune) y excluye a Gyarados (Agua/Volador: ×4).
+PREFIX : <http://ejemplo.org/pokedex#>
+
+SELECT ?id ?nombre (COUNT(DISTINCT ?mov) AS ?movimientosDeEstado)
+WHERE {
+  VALUES ?atacante { :tipo-electrico }
+  ?especie :variedadPorDefecto ?var ; :idNacional ?id ; :nombre ?nombre .
+  ?var :esDeTipo :tipo-agua .
+  FILTER NOT EXISTS {
+    ?var :esDeTipo ?debil .
+    ?debil :debilContra ?atacante .
+    FILTER NOT EXISTS {
+      ?var :esDeTipo ?otro .
+      { ?otro :resistenteContra ?atacante } UNION { ?otro :inmuneContra ?atacante }
+    }
+  }
+  ?var :aprendeMovimiento ?mov .
+  ?mov a :MovimientoEstado .
+}
+GROUP BY ?id ?nombre
+ORDER BY ?id

@@ -1,0 +1,22 @@
+# Consulta 10: consulta federada a Wikidata (SERVICE).
+# Propósito: seguir el owl:sameAs de algunas especies hacia Wikidata y preguntar allí su etiqueta en
+#   español y su número de Pokédex (P1685), contrastándolo con el idNacional del grafo local.
+# Parámetros: ninguno (especies fijas en VALUES).
+# Resultado esperado: una fila por especie (nombre local, entidad, etiqueta, nº P1685). Depende de Internet:
+#   si Wikidata no responde, la API devuelve el aviso controlado «Wikidata no disponible».
+PREFIX :     <http://ejemplo.org/pokedex#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+
+SELECT ?id ?nombre ?wikidata ?etiqueta ?numeroWikidata
+WHERE {
+  VALUES ?especie { :pikachu :charizard :mewtwo }
+  ?especie :idNacional ?id ; :nombre ?nombre ; owl:sameAs ?wikidata .
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wikidata rdfs:label ?etiqueta .
+    FILTER(LANG(?etiqueta) = "es")
+    OPTIONAL { ?wikidata wdt:P1685 ?numeroWikidata }
+  }
+}
+ORDER BY ?id

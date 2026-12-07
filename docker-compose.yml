@@ -23,6 +23,21 @@ services:
     command: ["python", "scripts/cargar.py"]
     restart: "no"
 
+  api:
+    build: ./api
+    depends_on:
+      fuseki:
+        condition: service_healthy
+      cargador:
+        condition: service_completed_successfully
+    volumes:
+      - ./:/app:ro
+    environment:
+      FUSEKI_URL: http://fuseki:3030/pokedex
+    ports:
+      - "127.0.0.1:8000:8000"   # único puerto publicado, solo en local; Fuseki (3030) no se publica
+    restart: unless-stopped
+
   # Perfil dev: publica Fuseki solo en 127.0.0.1:3030 mediante un proxy TCP.
   fuseki-dev:
     profiles: ["dev"]

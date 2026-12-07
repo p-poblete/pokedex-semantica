@@ -1,0 +1,77 @@
+# Consulta 5: recomendación por reglas (sin IA, solo SPARQL).
+# Propósito: sugerir especies que cubran las debilidades compartidas del equipo.
+#   - Debilidad compartida: tipo atacante frente al que 3 o más miembros tienen multiplicador > 1.
+#   - Se sugieren especies cuya variedadPorDefecto tiene multiplicador < 1 (resiste o es inmune)
+#     frente a al menos una de esas debilidades.
+#   - Se excluyen las especies que ya están en el equipo.
+#   - Orden: nº de debilidades compartidas cubiertas (desc) y suma de estadísticas base (desc). LIMIT 20.
+# Parámetros: VALUES ?equipo (IRI del equipo). Por defecto :equipo-demo.
+# Resultado esperado: hasta 20 filas (id, nombre, cubiertas, cuáles, total de stats base).
+#   Vacío si el equipo no tiene debilidades compartidas (la API lo comunica con un mensaje).
+PREFIX : <http://ejemplo.org/pokedex#>
+
+SELECT ?id ?nombre (COUNT(DISTINCT ?atacante) AS ?cubiertas)
+       (GROUP_CONCAT(DISTINCT ?nomAtk; separator=", ") AS ?cubre) ?total
+WHERE {
+  VALUES ?equipo { :equipo-demo }
+  # Debilidades compartidas del equipo
+  {
+    SELECT ?atacante
+    WHERE {
+      {
+        SELECT ?mi ?atacante (SUM(?ex) AS ?suma) (MAX(?inm) AS ?inmune)
+        WHERE {
+          {
+            SELECT DISTINCT ?mi ?atacante ?def ?ex ?inm
+            WHERE {
+              VALUES ?equipo { :equipo-demo }
+              ?equipo :tieneMiembro ?mi .
+              ?mi :esDeVariedad ?var .
+              ?var :esDeTipo ?def .
+              ?atacante a :Tipo .
+              BIND(IF(EXISTS { ?def :inmuneContra ?atacante }, 1, 0) AS ?inm)
+              BIND(IF(EXISTS { ?def :debilContra ?atacante }, 1,
+                      IF(EXISTS { ?def :resistenteContra ?atacante }, -1, 0)) AS ?ex)
+            }
+          }
+        }
+        GROUP BY ?mi ?atacante
+      }
+      BIND(IF(?inmune = 1, 0, IF(?suma >= 2, 4, IF(?suma = 1, 2, IF(?suma = 0, 1, IF(?suma = -1, 0.5, 0.25))))) AS ?m)
+    }
+    GROUP BY ?atacante
+    HAVING (SUM(IF(?m > 1, 1, 0)) >= 3)
+  }
+  # Multiplicador de cada variedad por defecto frente a cada tipo atacante
+  {
+    SELECT ?var ?atacante (SUM(?ex2) AS ?suma2) (MAX(?inm2) AS ?inmune2)
+    WHERE {
+      {
+        SELECT DISTINCT ?var ?atacante ?def2 ?ex2 ?inm2
+        WHERE {
+          ?esp2 :variedadPorDefecto ?var .
+          ?var :esDeTipo ?def2 .
+          ?atacante a :Tipo .
+          BIND(IF(EXISTS { ?def2 :inmuneContra ?atacante }, 1, 0) AS ?inm2)
+          BIND(IF(EXISTS { ?def2 :debilContra ?atacante }, 1,
+                  IF(EXISTS { ?def2 :resistenteContra ?atacante }, -1, 0)) AS ?ex2)
+        }
+      }
+    }
+    GROUP BY ?var ?atacante
+  }
+  FILTER(?inmune2 = 1 || ?suma2 < 0)
+  ?especie :variedadPorDefecto ?var ; :idNacional ?id ; :nombre ?nombre .
+  ?atacante :nombre ?nomAtk .
+  ?var :psBase ?ps ; :ataqueBase ?at ; :defensaBase ?df ;
+       :ataqueEspBase ?ae ; :defensaEspBase ?de ; :velocidadBase ?ve .
+  BIND(?ps + ?at + ?df + ?ae + ?de + ?ve AS ?total)
+  FILTER NOT EXISTS {
+    ?equipo :tieneMiembro ?mx .
+    ?mx :esDeVariedad ?vx .
+    ?especie :tieneVariedad ?vx .
+  }
+}
+GROUP BY ?id ?nombre ?total
+ORDER BY DESC(?cubiertas) DESC(?total) ?id
+LIMIT 20

@@ -1,0 +1,31 @@
+# Consulta 2: ficha de una especie con datos opcionales (OPTIONAL).
+# Propósito: reunir en una fila lo que se sabe de una especie: nombre, generación, indicadores,
+#   variedades, habilidad oculta (de la variedad por defecto), evoluciones directas con su
+#   disparador y enlace a Wikidata (owl:sameAs). Todo lo que puede faltar va en OPTIONAL.
+# Parámetros: VALUES ?id (número nacional, 1-1025). Por defecto 6 (Charizard).
+# Resultado esperado: una fila con variedades, habilidadOculta, evolucionaA y wikidata (vacíos si no hay).
+PREFIX :    <http://ejemplo.org/pokedex#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?id ?nombre ?generacion ?esLegendaria ?esMitica ?esBebe
+       (GROUP_CONCAT(DISTINCT ?nomVar; separator=" | ") AS ?variedades)
+       (GROUP_CONCAT(DISTINCT ?nomOculta; separator=" | ") AS ?habilidadOculta)
+       (GROUP_CONCAT(DISTINCT ?evo; separator=" | ") AS ?evolucionaA)
+       (SAMPLE(?wd) AS ?wikidata)
+WHERE {
+  VALUES ?id { 6 }
+  ?especie :idNacional ?id ; :nombre ?nombre ; :debutaEn ?gen ;
+           :esLegendaria ?esLegendaria ; :esMitica ?esMitica ; :esBebe ?esBebe ;
+           :tieneVariedad ?v ; :variedadPorDefecto ?vd .
+  ?gen :nombre ?generacion .
+  ?v :nombre ?nomVar .
+  OPTIONAL { ?vd :tieneHabilidadOculta ?h . ?h :nombre ?nomOculta }
+  OPTIONAL {
+    ?ev :desde ?especie ; :hacia ?sig .
+    ?sig :nombre ?nomSig .
+    OPTIONAL { ?ev :disparador ?disp . ?disp :nombre ?nomDisp . FILTER(LANGMATCHES(LANG(?nomDisp), "es")) }
+    BIND(CONCAT(?nomSig, COALESCE(CONCAT(" (", ?nomDisp, ")"), "")) AS ?evo)
+  }
+  OPTIONAL { ?especie owl:sameAs ?wd . FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/")) }
+}
+GROUP BY ?id ?nombre ?generacion ?esLegendaria ?esMitica ?esBebe
