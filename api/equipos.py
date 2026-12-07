@@ -9,8 +9,13 @@ from .sparql import NS, PREFIJOS, ask, consulta_n, filas, local, parametrizar
 ID_EQUIPO = r"^[a-z0-9-]{1,40}$"
 
 
+class IdInvalido(ValueError):
+    pass
+
+
 def iri(id_: str) -> URIRef:
-    assert re.fullmatch(ID_EQUIPO, id_)
+    if not isinstance(id_, str) or not re.fullmatch(ID_EQUIPO, id_):
+        raise IdInvalido(f"Identificador no válido «{id_}»: use 1-40 caracteres de a-z, 0-9 y guion")
     return URIRef(NS + id_)
 
 
@@ -40,7 +45,8 @@ def tabla_tipos() -> tuple[dict, dict]:
 
 def miembros(id_: str) -> list[dict]:
     sel = " ".join(f"?iv{s} ?ev{s} ?b{s}" for s, _, _ in c.STATS.values())
-    pat = " ".join(f"?mi :iv{s} ?iv{s} ; :ev{s} ?ev{s} . ?var :{b} ?b{s} ." for s, b, _ in c.STATS.values())
+    pat = " ".join(f"?var :{b} ?b{s} . OPTIONAL {{ ?mi :iv{s} ?iv{s} }} OPTIONAL {{ ?mi :ev{s} ?ev{s} }}"
+                   for s, b, _ in c.STATS.values())
     q = PREFIJOS + f"""SELECT ?mi ?mote ?nivel ?var ?nomVar ?aumenta ?disminuye ?naturaleza {sel}
         WHERE {{ VALUES ?equipo {{ :equipo-demo }} ?equipo :tieneMiembro ?mi .
           ?mi :esDeVariedad ?var ; :nivel ?nivel . ?var :nombre ?nomVar . {pat}
@@ -53,15 +59,28 @@ def miembros(id_: str) -> list[dict]:
             equipo=iri(id_))):
         tipos.setdefault(f["mi"], []).append(local(f["t"]).removeprefix("tipo-"))
     por_iri = {v[2]: k for k, v in c.STATS.items()}
+    config: dict[str, dict] = {}
+    for f in filas(PREFIJOS + parametrizar(
+            "SELECT ?mi ?p ?o WHERE { VALUES ?equipo { :equipo-demo } ?equipo :tieneMiembro ?mi . "
+            "VALUES ?p { :habilidadElegida :llevaObjeto :usaMovimiento :tieneNaturaleza } ?mi ?p ?o }", equipo=iri(id_))):
+        d = config.setdefault(f["mi"], {"movimientos": []})
+        if local(f["p"]) == "usaMovimiento":
+            d["movimientos"].append(local(f["o"]))
+        else:
+            d[{"habilidadElegida": "habilidad", "llevaObjeto": "objeto", "tieneNaturaleza": "naturalezaId"}[local(f["p"])]] = local(f["o"])
     res = []
     for f in filas(parametrizar(q, equipo=iri(id_))):
-        ivs = {k: f[f"iv{v[0]}"] for k, v in c.STATS.items()}
-        evs = {k: f[f"ev{v[0]}"] for k, v in c.STATS.items()}
+        ivs = {k: f.get(f"iv{v[0]}", 31) for k, v in c.STATS.items()}
+        evs = {k: f.get(f"ev{v[0]}", 0) for k, v in c.STATS.items()}
         bases = {k: f[f"b{v[0]}"] for k, v in c.STATS.items()}
         res.append({
             "id": local(f["mi"]), "mote": f.get("mote"), "variedad": local(f["var"]), "nombre": f["nomVar"],
             "nivel": f["nivel"], "naturaleza": f.get("naturaleza"),
             "tipos": sorted(tipos.get(f["mi"], [])),
+            "variedadId": local(f["var"]), "iv": ivs, "ev": evs,
+            "habilidad": config.get(f["mi"], {}).get("habilidad"), "objeto": config.get(f["mi"], {}).get("objeto"),
+            "naturalezaId": config.get(f["mi"], {}).get("naturalezaId"),
+            "movimientos": sorted(config.get(f["mi"], {}).get("movimientos", [])),
             "estadisticas": c.estadisticas_reales(
                 bases, ivs, evs, f["nivel"],
                 por_iri.get(local(f["aumenta"])) if "aumenta" in f else None,

@@ -169,3 +169,14 @@ def test_ficha_y_export(fuseki, sin_pokeapi):
     assert f["grafo"]["nombre"] == "Quagsire" and f["pokeapi"] is None and f["aviso"]
     assert cliente.get("/equipos/equipo-demo/export").headers["content-type"].startswith("text/turtle")
     assert cliente.get("/equipos/no-existe/analisis").status_code == 404
+
+
+@pytest.mark.integracion
+def test_catalogo_y_opciones_de_variedad(fuseki):
+    c = cliente.get("/catalogo").json()
+    assert len(c["naturalezas"]) == 25 and c["objetos"] and any(v["id"] == "variedad-charizard" for v in c["variedades"])
+    o = cliente.get("/variedades/variedad-charizard/opciones").json()
+    assert "habilidad-blaze" in {h["id"] for h in o["habilidades"]}
+    assert "mov-flamethrower" in {m["id"] for m in o["movimientos"]}
+    assert cliente.get("/variedades/variedad-no-existe/opciones").status_code == 404
+    assert cliente.get("/variedades/x%20y/opciones").status_code == 422

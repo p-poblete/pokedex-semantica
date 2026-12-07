@@ -14,6 +14,8 @@ from rdflib.term import Node
 
 NS = "http://ejemplo.org/pokedex#"
 GRAFO = "http://ejemplo.org/pokedex/grafo/"
+G_USUARIO = GRAFO + "equipos-usuario"
+G_EJEMPLO = GRAFO + "equipos-ejemplo"
 RAIZ = Path(__file__).resolve().parent.parent
 PREFIJOS = f"PREFIX : <{NS}>\nPREFIX schema: <http://schema.org/>\nPREFIX owl: <http://www.w3.org/2002/07/owl#>\n"
 
@@ -40,6 +42,23 @@ def consultar(q: str, aceptar: str = "application/sparql-results+json", timeout:
     if r.status_code >= 400:
         raise ConsultaFallida(r.text[:300])
     return r
+
+
+def actualizar(q: str, timeout: float = 30) -> None:
+    """Ejecuta un SPARQL Update (las escrituras de equipos; siempre sobre grafo/equipos-usuario)."""
+    try:
+        r = httpx.post(f"{fuseki_url()}/update", data={"update": q}, timeout=timeout)
+    except httpx.ConnectError as e:
+        raise FusekiNoDisponible(str(e)) from e
+    except httpx.HTTPError as e:
+        raise ConsultaFallida(f"{type(e).__name__}: {e}") from e
+    if r.status_code >= 400:
+        raise ConsultaFallida(r.text[:300])
+
+
+def partir(texto: str | None, sep: str = "|") -> list[str]:
+    """Divide un GROUP_CONCAT; la cadena vacía (sin valores) da lista vacía, no ['']."""
+    return [x for x in (texto or "").split(sep) if x]
 
 
 def parametrizar(q: str, **terminos: Node) -> str:
