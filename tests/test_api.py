@@ -156,6 +156,14 @@ def test_sugerencias_demo(fuseki):
 
 
 @pytest.mark.integracion
+def test_ficha_defensa(fuseki, sin_pokeapi):
+    def defensa(i):
+        return {d["tipo"]: d["multiplicador"] for d in cliente.get(f"/especies/{i}").json()["grafo"]["defensa"]}
+    assert len(defensa(130)) == 18 and defensa(130)["electrico"] == 4      # Gyarados
+    assert defensa(445)["electrico"] == 0 and defensa(445)["hielo"] == 4   # Garchomp
+
+
+@pytest.mark.integracion
 def test_ficha_y_export(fuseki, sin_pokeapi):
     f = cliente.get("/especies/195").json()
     assert f["grafo"]["nombre"] == "Quagsire" and f["pokeapi"] is None and f["aviso"]

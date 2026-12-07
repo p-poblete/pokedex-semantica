@@ -106,11 +106,17 @@ def ficha(id: int = EspeciePath):
     for v in var[:1]:
         for k in ("tipos", "habilidades"):
             v[k] = v[k].split("|")
+    defensa = []
+    if var:
+        tabla, nombres = equipos.tabla_tipos()
+        slugs = [s for s in map(calculo.slug_tipo, var[0]["tipos"]) if s]
+        defensa = [{"tipo": t, "nombre": nombres.get(t, t),
+                    "multiplicador": calculo.multiplicador(slugs, t, tabla)} for t in calculo.TIPOS]
     vivo, aviso = pokeapi.en_vivo(id)
     return {
         "id": id,
         "grafo": {"fuente": "Grafo de conocimiento (Fuseki: grafos propio, pokeapi y wikidata)",
-                  **ficha_, "variedadPorDefecto": var[0] if var else None},
+                  **ficha_, "variedadPorDefecto": var[0] if var else None, "defensa": defensa},
         "pokeapi": vivo,
         "aviso": aviso,
     }
@@ -194,7 +200,7 @@ def listar_consultas():
              "ejecutable": c.ejecutable, "usaEquipo": c.usa_equipo} for c in catalogo().values()]
 
 
-@app.post("/consultas/{nombre}")
+@app.post("/consultas/{nombre:path}")
 def ejecutar_consulta(nombre: str, equipo: str | None = Query(None, pattern=equipos.ID_EQUIPO)):
     c = catalogo().get(nombre)
     if c is None:
