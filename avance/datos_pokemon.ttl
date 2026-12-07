@@ -1,0 +1,303 @@
+@prefix :      <http://ejemplo.org/pokedex#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ejemplo.org/pokedex-datos>  a  owl:Ontology ;
+    owl:imports   <http://ejemplo.org/pokedex> ;
+    owl:versionInfo  "1.0" ;
+    rdfs:label    "Datos de ejemplo del dominio Pokémon"@es .
+
+###################################################################
+# 1. TIPOS ELEMENTALES (11) y su efectividad de combate
+###################################################################
+
+:tipo-fuego      a  :Tipo ;  :nombre "Fuego"@es .
+:tipo-agua       a  :Tipo ;  :nombre "Agua"@es .
+:tipo-planta     a  :Tipo ;  :nombre "Planta"@es .
+:tipo-electrico  a  :Tipo ;  :nombre "Eléctrico"@es .
+:tipo-volador    a  :Tipo ;  :nombre "Volador"@es .
+:tipo-veneno     a  :Tipo ;  :nombre "Veneno"@es .
+:tipo-tierra     a  :Tipo ;  :nombre "Tierra"@es .
+:tipo-acero      a  :Tipo ;  :nombre "Acero"@es .
+:tipo-lucha      a  :Tipo ;  :nombre "Lucha"@es .
+:tipo-dragon     a  :Tipo ;  :nombre "Dragón"@es .
+:tipo-hada       a  :Tipo ;  :nombre "Hada"@es .
+
+# --- Debilidades (daño aumentado x2), extraídas de la tabla oficial ---
+:tipo-agua       :debilContra  :tipo-electrico , :tipo-planta .
+:tipo-fuego      :debilContra  :tipo-agua , :tipo-tierra .
+:tipo-electrico  :debilContra  :tipo-tierra .
+:tipo-planta     :debilContra  :tipo-fuego , :tipo-volador , :tipo-veneno .
+:tipo-volador    :debilContra  :tipo-electrico .
+:tipo-veneno     :debilContra  :tipo-tierra .
+:tipo-lucha      :debilContra  :tipo-volador , :tipo-hada .
+:tipo-dragon     :debilContra  :tipo-hada .
+:tipo-hada       :debilContra  :tipo-veneno , :tipo-acero .
+:tipo-acero      :debilContra  :tipo-fuego , :tipo-tierra , :tipo-lucha .
+
+# --- Resistencias (daño reducido x0.5; la inmunidad x0 se modela
+#     como el caso límite de resistencia) ---
+:tipo-agua       :resistenteContra  :tipo-fuego .
+:tipo-fuego      :resistenteContra  :tipo-planta .
+:tipo-planta     :resistenteContra  :tipo-agua , :tipo-electrico .
+:tipo-tierra     :resistenteContra  :tipo-electrico .   # inmunidad x0
+:tipo-veneno     :resistenteContra  :tipo-planta , :tipo-lucha .
+:tipo-volador    :resistenteContra  :tipo-planta , :tipo-lucha .
+:tipo-hada       :resistenteContra  :tipo-lucha .
+:tipo-acero      :resistenteContra  :tipo-planta .
+
+###################################################################
+# 2. REGIONES (2) Y GENERACIONES (2)
+###################################################################
+
+:region-kanto   a  :Region ;  :nombre "Kanto"@es ;
+    :descripcion "Región de la primera generación, basada en Japón oriental."@es .
+:region-sinnoh  a  :Region ;  :nombre "Sinnoh"@es ;
+    :descripcion "Región de la cuarta generación, basada en la isla de Hokkaido."@es .
+
+:generacion-1  a  :Generacion ;  :nombre "Primera generación"@es ;
+    :anioLanzamiento 1996 ;
+    :descripcion "Pokémon Rojo y Verde (Japón, 1996); región Kanto."@es .
+:generacion-4  a  :Generacion ;  :nombre "Cuarta generación"@es ;
+    :anioLanzamiento 2006 ;
+    :descripcion "Pokémon Diamante y Perla (Japón, 2006); región Sinnoh."@es .
+
+###################################################################
+# 3. HABILIDADES (10)
+###################################################################
+
+:habilidad-mar-llamas  a  :Habilidad ;  :nombre "Mar Llamas"@es ;
+    :descripcion "Aumenta la potencia de los movimientos de Fuego cuando los PS están bajos."@es .
+:habilidad-torrente  a  :Habilidad ;  :nombre "Torrente"@es ;
+    :descripcion "Aumenta la potencia de los movimientos de Agua cuando los PS están bajos."@es .
+:habilidad-espesura  a  :Habilidad ;  :nombre "Espesura"@es ;
+    :descripcion "Aumenta la potencia de los movimientos de Planta cuando los PS están bajos."@es .
+:habilidad-intimidacion  a  :Habilidad ;  :nombre "Intimidación"@es ;
+    :descripcion "Reduce el ataque del rival al entrar en combate."@es .
+:habilidad-electricidad-estatica  a  :Habilidad ;  :nombre "Electricidad Estática"@es ;
+    :descripcion "Puede paralizar al contacto directo con el cuerpo."@es .
+:habilidad-cura-natural  a  :Habilidad ;  :nombre "Cura Natural"@es ;
+    :descripcion "Cura los problemas de estado al cambiar de Pokémon."@es .
+:habilidad-expuesto  a  :Habilidad ;  :nombre "Expuesto"@es ;
+    :descripcion "Evita que el objeto que porta el Pokémon le sea robado."@es .
+:habilidad-vigor  a  :Habilidad ;  :nombre "Vigor"@es ;
+    :descripcion "Aumenta la velocidad tras encogerse por un ataque."@es .
+:habilidad-velo-arena  a  :Habilidad ;  :nombre "Velo Arena"@es ;
+    :descripcion "Aumenta la evasión en tormenta de arena."@es .
+:habilidad-afortunado  a  :Habilidad ;  :nombre "Afortunado"@es ;
+    :descripcion "Multiplica la probabilidad de efectos adicionales de los movimientos."@es .
+
+###################################################################
+# 4. MOVIMIENTOS (16)
+#    Los movimientos de estado no llevan tipo ni potencia en este
+#    modelo (no causan daño directo); los curativos tienen
+#    :esCurativo true y el razonador los clasifica como
+#    :MovimientoDeCuracion.
+###################################################################
+
+:lanzallamas  a  :Movimiento ;  :nombre "Lanzallamas"@es ;
+    :categoria "especial" ;  :potencia 90 ;
+    :esDeTipoMov :tipo-fuego .
+:hidrobomba  a  :Movimiento ;  :nombre "Hidrobomba"@es ;
+    :categoria "especial" ;  :potencia 110 ;
+    :esDeTipoMov :tipo-agua .
+:surf  a  :Movimiento ;  :nombre "Surf"@es ;
+    :categoria "especial" ;  :potencia 90 ;
+    :esDeTipoMov :tipo-agua .
+:rayo  a  :Movimiento ;  :nombre "Rayo"@es ;
+    :categoria "especial" ;  :potencia 90 ;
+    :esDeTipoMov :tipo-electrico .
+:hoja-afilada  a  :Movimiento ;  :nombre "Hoja Afilada"@es ;
+    :categoria "físico" ;  :potencia 55 ;
+    :esDeTipoMov :tipo-planta .
+:energibola  a  :Movimiento ;  :nombre "Energibola"@es ;
+    :categoria "especial" ;  :potencia 90 ;
+    :esDeTipoMov :tipo-planta .
+:terremoto  a  :Movimiento ;  :nombre "Terremoto"@es ;
+    :categoria "físico" ;  :potencia 100 ;
+    :esDeTipoMov :tipo-tierra .
+:esfera-aural  a  :Movimiento ;  :nombre "Esfera Aural"@es ;
+    :categoria "especial" ;  :potencia 80 ;
+    :esDeTipoMov :tipo-lucha .
+:pulso-dragon  a  :Movimiento ;  :nombre "Pulso Dragón"@es ;
+    :categoria "especial" ;  :potencia 85 ;
+    :esDeTipoMov :tipo-dragon .
+
+:salpicar  a  :Movimiento ;  :nombre "Salpicar"@es ;
+    :categoria "estado" ;
+    :descripcion "Movimiento célebremente inútil: no afecta a nadie."@es .
+:drenadoras  a  :Movimiento ;  :nombre "Drenadoras"@es ;
+    :categoria "estado" ;
+    :descripcion "Siembra semillas que drenan PS al rival en cada turno."@es .
+:danza-dragon  a  :Movimiento ;  :nombre "Danza Dragón"@es ;
+    :categoria "estado" ;
+    :descripcion "Aumenta el ataque y el ataque especial del usuario."@es .
+:onda-trueno  a  :Movimiento ;  :nombre "Onda Trueno"@es ;
+    :categoria "estado" ;
+    :descripcion "Paraliza al objetivo."@es .
+:recuperacion  a  :Movimiento ;  :nombre "Recuperación"@es ;
+    :categoria "estado" ;  :esCurativo true ;
+    :descripcion "Restaura la mitad de los PS máximos del usuario."@es .
+:aromaterapia  a  :Movimiento ;  :nombre "Aromaterapia"@es ;
+    :categoria "estado" ;  :esCurativo true ;
+    :descripcion "Cura todos los problemas de estado del equipo."@es .
+:respiro  a  :Movimiento ;  :nombre "Respiro"@es ;
+    :categoria "estado" ;  :esCurativo true ;
+    :descripcion "Restaura los PS del usuario descansando en el aire."@es .
+
+###################################################################
+# 5. ESPECIES POKÉMON (15)
+#    Cada especie: nombre, ID nacional, altura (m), peso (kg),
+#    tipos, generación de debut, región(es), movimientos,
+#    habilidades y línea evolutiva cuando aplica.
+###################################################################
+
+:magikarp  a  :EspeciePokemon ;
+    :nombre "Magikarp"@es ;  :idNacional 129 ;
+    :altura "0.9"^^xsd:decimal ;  :peso "10.0"^^xsd:decimal ;
+    :esDeTipo :tipo-agua ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto , :region-sinnoh ;
+    :aprendeMovimiento :salpicar ;
+    :evolucionaA :gyarados ;
+    owl:sameAs <https://pokeapi.co/api/v2/pokemon-species/129/> .
+
+:gyarados  a  :EspeciePokemon ;
+    :nombre "Gyarados"@es ;  :idNacional 130 ;
+    :altura "6.5"^^xsd:decimal ;  :peso "235.0"^^xsd:decimal ;
+    :esDeTipo :tipo-agua , :tipo-volador ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto , :region-sinnoh ;
+    :aprendeMovimiento :hidrobomba , :danza-dragon ;
+    :tieneHabilidad :habilidad-intimidacion ;
+    owl:sameAs <https://pokeapi.co/api/v2/pokemon-species/130/> .
+
+:charmander  a  :EspeciePokemon ;
+    :nombre "Charmander"@es ;  :idNacional 4 ;
+    :altura "0.6"^^xsd:decimal ;  :peso "8.5"^^xsd:decimal ;
+    :esDeTipo :tipo-fuego ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto ;
+    :aprendeMovimiento :lanzallamas ;
+    :tieneHabilidad :habilidad-mar-llamas ;
+    :evolucionaA :charmeleon .
+
+:charmeleon  a  :EspeciePokemon ;
+    :nombre "Charmeleon"@es ;  :idNacional 5 ;
+    :altura "1.1"^^xsd:decimal ;  :peso "19.0"^^xsd:decimal ;
+    :esDeTipo :tipo-fuego ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto ;
+    :aprendeMovimiento :lanzallamas ;
+    :tieneHabilidad :habilidad-mar-llamas ;
+    :evolucionaA :charizard .
+
+:charizard  a  :EspeciePokemon ;
+    :nombre "Charizard"@es ;  :idNacional 6 ;
+    :altura "1.7"^^xsd:decimal ;  :peso "90.5"^^xsd:decimal ;
+    :esDeTipo :tipo-fuego , :tipo-volador ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto ;
+    :aprendeMovimiento :lanzallamas ;
+    :tieneHabilidad :habilidad-mar-llamas .
+
+:pikachu  a  :EspeciePokemon ;
+    :nombre "Pikachu"@es ;  :idNacional 25 ;
+    :altura "0.4"^^xsd:decimal ;  :peso "6.0"^^xsd:decimal ;
+    :esDeTipo :tipo-electrico ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto ;
+    :aprendeMovimiento :rayo , :onda-trueno ;
+    :tieneHabilidad :habilidad-electricidad-estatica .
+
+:bulbasaur  a  :EspeciePokemon ;
+    :nombre "Bulbasaur"@es ;  :idNacional 1 ;
+    :altura "0.7"^^xsd:decimal ;  :peso "6.9"^^xsd:decimal ;
+    :esDeTipo :tipo-planta , :tipo-veneno ;
+    :debutaEn :generacion-1 ;
+    :apareceEn :region-kanto ;
+    :aprendeMovimiento :hoja-afilada , :drenadoras ;
+    :tieneHabilidad :habilidad-espesura .
+
+:piplup  a  :EspeciePokemon ;
+    :nombre "Piplup"@es ;  :idNacional 393 ;
+    :altura "0.4"^^xsd:decimal ;  :peso "5.2"^^xsd:decimal ;
+    :esDeTipo :tipo-agua ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :tieneHabilidad :habilidad-torrente ;
+    :evolucionaA :prinplup .
+
+:prinplup  a  :EspeciePokemon ;
+    :nombre "Prinplup"@es ;  :idNacional 394 ;
+    :altura "0.8"^^xsd:decimal ;  :peso "23.0"^^xsd:decimal ;
+    :esDeTipo :tipo-agua ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :tieneHabilidad :habilidad-torrente ;
+    :evolucionaA :empoleon .
+
+:empoleon  a  :EspeciePokemon ;
+    :nombre "Empoleon"@es ;  :idNacional 395 ;
+    :altura "1.7"^^xsd:decimal ;  :peso "84.5"^^xsd:decimal ;
+    :esDeTipo :tipo-agua , :tipo-acero ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :aprendeMovimiento :hidrobomba ;
+    :tieneHabilidad :habilidad-torrente .
+
+:roserade  a  :EspeciePokemon ;
+    :nombre "Roserade"@es ;  :idNacional 407 ;
+    :altura "0.9"^^xsd:decimal ;  :peso "14.5"^^xsd:decimal ;
+    :esDeTipo :tipo-planta , :tipo-veneno ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :aprendeMovimiento :energibola , :aromaterapia ;
+    :tieneHabilidad :habilidad-cura-natural .
+
+:gastrodon  a  :EspeciePokemon ;
+    :nombre "Gastrodon"@es ;  :idNacional 423 ;
+    :altura "0.9"^^xsd:decimal ;  :peso "29.9"^^xsd:decimal ;
+    :esDeTipo :tipo-agua , :tipo-tierra ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :aprendeMovimiento :surf , :recuperacion ;
+    :tieneHabilidad :habilidad-expuesto .
+
+:lucario  a  :EspeciePokemon ;
+    :nombre "Lucario"@es ;  :idNacional 448 ;
+    :altura "1.2"^^xsd:decimal ;  :peso "54.0"^^xsd:decimal ;
+    :esDeTipo :tipo-lucha , :tipo-acero ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :aprendeMovimiento :esfera-aural ;
+    :tieneHabilidad :habilidad-vigor .
+
+:garchomp  a  :EspeciePokemon ;
+    :nombre "Garchomp"@es ;  :idNacional 445 ;
+    :altura "1.8"^^xsd:decimal ;  :peso "95.0"^^xsd:decimal ;
+    :esDeTipo :tipo-dragon , :tipo-tierra ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :aprendeMovimiento :terremoto , :pulso-dragon ;
+    :tieneHabilidad :habilidad-velo-arena .
+
+:togekiss  a  :EspeciePokemon ;
+    :nombre "Togekiss"@es ;  :idNacional 468 ;
+    :altura "1.5"^^xsd:decimal ;  :peso "38.0"^^xsd:decimal ;
+    :esDeTipo :tipo-hada , :tipo-volador ;
+    :debutaEn :generacion-4 ;
+    :apareceEn :region-sinnoh ;
+    :aprendeMovimiento :respiro ;
+    :tieneHabilidad :habilidad-afortunado .
+
+###################################################################
+# 6. ENTRENADOR (1): la Campeona Cynthia y su equipo de Sinnoh
+###################################################################
+
+:cynthia  a  :Entrenador ;
+    :nombre "Cynthia"@es ;
+    :descripcion "Campeona de la Liga Pokémon de Sinnoh."@es ;
+    :tieneEnEquipo :garchomp , :roserade , :togekiss , :lucario , :gastrodon .

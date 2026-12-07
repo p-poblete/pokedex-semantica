@@ -1,0 +1,71 @@
+@prefix :        <http://ejemplo.org/pokedex#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema:  <http://schema.org/> .
+@prefix dbr:     <http://dbpedia.org/resource/> .
+
+<http://ejemplo.org/pokedex-alineamiento>  a  owl:Ontology ;
+    owl:imports   <http://ejemplo.org/pokedex> ;
+    owl:versionInfo  "1.0" ;
+    rdfs:label    "Alineamiento de la ontología Pokémon con vocabularios externos"@es .
+
+###################################################################
+# 1. PROPIEDADES EQUIVALENTES (owl:equivalentProperty)
+###################################################################
+
+# (a) El nombre canónico del recurso. Ambas propiedades cumplen la
+#     misma función semántica: designar el rótulo principal del
+#     recurso. Toda tripleta con :nombre puede reescribirse con
+#     schema:name sin pérdida de significado dentro del dominio.
+:nombre  owl:equivalentProperty  schema:name .
+
+# (b) Descripción textual del recurso: misma función que
+#     schema:description (resumen legible por humanos).
+:descripcion  owl:equivalentProperty  schema:description .
+
+# (c) Altura del recurso. schema:height define "la altura del ítem";
+#     nuestro :altura la expresa en metros (convención documentada en
+#     la ontología), por lo que la equivalencia es semántica y de
+#     unidades explícitas.
+:altura  owl:equivalentProperty  schema:height .
+
+# (d) Peso del recurso. schema:weight ("el peso del ítem"), con la
+#     convención de kilogramos documentada.
+:peso  owl:equivalentProperty  schema:weight .
+
+###################################################################
+# 2. CORRESPONDENCIAS DE CLASES (rdfs:subClassOf DELIBERADO)
+#
+#    Se usa subClassOf y NO owl:equivalentClass porque la inclusión
+#    es estricta: todo entrenador Pokémon es una persona ficticia,
+#    pero schema:Person también cubre personas reales y de otros
+#    dominios, así que NO toda persona es un entrenador. Declarar
+#    equivalencia sería inventar una identidad que no existe.
+###################################################################
+
+:Entrenador  rdfs:subClassOf  schema:Person .
+
+:Region  rdfs:subClassOf  schema:Place .
+
+###################################################################
+# 3. ENLACES DE IDENTIDAD ENTRE INDIVIDUOS (owl:sameAs)
+#
+#    Los individuos del proyecto modelan ESPECIES Pokémon (formas
+#    base, no ejemplares). DBpedia describe el mismo referente: la
+#    especie ficticia tal como la define la enciclopedia (recursos
+#    tipados como dbo:FictionalCharacter). Identidad justificada al
+#    nivel de especie. NO se declara sameAs con ejemplares concretos
+#    (p. ej., el Charizard de Ash en el anime), que son individuos
+#    distintos.
+###################################################################
+
+:charizard  owl:sameAs  dbr:Charizard .
+:garchomp   owl:sameAs  dbr:Garchomp .
+:lucario    owl:sameAs  dbr:Lucario .
+
+# Enlaces con la fuente externa del proyecto (PokeAPI), patrón
+# son exactamente Magikarp y Gyarados en el catálogo canónico.
+:magikarp   owl:sameAs  <https://pokeapi.co/api/v2/pokemon-species/129/> .
+:gyarados   owl:sameAs  <https://pokeapi.co/api/v2/pokemon-species/130/> .

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#nombre">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">nombre</rdfs:label>
+    <rdfs:comment xml:lang="es">Nombre canónico en español del recurso (especie, tipo, movimiento, habilidad, región, generación o entrenador). Aplica a cualquier recurso del dominio; se alinea con schema:name.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#MovimientoDeCuracion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Movimiento de curación</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdfs:comment xml:lang="es">Clase definida (no primitiva): todo movimiento cuyo atributo esCurativo es verdadero. Un razonador clasifica automáticamente los movimientos que cumplen la condición.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb1"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#evolucionaA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="es">evoluciona a</rdfs:label>
+    <rdfs:comment xml:lang="es">Línea evolutiva: la especie de origen se transforma en la de destino. Es transitiva (si A evoluciona a B y B a C, entonces A evoluciona a C).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#esDeTipoMov">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">es de tipo (movimiento)</rdfs:label>
+    <rdfs:comment xml:lang="es">Tipo elemental asociado al movimiento. Se modela como propiedad independiente de esDeTipo para no mezclar dominios: esDeTipo conecta especies y esDeTipoMov conecta movimientos.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#tieneHabilidad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">tiene habilidad</rdfs:label>
+    <rdfs:comment xml:lang="es">Habilidades que la especie puede poseer (de una a tres).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Habilidad"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#apareceEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">aparece en</rdfs:label>
+    <rdfs:comment xml:lang="es">Regiones del mundo Pokémon donde puede encontrarse la especie (relación M:N).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Region"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#esCurativo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">es curativo</rdfs:label>
+    <rdfs:comment xml:lang="es">Indica si el movimiento restaura PS o cura estados al usuario o aliados. Su valor verdadero define la clase MovimientoDeCuracion.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#idNacional">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="es">número de Pokédex nacional</rdfs:label>
+    <rdfs:comment xml:lang="es">Identificador numérico nacional de la especie. Funcional: cada especie tiene exactamente un número.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#altura">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">altura</rdfs:label>
+    <rdfs:comment xml:lang="es">Altura típica de la especie en metros (xsd:decimal).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#EspeciePokemon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Especie Pokémon</rdfs:label>
+    <rdfs:comment xml:lang="es">Una especie de Pokémon identificada por su número de la Pokédex nacional. El proyecto modela especies, no ejemplares individuales: cada individuo de esta clase representa a la especie en su forma base.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb4">
+    <rdf:first rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb2"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#Generacion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Generación</rdfs:label>
+    <rdfs:comment xml:lang="es">Generación de videojuegos en la que debutaron especies y movimientos; se caracteriza por su año de lanzamiento.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#resistenteContra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">es resistente contra</rdfs:label>
+    <rdfs:comment xml:lang="es">Efectividad defensiva entre tipos: el primer tipo recibe daño reducido (x0.5) o anulado (x0, inmunidad) de ataques del segundo.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#debilContra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">es débil contra</rdfs:label>
+    <rdfs:comment xml:lang="es">Efectividad ofensiva entre tipos: el primer tipo recibe daño aumentado (x2) de ataques del segundo. Relación dirigida y NO simétrica.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#potencia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">potencia</rdfs:label>
+    <rdfs:comment xml:lang="es">Potencia base del movimiento (solo para movimientos que causan daño).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#descripcion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">descripción</rdfs:label>
+    <rdfs:comment xml:lang="es">Descripción textual breve del recurso. Aplica a cualquier recurso del dominio; se alinea con schema:description.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#Region">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Región</rdfs:label>
+    <rdfs:comment xml:lang="es">Región del mundo Pokémon donde pueden encontrarse especies (Kanto, Sinnoh, ...).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="http://ejemplo.org/pokedex#esCurativo"/>
+    <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#tieneEnEquipo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">tiene en equipo</rdfs:label>
+    <rdfs:comment xml:lang="es">Relación entre un entrenador y las especies que forman su equipo.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Entrenador"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#anioLanzamiento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="es">año de lanzamiento</rdfs:label>
+    <rdfs:comment xml:lang="es">Año de lanzamiento en Japón de la primera pareja de juegos de la generación. Funcional: cada generación tiene exactamente un año.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Generacion"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <owl:versionInfo>1.0</owl:versionInfo>
+    <rdfs:label xml:lang="es">Ontología Pokémon de la pokedex semántica</rdfs:label>
+    <rdfs:comment xml:lang="es">Ontología inicial del proyecto final de Web Semántica y Ontologías. Representa el dominio Pokémon: especies, tipos elementales, movimientos, habilidades, regiones, generaciones y entrenadores. Extiende el modelo conceptual presentado en la propuesta de la semana 13 y modela la efectividad de tipos mediante dos propiedades de objeto entre clases de tipo.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#Habilidad">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Habilidad</rdfs:label>
+    <rdfs:comment xml:lang="es">Rasgo pasivo que modifica el desarrollo del combate y que una especie puede poseer.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb10">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Region"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb11"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#categoria">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">categoría</rdfs:label>
+    <rdfs:comment xml:lang="es">Categoría del movimiento: 'físico', 'especial' o 'estado'.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#aprendeMovimiento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">aprende movimiento</rdfs:label>
+    <rdfs:comment xml:lang="es">Repertorio de movimientos que la especie puede ejecutar (relación M:N).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb6">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb7">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#debutaEn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">debuta en</rdfs:label>
+    <rdfs:comment xml:lang="es">Generación del juego en la que la especie debutó (relación N:1; cada especie debutó exactamente en una generación).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Generacion"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb9">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Habilidad"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb10"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#peso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">peso</rdfs:label>
+    <rdfs:comment xml:lang="es">Peso típico de la especie en kilogramos (xsd:decimal).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb11">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Generacion"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb12"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#Tipo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Tipo elemental</rdfs:label>
+    <rdfs:comment xml:lang="es">Tipo elemental del universo Pokémon (Agua, Fuego, Planta, Eléctrico...). Entre tipos se modelan las relaciones de efectividad del combate.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#esDeTipo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">es de tipo</rdfs:label>
+    <rdfs:comment xml:lang="es">Relación N:M entre una especie y sus tipos elementales (uno o dos por especie).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#EspeciePokemon"/>
+    <rdfs:range rdf:resource="http://ejemplo.org/pokedex#Tipo"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#Entrenador">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Entrenador</rdfs:label>
+    <rdfs:comment xml:lang="es">Persona que captura, entrena y reúne un equipo de Pokémon. Se representa al menos un entrenador destacado con su equipo.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb3">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb8">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Movimiento"/>
+    <rdf:rest rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+    <owl:members rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb6"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n29c2f8d8483f461c86656a619a3ad3fcb12">
+    <rdf:first rdf:resource="http://ejemplo.org/pokedex#Entrenador"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#Movimiento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Movimiento</rdfs:label>
+    <rdfs:comment xml:lang="es">Movimiento de combate que una especie puede aprender. Se clasifica por categoría (físico, especial o estado) y, si causa daño, por potencia.</rdfs:comment>
+  </rdf:Description>
+</rdf:RDF>
