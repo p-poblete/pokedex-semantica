@@ -27,4 +27,10 @@
 - Indicadores obligatorios en `consultas/02-ficha-de-especie.rq`.
 - Aceptados de cortes 0–2: plan B sin timeout real; el cargador no vacía un grafo sin archivos; falta `.dockerignore`; README sin fuentes; captura de Protégé para C2 (la hace Piero).
 
-**Siguiente paso:** corte 4 (web React + Vite + TS: Pokédex, Ficha con PokeAPI en vivo, Consultas), según `docs/spec.md`.
+**Corte 4 (cerrado, commit `916f32d`):** web React+Vite+TS en `web/` servida por la API (8000); `web/dist` versionado; `GET /especies/{id}` con multiplicadores defensivos (test); `POST /consultas/{nombre:path}` da 404 para `..%2F`.
+- Dirección visual **B integrada** con fuentes autoalojadas (Chakra Petch, IBM Plex Sans/Mono). Maqueta en `docs/maquetas/` (sin versionar; decide Piero).
+- Desviaciones aceptadas de la maqueta: sin «Razonamiento» en la nav; selector de equipo en Consultas; una columna en ≤860 px.
+- Tests: 72 en verde; 15 de integración requieren `docker compose --profile dev up -d`. Tras cambiar código de la API, `docker compose restart api` (uvicorn sin recarga).
+- Pendientes menores para el corte 5: leyenda de fuentes fija en `web/src/vistas/Consultas.tsx:85`; aviso «Wikidata no disponible» ante cualquier fallo de la consulta 10 (`api/main.py` ~227); variable de módulo `ultima` mutada en render (`web/src/App.tsx` ~109); la búsqueda por nombre descarga las 1025 especies (`App.tsx` ~146); foco visible y comparación con maqueta sin verificar en capturas.
+
+**Siguiente paso:** corte 5 (equipos con escritura, C8) con `/minerva`.
