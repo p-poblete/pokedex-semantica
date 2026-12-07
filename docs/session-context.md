@@ -1,23 +1,28 @@
 # Contexto de sesión — proyecto final WSO
 
-**Estado (2026-12-06):**
-- `docs/spec.md` v0.3 pasó dos rondas del pez dorado. La primera dio NO LISTO y la segunda LISTO CON CAMBIOS; los cambios de ambas ya están aplicados. Falta la aprobación de Piero.
-- Todavía no hay código.
-- `avance/` tiene una copia de los archivos del repo de avances (`LenzG-alt/pokedex-semantica-avance`).
-
-**Entrega:** jueves 2026-12-10.
-- La consigna y la rúbrica están en `../final/`.
-- Piero hace todo el trabajo restante; Davis solo participa en el video.
+**Estado (2026-12-07):**
+- Cortes 0–2 commiteados en `d13be87` («Cortes 0–2: Fuseki, ontología v2 y ETL PokeAPI/Wikidata»). Repo local, sin remoto.
+- Siguiente corte: 3 (API FastAPI + catálogo de 10 consultas `.rq`).
+- `docs/minerva-estado.md` está en `.gitignore`; no se versiona.
 
 **Decisiones:**
-- **Stack:** Fuseki + FastAPI + React/Vite. No se usa Streamlit.
-- **Alcance:** herramienta general, con todas las generaciones. Se inspira en la idea del Pokemon Team Dashboard (BI), no en su código.
-- **Repositorio:** `pokedex-semantica-final`, que crea el propio equipo.
-- **Razonamiento:** selectivo. owlrl no procesa los movimientos aprendibles ni los `sameAs` a Wikidata. Medición del peor caso: 174 s y 266 MB.
+- Grafos con IRI `http://ejemplo.org/pokedex/grafo/<n>`, porque `urn:g` no es un URN válido.
+- Los `sameAs` externos (Wikidata) quedan fuera del razonamiento (owlrl selectivo).
+- `nombre` y `descripcion` usan `rdf:PlainLiteral`, para que HermiT sea consistente.
+- Exclusión de variedades: sufijos `-gmax`, `-totem`, `-starter`, `-eternamax`, `-cap`.
 
 **Verificaciones:**
-- `prueba_rdflib.py` del avance funciona.
-- owlrl deduce `evolucionaA` con la cadena de propiedades.
-- Wikidata expone P1685 (unas 652 especies de las generaciones 1–5).
+- 33 tests en verde.
+- HermiT consistente con la ontología v2 (26 clases).
+- Carga de 7 grafos en Fuseki: ~15 s.
+- Razonador owlrl selectivo: ~40 s.
+- ETL: 1025 especies, 1262 variedades, 1022 `sameAs` de Wikidata.
 
-**Siguiente paso:** con la aprobación de Piero, corte 0 (esqueleto y `docker compose` con Fuseki). Cuando exista el repo remoto, conectarlo.
+**Pendientes menores aceptados:**
+- Plan B sin timeout real.
+- El cargador no vacía un grafo si no hay archivos para él.
+- Falta `.dockerignore`.
+- El README no cita las fuentes.
+- Captura de Protégé para C2: la debe hacer Piero.
+
+**Siguiente paso:** corte 3 (API FastAPI + catálogo de 10 consultas `.rq`), según `docs/spec.md`.
