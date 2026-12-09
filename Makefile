@@ -1,4 +1,4 @@
-.PHONY: up dev cargar test etl api capturas figuras
+.PHONY: up dev cargar test etl api capturas figuras informe
 
 up:
 	docker compose up -d --build
@@ -28,3 +28,11 @@ capturas:
 
 figuras:
 	node scripts/capturas.mjs figuras
+
+# Informe PDF (docs/informe/informe.md -> docs/informe/informe.pdf). Reproducible y sin red:
+# pandoc inserta los fragmentos de código desde el repositorio (incluir.lua) y Chromium (playwright-core) imprime el PDF.
+informe:
+	pandoc docs/informe/informe.md -f markdown+smart -t html5 --standalone --lua-filter docs/informe/incluir.lua \
+	  --css informe.css --metadata pagetitle="Pokédex semántica - Informe final" --wrap=none -o docs/informe/.informe.html
+	node scripts/informe.mjs
+	rm -f docs/informe/.informe.html

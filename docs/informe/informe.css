@@ -1,0 +1,45 @@
+@page { size: A4; margin: 18mm 16mm 20mm 16mm; }
+:root { color-scheme: light; }
+html { font: 10.5pt/1.5 "DejaVu Serif", Georgia, serif; color: #1c1c1c; background: #fff; }
+body { max-width: none; margin: 0; padding: 0; }
+h1, h2, h3, h4 { font-family: "DejaVu Sans", Arial, sans-serif; color: #12304d; line-height: 1.25; break-after: avoid; }
+h1 { font-size: 19pt; border-bottom: 2px solid #12304d; padding-bottom: 4pt; margin-top: 26pt; break-before: page; }
+h1.sin-salto, .portada + h1 { break-before: auto; }
+h2 { font-size: 13.5pt; margin-top: 18pt; }
+h3 { font-size: 11.5pt; margin-top: 14pt; }
+p, li { orphans: 3; widows: 3; }
+a { color: #0b5aa6; text-decoration: none; word-break: break-word; }
+code { font: 8.6pt/1.35 "DejaVu Sans Mono", Menlo, monospace; background: #eef1f5; padding: 0 2pt; border-radius: 2pt; overflow-wrap: anywhere; }
+pre { background: #f5f6f8; border: 1px solid #d5d9e0; border-left: 3px solid #12304d; border-radius: 3pt; padding: 6pt 8pt; margin: 4pt 0 10pt;
+      white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; font-size: 8pt; }
+pre code { background: none; padding: 0; font-size: 8pt; display: block; }
+div.fuente { margin: 8pt 0 0; font-size: 8.5pt; color: #4a5565; break-after: avoid; }
+div.fuente p { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font: 8.8pt/1.35 "DejaVu Sans", Arial, sans-serif; table-layout: auto; }
+th, td { border: 1px solid #c3c9d3; padding: 3pt 5pt; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e4eaf2; text-align: left; }
+tr { break-inside: avoid; }
+figure { margin: 10pt 0 12pt; text-align: center; break-inside: avoid; }
+img { max-width: 100%; height: auto; border: 1px solid #d5d9e0; }
+figcaption { font: italic 8.8pt "DejaVu Sans", Arial, sans-serif; color: #4a5565; margin-top: 3pt; }
+.portada { text-align: center; min-height: 235mm; display: flex; flex-direction: column; justify-content: center; align-items: center; break-after: page; }
+.portada .univ { font: 600 11pt "DejaVu Sans", Arial, sans-serif; color: #4a5565; letter-spacing: .04em; text-transform: uppercase; }
+.portada h1.titulo { border: 0; break-before: auto; font-size: 27pt; margin: 18pt 0 4pt; }
+.portada .sub { font: 14pt "DejaVu Sans", Arial, sans-serif; color: #12304d; margin-bottom: 30pt; }
+.portada dl { text-align: left; margin: 0 auto; font: 10.5pt/1.7 "DejaVu Sans", Arial, sans-serif; }
+.portada dt { float: left; clear: left; width: 38mm; font-weight: 700; color: #12304d; }
+.portada dd { margin-left: 40mm; }
+.portada .pie { margin-top: 34pt; font: 11pt "DejaVu Sans", Arial, sans-serif; }
+nav#TOC { break-after: page; }
+nav#TOC ul { list-style: none; padding-left: 0; }
+nav#TOC ul ul { padding-left: 14pt; }
+nav#TOC > ul > li { margin: 2pt 0; }
+nav#TOC a { color: #1c1c1c; }
+blockquote { margin: 6pt 0; padding: 2pt 10pt; border-left: 3px solid #b8c3d3; color: #3b4452; }
+.pendiente { background: #fff2c2; padding: 0 3pt; font-weight: 700; }
+colgroup { display: none; }
+h1#introducción { break-before: auto; }
+img { max-height: 200mm; object-fit: contain; }
+table { display: table !important; width: 100% !important; overflow: visible !important; }
+/* El encabezado «1. Portada» se conserva por estructura (ancla e índice), pero no se muestra en la portada */
+.portada h1#portada { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0; padding: 0; border: 0; }

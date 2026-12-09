@@ -38,9 +38,12 @@ Abre http://localhost:8000. La primera vez construye las imágenes y carga los g
 - `ontologia/`: `pokedex.owl` y `alineamiento.ttl`
 - `etl/`: generación de datos (PokeAPI, Wikidata, razonador)
 - `fuseki/`: imagen de Fuseki y `config.ttl` (dataset TDB2 `pokedex`, grafo por defecto = unión)
-- `scripts/`: `cargar.py` (cargador por Graph Store Protocol) y `verificar_ontologia.py`
+- `scripts/`: `cargar.py` (cargador por Graph Store Protocol), `verificar_ontologia.py`, `capturas.mjs` (capturas y figuras del informe) e `informe.mjs` (PDF)
 - `tests/`: pruebas pytest
-- `docs/`: especificación y contexto de trabajo
+- `docs/`: especificación, contexto de trabajo, informe (`docs/informe/informe.md` → `informe.pdf`), guion del video (`guion-video.md`) y rúbrica respondida (`rubrica.md`)
+- `avance/`: archivos del Avance 2 (ontología, datos y prueba con rdflib)
+
+Evidencias del informe (requieren `make dev` y la app en :8000): `make capturas`, `make figuras` y `make informe` (pandoc + Node).
 
 ## Vistas de la web
 
