@@ -1,6 +1,8 @@
 # Pokédex semántica y analizador de equipos
 
-Proyecto final de Web y Sistemas Ontológicos. Es una Pokédex y un constructor de equipos Pokémon sobre un grafo de conocimiento RDF/OWL en Apache Jena Fuseki. El grafo integra un catálogo propio, PokeAPI (REST) y Wikidata (SPARQL). Un razonador deduce lo implícito (clases derivadas, evolución transitiva, alineamientos). Una API en Python (FastAPI) y una web en React exponen búsqueda, fichas, edición y análisis de equipos, el catálogo de consultas SPARQL y la comparación entre lo afirmado y lo inferido.
+Proyecto final del curso Web Semántica y Ontologías (docente: Josue Miguel Flores Parra). Es una Pokédex y un constructor de equipos Pokémon sobre un grafo de conocimiento RDF/OWL en Apache Jena Fuseki. El grafo integra un catálogo propio, PokeAPI (REST) y Wikidata (SPARQL). Un razonador deduce lo implícito (clases derivadas, evolución transitiva, alineamientos). Una API en Python (FastAPI) y una web en React exponen búsqueda, fichas, edición y análisis de equipos, el catálogo de consultas SPARQL y la comparación entre lo afirmado y lo inferido.
+
+**Integrantes:** Davis Yovanny Arapa Chua · Piero Fabricio Poblete Andía
 
 ## Requisitos
 
