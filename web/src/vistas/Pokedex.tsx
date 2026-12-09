@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
 import { useCarga } from "../hooks";
-import { Chip, Fuentes, TIPOS, colorTipo, useMando } from "../ui";
+import { Chip, Fuentes, Icono, TIPOS, colorTipo, sprite, useMando } from "../ui";
 
 const NOMBRES = ["normal", "fuego", "agua", "eléctrico", "planta", "hielo", "lucha", "veneno", "tierra", "volador",
   "psíquico", "bicho", "roca", "fantasma", "dragón", "siniestro", "acero", "hada"];
 const CLASES = [["", "Todas"], ["legendaria", "Legend."], ["mitica", "Mítica"], ["bebe", "Bebé"]];
 const vacio = { tipo: "", gen: "", clase: "", noDebilA: "" };
 const LIMITE = 60;
-const sprite = (id: number) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 
 export function Pokedex() {
   const [f, setF] = useState(vacio);
@@ -38,7 +37,7 @@ export function Pokedex() {
       <h2 id="t-pokedex" className="solo-lector">Pokédex</h2>
       <div className="dex">
         <form className="bloque filtros" onSubmit={(e) => e.preventDefault()} aria-label="Filtros">
-          <header><h3>Filtros</h3><Fuentes de={["pokeapi", "inferido"]}>pokeapi · inferido</Fuentes></header>
+          <header><h3><Icono n="filtros" /> Filtros</h3><Fuentes de={["pokeapi", "inferido"]}>pokeapi · inferido</Fuentes></header>
           <div className="cuerpo">
             <fieldset><legend className="etq">Tipo</legend>
               <div className="rejilla">
@@ -62,7 +61,7 @@ export function Pokedex() {
                 {NOMBRES.map((t) => <option key={t} value={t}>{t}</option>)}
               </select></label>
             {activos.length > 0 && <div className="activos">{activos.map((a) => <span key={a}>{a}</span>)}
-              <button type="button" className="btn" onClick={() => poner(vacio)}>Limpiar filtros</button></div>}
+              <button type="button" className="btn" onClick={() => poner(vacio)}><Icono n="limpiar" />Limpiar filtros</button></div>}
           </div>
         </form>
 

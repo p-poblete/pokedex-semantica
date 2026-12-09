@@ -109,6 +109,54 @@ _VARIEDAD = PREFIJOS + """SELECT ?nombre ?altura ?peso ?psBase ?ataqueBase ?defe
     GROUP BY ?nombre ?altura ?peso ?psBase ?ataqueBase ?defensaBase ?ataqueEspBase ?defensaEspBase ?velocidadBase"""
 
 
+# Cadena evolutiva completa de la familia: se sube por :hacia hasta la raíz y se recorren
+# todos los nodos :Evolucion que cuelgan de ella (desde → hacia, con nivel, objeto y disparador).
+_CADENA = PREFIJOS + """SELECT ?desdeId ?desdeNom ?haciaId ?haciaNom ?nivel ?objeto ?disparador
+    WHERE { VALUES ?id { 1 } ?esp :idNacional ?id .
+      ?raiz (^:desde/:hacia)* ?esp . FILTER NOT EXISTS { ?r0 :hacia ?raiz }
+      ?raiz (^:desde/:hacia)* ?a . ?e :desde ?a ; :hacia ?b .
+      ?a :idNacional ?desdeId ; :nombre ?desdeNom . ?b :idNacional ?haciaId ; :nombre ?haciaNom .
+      OPTIONAL { ?e :nivelMinimo ?nivel }
+      OPTIONAL { ?e :requiereObjeto ?o . ?o :nombre ?objeto }
+      OPTIONAL { ?e :disparador ?d . OPTIONAL { ?d :nombre ?dEs FILTER(lang(?dEs) = "es") } OPTIONAL { ?d :nombre ?dOtro } }
+      BIND(COALESCE(?dEs, ?dOtro) AS ?disparador) }
+    ORDER BY ?desdeId ?haciaId"""
+
+
+# Megaevoluciones de toda la familia (variedades -mega, -mega-x, -mega-y de cada etapa).
+_MEGAS = PREFIJOS + """SELECT DISTINCT ?espId ?v ?nombre ?pid
+    WHERE { VALUES ?id { 1 } ?esp :idNacional ?id .
+      ?raiz (^:desde/:hacia)* ?esp . FILTER NOT EXISTS { ?r0 :hacia ?raiz }
+      ?raiz (^:desde/:hacia)* ?a . ?a :idNacional ?espId ; :tieneVariedad ?v . ?v :nombre ?nombre .
+      FILTER(REGEX(STR(?v), "-mega(-[xy])?$")) OPTIONAL { ?v :idPokeApi ?pid } }
+    ORDER BY ?espId ?v"""
+
+# Formas de la especie, con su id para abrir cada una.
+_FORMAS = PREFIJOS + """SELECT ?v ?nombre ?pid ?defecto
+    WHERE { VALUES ?id { 1 } ?esp :idNacional ?id ; :tieneVariedad ?v . ?v :nombre ?nombre .
+      OPTIONAL { ?v :idPokeApi ?pid } BIND(EXISTS { ?esp :variedadPorDefecto ?v } AS ?defecto) }
+    ORDER BY DESC(?defecto) ?v"""
+
+
+def habilidades_de(v: URIRef) -> list[dict]:
+    """Habilidades normales y ocultas de una variedad, con su descripción (en español si la hay)."""
+    q = PREFIJOS + parametrizar("""SELECT ?h (SAMPLE(?n) AS ?nombre) (SAMPLE(?d) AS ?descripcion) (MAX(?o) AS ?oculta)
+        WHERE { VALUES ?v { :x } { ?v :tieneHabilidad ?h BIND(0 AS ?o) } UNION { ?v :tieneHabilidadOculta ?h BIND(1 AS ?o) }
+          ?h :nombre ?n . OPTIONAL { ?h :descripcion ?d } }
+        GROUP BY ?h ORDER BY ?oculta ?nombre""", v=v)
+    return [{"id": local(f["h"]), "nombre": f["nombre"], "descripcion": f.get("descripcion"), "oculta": bool(f["oculta"])}
+            for f in filas(q)]
+
+
+def cadena_evolutiva(n: Lit) -> list[dict]:
+    pasos: dict[tuple, dict] = {}
+    for f in filas(parametrizar(_CADENA, id=n)):  # varios nombres (es/en) dan filas repetidas: una por paso
+        pasos.setdefault((f["desdeId"], f["haciaId"]), {
+            "desde": {"id": f["desdeId"], "nombre": f["desdeNom"]}, "hacia": {"id": f["haciaId"], "nombre": f["haciaNom"]},
+            "nivel": f.get("nivel"), "objeto": f.get("objeto"), "disparador": f.get("disparador")})
+    return list(pasos.values())
+
+
 @app.get("/especies/{id}")
 def ficha(id: int = EspeciePath):
     n = Lit(id)
@@ -128,11 +176,18 @@ def ficha(id: int = EspeciePath):
         slugs = [s for s in map(calculo.slug_tipo, var[0]["tipos"]) if s]
         defensa = [{"tipo": t, "nombre": nombres.get(t, t),
                     "multiplicador": calculo.multiplicador(slugs, t, tabla)} for t in calculo.TIPOS]
+    defecto = filas(PREFIJOS + parametrizar("SELECT ?v WHERE { VALUES ?id { 1 } ?e :idNacional ?id ; :variedadPorDefecto ?v }", id=n))
     vivo, aviso = pokeapi.en_vivo(id)
     return {
         "id": id,
         "grafo": {"fuente": "Grafo de conocimiento (Fuseki: grafos propio, pokeapi y wikidata)",
-                  **ficha_, "variedadPorDefecto": var[0] if var else None, "defensa": defensa},
+                  **ficha_, "variedadPorDefecto": var[0] if var else None, "defensa": defensa,
+                  "cadena": cadena_evolutiva(n),
+                  "megas": [{"especie": f["espId"], "id": local(f["v"]), "nombre": f["nombre"], "idPokeApi": f.get("pid")}
+                            for f in filas(parametrizar(_MEGAS, id=n))],
+                  "formas": [{"id": local(f["v"]), "nombre": f["nombre"], "idPokeApi": f.get("pid"), "porDefecto": bool(f["defecto"])}
+                             for f in filas(parametrizar(_FORMAS, id=n))],
+                  "habilidadesInfo": habilidades_de(URIRef(NS + local(defecto[0]["v"]))) if defecto else []},
         "pokeapi": vivo,
         "aviso": aviso,
     }
@@ -148,7 +203,7 @@ def listar_equipos():
 @app.get("/equipos/{id}")
 def equipo(id: str = EquipoPath):
     equipo_existente(id)
-    nombre = next(e["nombre"] for e in equipos.listar() if e["id"] == id)
+    nombre = next((e["nombre"] for e in equipos.listar() if e["id"] == id), id)
     return {"id": id, "nombre": nombre, "miembros": equipos.miembros(id)}
 
 
@@ -177,6 +232,31 @@ def catalogo_formulario():
         q = PREFIJOS + f"SELECT ?x ?n WHERE {{ ?x a :{clase} ; :nombre ?n }} ORDER BY ?n"
         return [{"id": local(f["x"]), "nombre": f["n"]} for f in filas(q)]
     return {"variedades": lista("Variedad"), "naturalezas": lista("Naturaleza"), "objetos": lista("ObjetoEquipable")}
+
+
+_DETALLE_VARIEDAD = PREFIJOS + """SELECT ?nombre ?pid ?altura ?peso ?espId ?espNom ?psBase ?ataqueBase ?defensaBase
+      ?ataqueEspBase ?defensaEspBase ?velocidadBase (GROUP_CONCAT(DISTINCT ?tn; separator="|") AS ?tipos)
+    WHERE { VALUES ?v { :x } ?v a :Variedad ; :nombre ?nombre .
+      ?esp :tieneVariedad ?v ; :idNacional ?espId ; :nombre ?espNom .
+      OPTIONAL { ?v :idPokeApi ?pid } OPTIONAL { ?v :altura ?altura } OPTIONAL { ?v :peso ?peso }
+      OPTIONAL { ?v :psBase ?psBase ; :ataqueBase ?ataqueBase ; :defensaBase ?defensaBase ;
+                    :ataqueEspBase ?ataqueEspBase ; :defensaEspBase ?defensaEspBase ; :velocidadBase ?velocidadBase }
+      OPTIONAL { ?v :esDeTipo ?t . ?t :nombre ?tn } }
+    GROUP BY ?nombre ?pid ?altura ?peso ?espId ?espNom ?psBase ?ataqueBase ?defensaBase ?ataqueEspBase ?defensaEspBase ?velocidadBase"""
+
+
+@app.get("/variedades/{id}")
+def variedad(id: str = Path(pattern=r"^variedad-[a-z0-9_-]{1,70}$", description="p. ej. variedad-charizard-mega-x")):
+    """Cuadro de una variedad o forma: tipos, estadísticas base y habilidades con descripción."""
+    v = URIRef(NS + id)
+    f = filas(PREFIJOS + parametrizar(_DETALLE_VARIEDAD, v=v))
+    if not f:
+        raise HTTPException(404, f"No existe la variedad «{id}»")
+    f = f[0]
+    stats = ("psBase", "ataqueBase", "defensaBase", "ataqueEspBase", "defensaEspBase", "velocidadBase")
+    return {"id": id, "nombre": f["nombre"], "idPokeApi": f.get("pid"), "especie": {"id": f["espId"], "nombre": f["espNom"]},
+            "altura": f.get("altura"), "peso": f.get("peso"), "tipos": partir(f.get("tipos")),
+            **{k: f.get(k) for k in stats}, "habilidades": habilidades_de(v)}
 
 
 @app.get("/variedades/{id}/opciones")

@@ -47,10 +47,11 @@ def miembros(id_: str) -> list[dict]:
     sel = " ".join(f"?iv{s} ?ev{s} ?b{s}" for s, _, _ in c.STATS.values())
     pat = " ".join(f"?var :{b} ?b{s} . OPTIONAL {{ ?mi :iv{s} ?iv{s} }} OPTIONAL {{ ?mi :ev{s} ?ev{s} }}"
                    for s, b, _ in c.STATS.values())
-    q = PREFIJOS + f"""SELECT ?mi ?mote ?nivel ?var ?nomVar ?aumenta ?disminuye ?naturaleza {sel}
+    q = PREFIJOS + f"""SELECT ?mi ?mote ?nivel ?var ?nomVar ?numero ?aumenta ?disminuye ?naturaleza {sel}
         WHERE {{ VALUES ?equipo {{ :equipo-demo }} ?equipo :tieneMiembro ?mi .
           ?mi :esDeVariedad ?var ; :nivel ?nivel . ?var :nombre ?nomVar . {pat}
           OPTIONAL {{ ?mi :mote ?mote }}
+          OPTIONAL {{ ?esp :tieneVariedad ?var ; :idNacional ?numero }}
           OPTIONAL {{ ?mi :tieneNaturaleza ?nat . ?nat :nombre ?naturaleza
                      OPTIONAL {{ ?nat :aumenta ?aumenta ; :disminuye ?disminuye }} }} }}"""
     tipos: dict[str, list[str]] = {}
@@ -61,11 +62,15 @@ def miembros(id_: str) -> list[dict]:
     por_iri = {v[2]: k for k, v in c.STATS.items()}
     config: dict[str, dict] = {}
     for f in filas(PREFIJOS + parametrizar(
-            "SELECT ?mi ?p ?o WHERE { VALUES ?equipo { :equipo-demo } ?equipo :tieneMiembro ?mi . "
-            "VALUES ?p { :habilidadElegida :llevaObjeto :usaMovimiento :tieneNaturaleza } ?mi ?p ?o }", equipo=iri(id_))):
-        d = config.setdefault(f["mi"], {"movimientos": []})
+            "SELECT ?mi ?p ?o ?on WHERE { VALUES ?equipo { :equipo-demo } ?equipo :tieneMiembro ?mi . "
+            "VALUES ?p { :habilidadElegida :llevaObjeto :usaMovimiento :tieneNaturaleza } ?mi ?p ?o "
+            "OPTIONAL { ?o :nombre ?on } }", equipo=iri(id_))):
+        d = config.setdefault(f["mi"], {"movimientos": [], "nombres": {}})
+        if "on" in f:
+            d["nombres"][local(f["o"])] = f["on"]
         if local(f["p"]) == "usaMovimiento":
-            d["movimientos"].append(local(f["o"]))
+            if local(f["o"]) not in d["movimientos"]:
+                d["movimientos"].append(local(f["o"]))
         else:
             d[{"habilidadElegida": "habilidad", "llevaObjeto": "objeto", "tieneNaturaleza": "naturalezaId"}[local(f["p"])]] = local(f["o"])
     res = []
@@ -74,13 +79,14 @@ def miembros(id_: str) -> list[dict]:
         evs = {k: f.get(f"ev{v[0]}", 0) for k, v in c.STATS.items()}
         bases = {k: f[f"b{v[0]}"] for k, v in c.STATS.items()}
         res.append({
-            "id": local(f["mi"]), "mote": f.get("mote"), "variedad": local(f["var"]), "nombre": f["nomVar"],
+            "id": local(f["mi"]), "mote": f.get("mote"), "variedad": local(f["var"]), "nombre": f["nomVar"], "numero": f.get("numero"),
             "nivel": f["nivel"], "naturaleza": f.get("naturaleza"),
             "tipos": sorted(tipos.get(f["mi"], [])),
             "variedadId": local(f["var"]), "iv": ivs, "ev": evs,
             "habilidad": config.get(f["mi"], {}).get("habilidad"), "objeto": config.get(f["mi"], {}).get("objeto"),
             "naturalezaId": config.get(f["mi"], {}).get("naturalezaId"),
             "movimientos": sorted(config.get(f["mi"], {}).get("movimientos", [])),
+            "nombres": config.get(f["mi"], {}).get("nombres", {}),  # id → nombre en español, para mostrar
             "estadisticas": c.estadisticas_reales(
                 bases, ivs, evs, f["nivel"],
                 por_iri.get(local(f["aumenta"])) if "aumenta" in f else None,

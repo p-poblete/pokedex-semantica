@@ -28,12 +28,21 @@ export interface Variedad {
   nombre: string; altura?: number; peso?: number; psBase: number; ataqueBase: number; defensaBase: number;
   ataqueEspBase: number; defensaEspBase: number; velocidadBase: number; tipos: string[]; habilidades: string[];
 }
+export interface HabilidadInfo { id: string; nombre: string; descripcion: string | null; oculta: boolean }
+export interface DetalleVariedad {
+  id: string; nombre: string; idPokeApi: number | null; especie: { id: number; nombre: string };
+  altura: number | null; peso: number | null; tipos: string[]; habilidades: HabilidadInfo[];
+  psBase: number; ataqueBase: number; defensaBase: number; ataqueEspBase: number; defensaEspBase: number; velocidadBase: number;
+}
 export interface Ficha {
   id: number;
   grafo: {
     defensa: { tipo: string; nombre: string; multiplicador: number }[];
     fuente: string; nombre: string; generacion: string; esLegendaria: boolean; esMitica: boolean; esBebe: boolean;
-    variedades: string[]; habilidadOculta: string[]; evolucionaA: string[]; wikidata?: string;
+    variedades: string[]; habilidadOculta: string[]; evolucionaA: string[]; wikidata?: string; cadena: PasoEvolucion[];
+    megas: { especie: number; id: string; nombre: string; idPokeApi: number | null }[];
+    formas: { id: string; nombre: string; idPokeApi: number | null; porDefecto: boolean }[];
+    habilidadesInfo: HabilidadInfo[];
     variedadPorDefecto: Variedad | null;
   };
   pokeapi: { fuente: string; sprite: string | null; artwork: string | null; textoPokedex: string | null } | null;
@@ -57,8 +66,8 @@ export interface MiembroIn {
   movimientos: string[]; iv: Record<string, number>; ev: Record<string, number>;
 }
 export interface Miembro {
-  id: string; mote: string | null; variedadId: string; nombre: string; nivel: number; naturaleza: string | null; naturalezaId: string | null;
-  habilidad: string | null; objeto: string | null; movimientos: string[]; tipos: string[];
+  id: string; mote: string | null; variedadId: string; nombre: string; numero: number | null; nivel: number; naturaleza: string | null; naturalezaId: string | null;
+  habilidad: string | null; objeto: string | null; movimientos: string[]; tipos: string[]; nombres: Record<string, string>;
   iv: Record<Stat, number>; ev: Record<Stat, number>; estadisticas: Record<Stat, number>;
 }
 export interface EquipoDetalle { id: string; nombre: string; miembros: Miembro[] }
@@ -85,6 +94,7 @@ const e = encodeURIComponent;
 
 export const api = {
   catalogo: () => pedir<Catalogo>("/catalogo"),
+  variedad: (id: string) => pedir<DetalleVariedad>(`/variedades/${e(id)}`),
   opcionesVariedad: (id: string) => pedir<OpcionesVariedad>(`/variedades/${e(id)}/opciones`),
   equipo: (id: string) => pedir<EquipoDetalle>(`/equipos/${e(id)}`),
   crearEquipo: (nombre: string) => pedir<EquipoDetalle>("/equipos", JSON_("POST", { nombre })),
@@ -107,3 +117,7 @@ export const api = {
     pedir<Resultado>(`/consultas/${encodeURIComponent(nombre)}${equipo ? `?equipo=${encodeURIComponent(equipo)}` : ""}`,
       { method: "POST" }),
 };
+export interface PasoEvolucion {
+  desde: { id: number; nombre: string }; hacia: { id: number; nombre: string };
+  nivel: number | null; objeto: string | null; disparador: string | null;
+}

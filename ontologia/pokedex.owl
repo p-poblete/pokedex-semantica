@@ -188,6 +188,14 @@
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <owl:intersectionOf rdf:nodeID="nea09cd97e4e344d9857802af82004e73b11"/>
   </rdf:Description>
+  <rdf:Description rdf:about="http://ejemplo.org/pokedex#idPokeApi">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="es">id en PokeAPI</rdfs:label>
+    <rdfs:comment xml:lang="es">Identificador del recurso /pokemon de PokeAPI para la variedad (p. ej. 10033 para Venusaur Mega); da la URL de su sprite.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://ejemplo.org/pokedex#Variedad"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
   <rdf:Description rdf:about="http://ejemplo.org/pokedex#nivelMinimo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>

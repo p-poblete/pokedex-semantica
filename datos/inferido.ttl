@@ -778,519 +778,741 @@
 
 :guzzlord ns1:name "Guzzlord"@es .
 
-:habilidad-adaptability ns1:name "Adaptable"@es .
+:habilidad-adaptability ns1:description "Potencia aún más los movimientos cuyo tipo coincida con el suyo."@es ;
+    ns1:name "Adaptable"@es .
 
-:habilidad-aerilate ns1:name "Piel Celeste"@es .
+:habilidad-aerilate ns1:description "Convierte los movimientos de tipo Normal en tipo Volador y aumenta ligeramente su potencia."@es ;
+    ns1:name "Piel Celeste"@es .
 
-:habilidad-aftermath ns1:name "Detonación"@es .
+:habilidad-aftermath ns1:description "Daña al Pokémon que le ha dado el golpe de gracia con un movimiento de contacto."@es ;
+    ns1:name "Detonación"@es .
 
-:habilidad-air-lock ns1:name "Bucle Aire"@es .
+:habilidad-air-lock ns1:description "Neutraliza todos los efectos del tiempo atmosférico."@es ;
+    ns1:name "Bucle Aire"@es .
 
-:habilidad-analytic ns1:name "Cálculo Final"@es .
+:habilidad-analytic ns1:description "Aumenta la potencia de su movimiento si es el último en atacar."@es ;
+    ns1:name "Cálculo Final"@es .
 
-:habilidad-anger-point ns1:name "Irascible"@es .
+:habilidad-anger-point ns1:description "Si recibe un golpe crítico, monta en cólera y su Ataque aumenta al máximo."@es ;
+    ns1:name "Irascible"@es .
 
-:habilidad-anger-shell ns1:name "Coraza Ira"@es .
+:habilidad-anger-shell ns1:description "Cuando un ataque reduce sus PS a la mitad, un arrebato de cólera reduce su Defensa y su Defensa Especial, pero aumenta su Ataque, su Ataque Especial y su Velocidad."@es ;
+    ns1:name "Coraza Ira"@es .
 
-:habilidad-anticipation ns1:name "Anticipación"@es .
+:habilidad-anticipation ns1:description "Prevé los movimientos peligrosos del rival."@es ;
+    ns1:name "Anticipación"@es .
 
-:habilidad-arena-trap ns1:name "Trampa Arena"@es .
+:habilidad-arena-trap ns1:description "Evita que el rival huya o sea cambiado por otro."@es ;
+    ns1:name "Trampa Arena"@es .
 
-:habilidad-armor-tail ns1:name "Cola Armadura"@es .
+:habilidad-armor-tail ns1:description "La extraña cola que le envuelve la cabeza impide al rival usar movimientos con prioridad contra él y sus aliados."@es ;
+    ns1:name "Cola Armadura"@es .
 
-:habilidad-aroma-veil ns1:name "Velo Aroma"@es .
+:habilidad-aroma-veil ns1:description "Se protege a sí mismo y a sus aliados de efectos que impiden usar movimientos."@es ;
+    ns1:name "Velo Aroma"@es .
 
-:habilidad-as-one-glastrier ns1:name "Unidad Ecuestre"@es .
+:habilidad-as-one-glastrier ns1:description "El Pokémon tiene dos habilidades: Relincho Blanco de Glastrier y Nerviosismo de Calyrex."@es ;
+    ns1:name "Unidad Ecuestre"@es .
 
-:habilidad-as-one-spectrier ns1:name "Unidad Ecuestre"@es .
+:habilidad-as-one-spectrier ns1:description "El Pokémon tiene dos habilidades: Relincho Negro de Spectrier y Nerviosismo de Calyrex."@es ;
+    ns1:name "Unidad Ecuestre"@es .
 
-:habilidad-aura-break ns1:name "Rompeaura"@es .
+:habilidad-aura-break ns1:description "Invierte los efectos de las habilidades de auras, por lo que reduce la potencia de ciertos movimientos en vez de aumentarla."@es ;
+    ns1:name "Rompeaura"@es .
 
 :habilidad-aura-guard ns1:name "Aura Protectora"@es .
 
-:habilidad-bad-dreams ns1:name "Mal Sueño"@es .
+:habilidad-bad-dreams ns1:description "Inflige daño a cualquier rival que esté dormido."@es ;
+    ns1:name "Mal Sueño"@es .
 
-:habilidad-ball-fetch ns1:name "Recogebolas"@es .
+:habilidad-ball-fetch ns1:description "Si no lleva equipado ningún objeto, recupera la Poké Ball del primer intento de captura fallido."@es ;
+    ns1:name "Recogebolas"@es .
 
-:habilidad-battery ns1:name "Batería"@es .
+:habilidad-battery ns1:description "Potencia los ataques especiales de los aliados."@es ;
+    ns1:name "Batería"@es .
 
-:habilidad-battle-armor ns1:name "Armadura Batalla"@es .
+:habilidad-battle-armor ns1:description "La robusta coraza que lo protege bloquea los golpes críticos."@es ;
+    ns1:name "Armadura Batalla"@es .
 
-:habilidad-battle-bond ns1:name "Fuerte Afecto"@es .
+:habilidad-battle-bond ns1:description "Al derrotar a un Pokémon, los vínculos con su Entrenador se refuerzan y aumentan su Ataque, su Ataque Especial y su Velocidad."@es ;
+    ns1:name "Fuerte Afecto"@es .
 
-:habilidad-beads-of-ruin ns1:name "Abalorio Debacle"@es .
+:habilidad-beads-of-ruin ns1:description "Reduce la Defensa Especial de todos los demás Pokémon con el poder de sus abalorios malditos."@es ;
+    ns1:name "Abalorio Debacle"@es .
 
-:habilidad-beast-boost ns1:name "Ultraimpulso"@es .
+:habilidad-beast-boost ns1:description "Al derrotar a un Pokémon, aumenta su característica más fuerte."@es ;
+    ns1:name "Ultraimpulso"@es .
 
-:habilidad-berserk ns1:name "Cólera"@es .
+:habilidad-berserk ns1:description "Aumenta su Ataque Especial si sus PS se ven reducidos a la mitad debido a algún ataque."@es ;
+    ns1:name "Cólera"@es .
 
-:habilidad-big-pecks ns1:name "Sacapecho"@es .
+:habilidad-big-pecks ns1:description "Impide que otros Pokémon le reduzcan la Defensa."@es ;
+    ns1:name "Sacapecho"@es .
 
 :habilidad-blaze ns1:description "Potencia sus movimientos de tipo Fuego cuando le quedan pocos PS."@es ;
     ns1:name "Mar Llamas"@es .
 
-:habilidad-bulletproof ns1:name "Antibalas"@es .
+:habilidad-bulletproof ns1:description "No le afectan las bombas ni algunos proyectiles."@es ;
+    ns1:name "Antibalas"@es .
 
-:habilidad-cheek-pouch ns1:name "Carrillo"@es .
+:habilidad-cheek-pouch ns1:description "Recupera PS al comer cualquier baya."@es ;
+    ns1:name "Carrillo"@es .
 
-:habilidad-chilling-neigh ns1:name "Relincho Blanco"@es .
+:habilidad-chilling-neigh ns1:description "Al derrotar a un objetivo, emite un relincho gélido y aumenta su Ataque."@es ;
+    ns1:name "Relincho Blanco"@es .
 
 :habilidad-chlorophyll ns1:description "Aumenta su Velocidad cuando hace sol."@es ;
     ns1:name "Clorofila"@es .
 
-:habilidad-clear-body ns1:name "Cuerpo Puro"@es .
+:habilidad-clear-body ns1:description "Evita que se reduzcan sus características a causa de movimientos o habilidades de otros Pokémon."@es ;
+    ns1:name "Cuerpo Puro"@es .
 
-:habilidad-cloud-nine ns1:name "Aclimatación"@es .
+:habilidad-cloud-nine ns1:description "Anula todos los efectos del tiempo atmosférico."@es ;
+    ns1:name "Aclimatación"@es .
 
-:habilidad-color-change ns1:name "Cambio Color"@es .
+:habilidad-color-change ns1:description "Adopta el tipo del último movimiento del que es blanco."@es ;
+    ns1:name "Cambio Color"@es .
 
-:habilidad-comatose ns1:name "Letargo Perenne"@es .
+:habilidad-comatose ns1:description "No despierta jamás de su profundo letargo e incluso ataca dormido."@es ;
+    ns1:name "Letargo Perenne"@es .
 
-:habilidad-commander ns1:name "Comandar"@es .
+:habilidad-commander ns1:description "Si al entrar en combate coincide con un Dondozo aliado, se cuela en el interior de su boca para tomar el control."@es ;
+    ns1:name "Comandar"@es .
 
 :habilidad-competitive ns1:description "Aumenta mucho su Ataque Especial cuando el rival le reduce cualquiera de sus características."@es ;
     ns1:name "Tenacidad"@es .
 
-:habilidad-compound-eyes ns1:name "Ojo Compuesto"@es .
+:habilidad-compound-eyes ns1:description "Aumenta la precisión de sus movimientos."@es ;
+    ns1:name "Ojo Compuesto"@es .
 
-:habilidad-contrary ns1:name "Respondón"@es .
+:habilidad-contrary ns1:description "Invierte los cambios en las características: bajan cuando les toca subir y suben cuando les toca bajar."@es ;
+    ns1:name "Respondón"@es .
 
-:habilidad-corrosion ns1:name "Corrosión"@es .
+:habilidad-corrosion ns1:description "Puede envenenar incluso a Pokémon de tipo Acero o Veneno."@es ;
+    ns1:name "Corrosión"@es .
 
-:habilidad-costar ns1:name "Unísono"@es .
+:habilidad-costar ns1:description "Al entrar en combate, copia los cambios en las características de su aliado."@es ;
+    ns1:name "Unísono"@es .
 
-:habilidad-cotton-down ns1:name "Pelusa"@es .
+:habilidad-cotton-down ns1:description "Al ser alcanzado por un ataque, suelta una pelusa de algodón que reduce la Velocidad de todos los demás Pokémon."@es ;
+    ns1:name "Pelusa"@es .
 
-:habilidad-cud-chew ns1:name "Rumia"@es .
+:habilidad-cud-chew ns1:description "Cuando ingiere una baya, la regurgita al final del siguiente turno y se la come por segunda vez."@es ;
+    ns1:name "Rumia"@es .
 
-:habilidad-curious-medicine ns1:name "Medicina Extraña"@es .
+:habilidad-curious-medicine ns1:description "Al entrar en combate, rezuma una substancia medicinal por la caracola que revierte los cambios en las características de los aliados."@es ;
+    ns1:name "Medicina Extraña"@es .
 
-:habilidad-cursed-body ns1:name "Cuerpo Maldito"@es .
+:habilidad-cursed-body ns1:description "Puede anular el movimiento usado en su contra."@es ;
+    ns1:name "Cuerpo Maldito"@es .
 
-:habilidad-cute-charm ns1:name "Gran Encanto"@es .
+:habilidad-cute-charm ns1:description "Puede causar enamoramiento al Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Gran Encanto"@es .
 
-:habilidad-damp ns1:name "Humedad"@es .
+:habilidad-damp ns1:description "Aumenta la humedad del entorno y evita que se puedan utilizar movimientos explosivos, tales como Autodestrucción."@es ;
+    ns1:name "Humedad"@es .
 
-:habilidad-dancer ns1:name "Pareja de Baile"@es .
+:habilidad-dancer ns1:description "Puede copiar inmediatamente cualquier movimiento de baile que haya usado otro Pokémon presente en el combate."@es ;
+    ns1:name "Pareja de Baile"@es .
 
-:habilidad-dark-aura ns1:name "Aura Oscura"@es .
+:habilidad-dark-aura ns1:description "Aumenta la potencia de los movimientos de tipo Siniestro de todos los Pokémon."@es ;
+    ns1:name "Aura Oscura"@es .
 
-:habilidad-dauntless-shield ns1:name "Escudo Recio"@es .
+:habilidad-dauntless-shield ns1:description "Aumenta su Defensa al entrar en combate por primera vez."@es ;
+    ns1:name "Escudo Recio"@es .
 
-:habilidad-dazzling ns1:name "Cuerpo Vívido"@es .
+:habilidad-dazzling ns1:description "Desconcierta al rival y le impide usar movimientos con prioridad contra él y sus aliados."@es ;
+    ns1:name "Cuerpo Vívido"@es .
 
-:habilidad-defeatist ns1:name "Flaqueza"@es .
+:habilidad-defeatist ns1:description "Cuando sus PS se ven reducidos a la mitad, se cansa tanto que su Ataque y su Ataque Especial también se ven reducidos a la mitad."@es ;
+    ns1:name "Flaqueza"@es .
 
-:habilidad-defiant ns1:name "Competitivo"@es .
+:habilidad-defiant ns1:description "Aumenta mucho su Ataque cuando el rival le reduce cualquiera de sus características."@es ;
+    ns1:name "Competitivo"@es .
 
-:habilidad-delta-stream ns1:name "Ráfaga Delta"@es .
+:habilidad-delta-stream ns1:description "Altera el clima para anular las vulnerabilidades del tipo Volador."@es ;
+    ns1:name "Ráfaga Delta"@es .
 
-:habilidad-desolate-land ns1:name "Tierra del Ocaso"@es .
+:habilidad-desolate-land ns1:description "Altera el clima para anular los ataques de tipo Agua."@es ;
+    ns1:name "Tierra del Ocaso"@es .
 
-:habilidad-disguise ns1:name "Disfraz"@es .
+:habilidad-disguise ns1:description "Puede eludir un ataque valiéndose de la tela que le cubre el cuerpo una vez por combate."@es ;
+    ns1:name "Disfraz"@es .
 
-:habilidad-download ns1:name "Descarga"@es .
+:habilidad-download ns1:description "Compara la Defensa y la Defensa Especial del rival para ver cuál es inferior y aumenta su propio Ataque o Ataque Especial según sea lo más eficaz."@es ;
+    ns1:name "Descarga"@es .
 
 :habilidad-dragonize ns1:name "Piel Dragontina"@es .
 
-:habilidad-dragons-maw ns1:name "Mandíbula Dragón"@es .
+:habilidad-dragons-maw ns1:description "Potencia los movimientos de tipo Dragón."@es ;
+    ns1:name "Mandíbula Dragón"@es .
 
-:habilidad-drizzle ns1:name "Llovizna"@es .
+:habilidad-drizzle ns1:description "Hace que llueva al entrar en combate."@es ;
+    ns1:name "Llovizna"@es .
 
-:habilidad-drought ns1:name "Sequía"@es .
+:habilidad-drought ns1:description "El tiempo pasa a ser soleado al entrar en combate."@es ;
+    ns1:name "Sequía"@es .
 
-:habilidad-dry-skin ns1:name "Piel Seca"@es .
+:habilidad-dry-skin ns1:description "Pierde PS si hace sol y los recupera si llueve o recibe un movimiento de tipo Agua. Los movimientos de tipo Fuego, por su parte, le hacen más daño de lo normal."@es ;
+    ns1:name "Piel Seca"@es .
 
-:habilidad-early-bird ns1:name "Madrugar"@es .
+:habilidad-early-bird ns1:description "Si se duerme, tardará la mitad de tiempo en despertarse."@es ;
+    ns1:name "Madrugar"@es .
 
-:habilidad-earth-eater ns1:name "Geofagia"@es .
+:habilidad-earth-eater ns1:description "Si lo alcanza un movimiento de tipo Tierra, recupera PS en vez de sufrir daño."@es ;
+    ns1:name "Geofagia"@es .
 
 :habilidad-eelevate ns1:name "Impulso Anguila"@es .
 
-:habilidad-effect-spore ns1:name "Efecto Espora"@es .
+:habilidad-effect-spore ns1:description "Puede dormir, envenenar o paralizar al Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Efecto Espora"@es .
 
-:habilidad-electric-surge ns1:name "Electrogénesis"@es .
+:habilidad-electric-surge ns1:description "Crea un campo eléctrico al entrar en combate."@es ;
+    ns1:name "Electrogénesis"@es .
 
-:habilidad-electromorphosis ns1:name "Dinamo"@es .
+:habilidad-electromorphosis ns1:description "Su cuerpo se carga de electricidad al recibir daño, lo que potencia su siguiente movimiento de tipo Eléctrico."@es ;
+    ns1:name "Dinamo"@es .
 
-:habilidad-emergency-exit ns1:name "Retirada"@es .
+:habilidad-emergency-exit ns1:description "Abandona el terreno de combate cuando sus PS se ven reducidos a la mitad para evitar males mayores."@es ;
+    ns1:name "Retirada"@es .
 
-:habilidad-fairy-aura ns1:name "Aura Feérica"@es .
+:habilidad-fairy-aura ns1:description "Aumenta la potencia de los movimientos de tipo Hada de todos los Pokémon."@es ;
+    ns1:name "Aura Feérica"@es .
 
-:habilidad-filter ns1:name "Filtro"@es .
+:habilidad-filter ns1:description "Mitiga el daño que le infligen los movimientos supereficaces."@es ;
+    ns1:name "Filtro"@es .
 
 :habilidad-fire-mane ns1:name "Crin de Fuego"@es .
 
-:habilidad-flame-body ns1:name "Cuerpo Llama"@es .
+:habilidad-flame-body ns1:description "Puede quemar al Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Cuerpo Llama"@es .
 
-:habilidad-flare-boost ns1:name "Ímpetu Ardiente"@es .
+:habilidad-flare-boost ns1:description "Aumenta la potencia de sus ataques especiales cuando sufre quemaduras."@es ;
+    ns1:name "Ímpetu Ardiente"@es .
 
-:habilidad-flash-fire ns1:name "Absorbe Fuego"@es .
+:habilidad-flash-fire ns1:description "Si lo alcanza algún movimiento de tipo Fuego, potencia sus propios movimientos de dicho tipo."@es ;
+    ns1:name "Absorbe Fuego"@es .
 
-:habilidad-flower-gift ns1:name "Don Floral"@es .
+:habilidad-flower-gift ns1:description "Si hace sol, aumenta su Ataque y su Defensa Especial, así como los de sus aliados."@es ;
+    ns1:name "Don Floral"@es .
 
-:habilidad-flower-veil ns1:name "Velo Flor"@es .
+:habilidad-flower-veil ns1:description "Evita que los Pokémon de tipo Planta aliados sufran problemas de estado o que les reduzcan sus características."@es ;
+    ns1:name "Velo Flor"@es .
 
-:habilidad-fluffy ns1:name "Peluche"@es .
+:habilidad-fluffy ns1:description "Reduce a la mitad el daño recibido por los movimientos de contacto, pero duplica el que le infligen los de tipo Fuego."@es ;
+    ns1:name "Peluche"@es .
 
-:habilidad-forecast ns1:name "Predicción"@es .
+:habilidad-forecast ns1:description "Cambia a tipo Agua, Fuego o Hielo en función del tiempo atmosférico."@es ;
+    ns1:name "Predicción"@es .
 
-:habilidad-forewarn ns1:name "Alerta"@es .
+:habilidad-forewarn ns1:description "Revela uno de los movimientos del rival al entrar en combate."@es ;
+    ns1:name "Alerta"@es .
 
-:habilidad-friend-guard ns1:name "Compiescolta"@es .
+:habilidad-friend-guard ns1:description "Reduce el daño que sufren los aliados."@es ;
+    ns1:name "Compiescolta"@es .
 
-:habilidad-frisk ns1:name "Cacheo"@es .
+:habilidad-frisk ns1:description "Puede ver el objeto que lleva el rival al entrar en combate."@es ;
+    ns1:name "Cacheo"@es .
 
-:habilidad-full-metal-body ns1:name "Guardia Metálica"@es .
+:habilidad-full-metal-body ns1:description "Evita que se reduzcan sus características a causa de movimientos o habilidades de otros Pokémon."@es ;
+    ns1:name "Guardia Metálica"@es .
 
-:habilidad-fur-coat ns1:name "Pelaje Recio"@es .
+:habilidad-fur-coat ns1:description "Reduce a la mitad el daño que recibe de ataques físicos."@es ;
+    ns1:name "Pelaje Recio"@es .
 
-:habilidad-gale-wings ns1:name "Alas Vendaval"@es .
+:habilidad-gale-wings ns1:description "Da prioridad a los movimientos de tipo Volador si sus PS están al máximo."@es ;
+    ns1:name "Alas Vendaval"@es .
 
-:habilidad-galvanize ns1:name "Piel Eléctrica"@es .
+:habilidad-galvanize ns1:description "Convierte los movimientos de tipo Normal en tipo Eléctrico y aumenta ligeramente su potencia."@es ;
+    ns1:name "Piel Eléctrica"@es .
 
-:habilidad-gluttony ns1:name "Gula"@es .
+:habilidad-gluttony ns1:description "Cuando sus PS se ven reducidos a la mitad, engulle la baya que normalmente solo se comería cuando le quedasen pocos PS."@es ;
+    ns1:name "Gula"@es .
 
-:habilidad-good-as-gold ns1:name "Cuerpo Áureo"@es .
+:habilidad-good-as-gold ns1:description "Su robusto cuerpo de oro inoxidable lo hace inmune frente a movimientos de estado de otros Pokémon."@es ;
+    ns1:name "Cuerpo Áureo"@es .
 
-:habilidad-gooey ns1:name "Baba"@es .
+:habilidad-gooey ns1:description "Reduce la Velocidad del Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Baba"@es .
 
-:habilidad-gorilla-tactics ns1:name "Monotema"@es .
+:habilidad-gorilla-tactics ns1:description "Aumenta su Ataque, pero solo puede usar el primer movimiento escogido."@es ;
+    ns1:name "Monotema"@es .
 
-:habilidad-grass-pelt ns1:name "Manto Frondoso"@es .
+:habilidad-grass-pelt ns1:description "Aumenta su Defensa si hay un campo de hierba en el terreno de combate."@es ;
+    ns1:name "Manto Frondoso"@es .
 
-:habilidad-grassy-surge ns1:name "Herbogénesis"@es .
+:habilidad-grassy-surge ns1:description "Crea un campo de hierba al entrar en combate."@es ;
+    ns1:name "Herbogénesis"@es .
 
-:habilidad-grim-neigh ns1:name "Relincho Negro"@es .
+:habilidad-grim-neigh ns1:description "Al derrotar a un objetivo, emite un relincho aterrador y aumenta su Ataque Especial."@es ;
+    ns1:name "Relincho Negro"@es .
 
-:habilidad-guard-dog ns1:name "Perro Guardián"@es .
+:habilidad-guard-dog ns1:description "Aumenta su Ataque si sufre los efectos de Intimidación. También anula movimientos y objetos que fuercen el cambio de Pokémon."@es ;
+    ns1:name "Perro Guardián"@es .
 
-:habilidad-gulp-missile ns1:name "Tragamisil"@es .
+:habilidad-gulp-missile ns1:description "Tras usar Surf o Buceo, emerge con una presa en la boca. Al recibir daño, ataca escupiéndola."@es ;
+    ns1:name "Tragamisil"@es .
 
-:habilidad-guts ns1:name "Agallas"@es .
+:habilidad-guts ns1:description "Si sufre un problema de estado, se arma de valor y aumenta su Ataque."@es ;
+    ns1:name "Agallas"@es .
 
-:habilidad-hadron-engine ns1:name "Motor Hadrónico"@es .
+:habilidad-hadron-engine ns1:description "Crea un campo eléctrico al entrar en combate. Si hay un campo eléctrico, su Ataque Especial aumenta gracias a su motor futurista."@es ;
+    ns1:name "Motor Hadrónico"@es .
 
-:habilidad-harvest ns1:name "Cosecha"@es .
+:habilidad-harvest ns1:description "Puede reutilizar varias veces una misma baya."@es ;
+    ns1:name "Cosecha"@es .
 
-:habilidad-healer ns1:name "Alma Cura"@es .
+:habilidad-healer ns1:description "A veces cura los problemas de estado de un aliado."@es ;
+    ns1:name "Alma Cura"@es .
 
-:habilidad-heatproof ns1:name "Ignífugo"@es .
+:habilidad-heatproof ns1:description "Su cuerpo, resistente al calor, reduce a la mitad el daño recibido por movimientos de tipo Fuego."@es ;
+    ns1:name "Ignífugo"@es .
 
-:habilidad-heavy-metal ns1:name "Metal Pesado"@es .
+:habilidad-heavy-metal ns1:description "Duplica su peso."@es ;
+    ns1:name "Metal Pesado"@es .
 
-:habilidad-honey-gather ns1:name "Recogemiel"@es .
+:habilidad-honey-gather ns1:description "Puede que encuentre Miel una vez concluido el combate."@es ;
+    ns1:name "Recogemiel"@es .
 
-:habilidad-hospitality ns1:name "Hospitalidad"@es .
+:habilidad-hospitality ns1:description "Al entrar en combate, restaura algunos PS de su aliado como muestra de hospitalidad."@es ;
+    ns1:name "Hospitalidad"@es .
 
-:habilidad-huge-power ns1:name "Potencia"@es .
+:habilidad-huge-power ns1:description "Duplica la potencia de sus ataques físicos."@es ;
+    ns1:name "Potencia"@es .
 
-:habilidad-hunger-switch ns1:name "Mutapetito"@es .
+:habilidad-hunger-switch ns1:description "Alterna entre su Forma Saciada y Forma Voraz al final de cada turno."@es ;
+    ns1:name "Mutapetito"@es .
 
 :habilidad-hustle ns1:description "Aumenta su Ataque, pero reduce su Precisión."@es ;
     ns1:name "Entusiasmo"@es .
 
-:habilidad-hydration ns1:name "Hidratación"@es .
+:habilidad-hydration ns1:description "Cura los problemas de estado si está lloviendo."@es ;
+    ns1:name "Hidratación"@es .
 
-:habilidad-hyper-cutter ns1:name "Corte Fuerte"@es .
+:habilidad-hyper-cutter ns1:description "Evita que otros Pokémon le reduzcan el Ataque."@es ;
+    ns1:name "Corte Fuerte"@es .
 
-:habilidad-ice-body ns1:name "Gélido"@es .
+:habilidad-ice-body ns1:description "Recupera PS de forma gradual cuando nieva."@es ;
+    ns1:name "Gélido"@es .
 
-:habilidad-ice-face ns1:name "Cara de Hielo"@es .
+:habilidad-ice-face ns1:description "Absorbe el daño de un ataque físico con el hielo de la cabeza, tras lo cual cambia de forma. El hielo se regenerará la próxima vez que nieve."@es ;
+    ns1:name "Cara de Hielo"@es .
 
-:habilidad-ice-scales ns1:name "Escama de Hielo"@es .
+:habilidad-ice-scales ns1:description "Las gélidas escamas que protegen su cuerpo reducen a la mitad el daño que le infligen los ataques especiales."@es ;
+    ns1:name "Escama de Hielo"@es .
 
-:habilidad-illuminate ns1:name "Iluminación"@es .
+:habilidad-illuminate ns1:description "Al iluminar el entorno, evita que su Precisión se reduzca."@es ;
+    ns1:name "Iluminación"@es .
 
-:habilidad-illusion ns1:name "Ilusión"@es .
+:habilidad-illusion ns1:description "Adopta el aspecto del último Pokémon del equipo al entrar en combate para desconcertar al rival."@es ;
+    ns1:name "Ilusión"@es .
 
-:habilidad-immunity ns1:name "Inmunidad"@es .
+:habilidad-immunity ns1:description "Su sistema inmunitario evita el envenenamiento."@es ;
+    ns1:name "Inmunidad"@es .
 
-:habilidad-imposter ns1:name "Impostor"@es .
+:habilidad-imposter ns1:description "Se transforma en el Pokémon que tiene enfrente."@es ;
+    ns1:name "Impostor"@es .
 
-:habilidad-infiltrator ns1:name "Allanamiento"@es .
+:habilidad-infiltrator ns1:description "Ataca sorteando las barreras o el sustituto del objetivo."@es ;
+    ns1:name "Allanamiento"@es .
 
-:habilidad-innards-out ns1:name "Revés"@es .
+:habilidad-innards-out ns1:description "Al caer debilitado, inflige al atacante un daño equivalente a los PS que le quedaran antes de recibir el golpe de gracia."@es ;
+    ns1:name "Revés"@es .
 
 :habilidad-inner-focus ns1:description "Gracias a su profunda concentración, no se amedrenta ante los ataques de otros Pokémon ni sufre los efectos de Intimidación."@es ;
     ns1:name "Fuerza Mental"@es .
 
-:habilidad-insomnia ns1:name "Insomnio"@es .
+:habilidad-insomnia ns1:description "Su resistencia al sueño le impide quedarse dormido."@es ;
+    ns1:name "Insomnio"@es .
 
 :habilidad-intimidate ns1:description "Al entrar en combate, amilana al rival de tal manera que reduce su Ataque."@es ;
     ns1:name "Intimidación"@es .
 
-:habilidad-intrepid-sword ns1:name "Espada Indómita"@es .
+:habilidad-intrepid-sword ns1:description "Aumenta su Ataque al entrar en combate por primera vez."@es ;
+    ns1:name "Espada Indómita"@es .
 
-:habilidad-iron-barbs ns1:name "Punta Acero"@es .
+:habilidad-iron-barbs ns1:description "Inflige daño con sus púas de acero al Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Punta Acero"@es .
 
-:habilidad-iron-fist ns1:name "Puño Férreo"@es .
+:habilidad-iron-fist ns1:description "Aumenta la potencia de los movimientos con los puños."@es ;
+    ns1:name "Puño Férreo"@es .
 
 :habilidad-justified ns1:description "Si lo alcanza un movimiento de tipo Siniestro, aumenta el Ataque debido a su integridad."@es ;
     ns1:name "Justiciero"@es .
 
-:habilidad-keen-eye ns1:name "Vista Lince"@es .
+:habilidad-keen-eye ns1:description "Su aguda vista evita que su Precisión se reduzca."@es ;
+    ns1:name "Vista Lince"@es .
 
-:habilidad-klutz ns1:name "Zoquete"@es .
+:habilidad-klutz ns1:description "No puede usar objetos equipados."@es ;
+    ns1:name "Zoquete"@es .
 
-:habilidad-leaf-guard ns1:name "Defensa Hoja"@es .
+:habilidad-leaf-guard ns1:description "Evita los problemas de estado si hace sol."@es ;
+    ns1:name "Defensa Hoja"@es .
 
-:habilidad-levitate ns1:name "Levitación"@es .
+:habilidad-levitate ns1:description "Su capacidad de flotar sobre el suelo le proporciona inmunidad frente a los movimientos de tipo Tierra."@es ;
+    ns1:name "Levitación"@es .
 
-:habilidad-libero ns1:name "Líbero"@es .
+:habilidad-libero ns1:description "Al entrar en combate, cambia su tipo al del primer movimiento que va a usar."@es ;
+    ns1:name "Líbero"@es .
 
-:habilidad-light-metal ns1:name "Metal Liviano"@es .
+:habilidad-light-metal ns1:description "Reduce a la mitad su peso."@es ;
+    ns1:name "Metal Liviano"@es .
 
 :habilidad-lightning-rod ns1:description "Atrae y neutraliza los movimientos de tipo Eléctrico, que además le aumentan el Ataque Especial."@es ;
     ns1:name "Pararrayos"@es .
 
-:habilidad-limber ns1:name "Flexibilidad"@es .
+:habilidad-limber ns1:description "Evita ser paralizado gracias a la flexibilidad de su cuerpo."@es ;
+    ns1:name "Flexibilidad"@es .
 
-:habilidad-lingering-aroma ns1:name "Olor Persistente"@es .
+:habilidad-lingering-aroma ns1:description "Contagia la habilidad Olor Persistente al Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Olor Persistente"@es .
 
-:habilidad-liquid-ooze ns1:name "Lodo Líquido"@es .
+:habilidad-liquid-ooze ns1:description "Exuda una secreción viscosa y tóxica de intenso hedor que hiere a quienes intentan drenarle PS."@es ;
+    ns1:name "Lodo Líquido"@es .
 
-:habilidad-liquid-voice ns1:name "Voz Fluida"@es .
+:habilidad-liquid-voice ns1:description "Hace que todos sus movimientos que usan sonido pasen a ser de tipo Agua."@es ;
+    ns1:name "Voz Fluida"@es .
 
-:habilidad-long-reach ns1:name "Remoto"@es .
+:habilidad-long-reach ns1:description "Puede usar cualquier movimiento sin entrar en contacto con su objetivo."@es ;
+    ns1:name "Remoto"@es .
 
-:habilidad-magic-bounce ns1:name "Espejo Mágico"@es .
+:habilidad-magic-bounce ns1:description "Puede devolver los movimientos de estado sin verse afectado por ellos."@es ;
+    ns1:name "Espejo Mágico"@es .
 
-:habilidad-magic-guard ns1:name "Muro Mágico"@es .
+:habilidad-magic-guard ns1:description "Solo recibe daño de ataques."@es ;
+    ns1:name "Muro Mágico"@es .
 
-:habilidad-magician ns1:name "Prestidigitador"@es .
+:habilidad-magician ns1:description "Roba el objeto del Pokémon al que alcance con un movimiento."@es ;
+    ns1:name "Prestidigitador"@es .
 
-:habilidad-magma-armor ns1:name "Escudo Magma"@es .
+:habilidad-magma-armor ns1:description "Gracias al magma candente que lo envuelve, no puede ser congelado."@es ;
+    ns1:name "Escudo Magma"@es .
 
-:habilidad-magnet-pull ns1:name "Imán"@es .
+:habilidad-magnet-pull ns1:description "Su magnetismo atrae a los Pokémon de tipo Acero y les impide huir o ser cambiados por otros."@es ;
+    ns1:name "Imán"@es .
 
-:habilidad-marvel-scale ns1:name "Escama Especial"@es .
+:habilidad-marvel-scale ns1:description "Si sufre un problema de estado, sus escamas especiales reaccionan y aumenta su Defensa."@es ;
+    ns1:name "Escama Especial"@es .
 
-:habilidad-mega-launcher ns1:name "Megadisparador"@es .
+:habilidad-mega-launcher ns1:description "Aumenta la potencia de algunos movimientos de pulsos y auras."@es ;
+    ns1:name "Megadisparador"@es .
 
 :habilidad-mega-sol ns1:name "Megasolar"@es .
 
-:habilidad-merciless ns1:name "Ensañamiento"@es .
+:habilidad-merciless ns1:description "Hace que sus movimientos asesten siempre un golpe crítico si el objetivo está envenenado."@es ;
+    ns1:name "Ensañamiento"@es .
 
-:habilidad-mimicry ns1:name "Mimetismo"@es .
+:habilidad-mimicry ns1:description "Cambia su tipo según el campo que haya en el terreno de combate."@es ;
+    ns1:name "Mimetismo"@es .
 
-:habilidad-minds-eye ns1:name "Ojo Mental"@es .
+:habilidad-minds-eye ns1:description "Alcanza a Pokémon de tipo Fantasma con movimientos de tipo Normal o Lucha. Su Precisión no se puede reducir e ignora los cambios en la Evasión del objetivo."@es ;
+    ns1:name "Ojo Mental"@es .
 
-:habilidad-minus ns1:name "Menos"@es .
+:habilidad-minus ns1:description "Aumenta su Ataque Especial si un Pokémon aliado tiene la habilidad Más o la habilidad Menos."@es ;
+    ns1:name "Menos"@es .
 
-:habilidad-mirror-armor ns1:name "Coraza Reflejo"@es .
+:habilidad-mirror-armor ns1:description "Refleja los efectos que reducen las características."@es ;
+    ns1:name "Coraza Reflejo"@es .
 
-:habilidad-misty-surge ns1:name "Nebulogénesis"@es .
+:habilidad-misty-surge ns1:description "Crea un campo de niebla al entrar en combate."@es ;
+    ns1:name "Nebulogénesis"@es .
 
-:habilidad-mold-breaker ns1:name "Rompemoldes"@es .
+:habilidad-mold-breaker ns1:description "Sus movimientos no se ven afectados por la habilidad del objetivo."@es ;
+    ns1:name "Rompemoldes"@es .
 
-:habilidad-moody ns1:name "Veleta"@es .
+:habilidad-moody ns1:description "Aumenta mucho una característica en cada turno, pero reduce otra."@es ;
+    ns1:name "Veleta"@es .
 
-:habilidad-motor-drive ns1:name "Electromotor"@es .
+:habilidad-motor-drive ns1:description "Si lo alcanza un movimiento de tipo Eléctrico, aumenta su Velocidad en vez de sufrir daño."@es ;
+    ns1:name "Electromotor"@es .
 
 :habilidad-moxie ns1:description "Al debilitar a un objetivo, su confianza se refuerza de tal manera que aumenta su Ataque."@es ;
     ns1:name "Autoestima"@es .
 
-:habilidad-multiscale ns1:name "Multiescamas"@es .
+:habilidad-multiscale ns1:description "Reduce el daño que sufre si sus PS están al máximo."@es ;
+    ns1:name "Multiescamas"@es .
 
-:habilidad-multitype ns1:name "Multitipo"@es .
+:habilidad-multitype ns1:description "Cambia su tipo al de la tabla que lleve."@es ;
+    ns1:name "Multitipo"@es .
 
-:habilidad-mummy ns1:name "Momia"@es .
+:habilidad-mummy ns1:description "Contagia la habilidad Momia al Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Momia"@es .
 
-:habilidad-mycelium-might ns1:name "Poder Fúngico"@es .
+:habilidad-mycelium-might ns1:description "El Pokémon siempre actúa con lentitud cuando usa movimientos de estado, pero estos no se ven afectados por la habilidad del objetivo."@es ;
+    ns1:name "Poder Fúngico"@es .
 
 :habilidad-natural-cure ns1:description "Sus problemas de estado desaparecen cuando se retira del combate."@es ;
     ns1:name "Cura Natural"@es .
 
-:habilidad-neuroforce ns1:name "Fuerza Cerebral"@es .
+:habilidad-neuroforce ns1:description "Potencia los ataques supereficaces."@es ;
+    ns1:name "Fuerza Cerebral"@es .
 
-:habilidad-neutralizing-gas ns1:name "Gas Reactivo"@es .
+:habilidad-neutralizing-gas ns1:description "Anula los efectos de las habilidades de los demás Pokémon presentes mientras esté en el terreno de combate."@es ;
+    ns1:name "Gas Reactivo"@es .
 
-:habilidad-no-guard ns1:name "Indefenso"@es .
+:habilidad-no-guard ns1:description "Al quedar ambos expuestos, tanto sus movimientos como los del Pokémon que lo ataque acertarán siempre."@es ;
+    ns1:name "Indefenso"@es .
 
-:habilidad-normalize ns1:name "Normalidad"@es .
+:habilidad-normalize ns1:description "Hace que todos sus movimientos se vuelvan de tipo Normal y aumenta ligeramente su potencia."@es ;
+    ns1:name "Normalidad"@es .
 
-:habilidad-oblivious ns1:name "Despiste"@es .
+:habilidad-oblivious ns1:description "Su indiferencia evita que sea provocado, caiga presa del enamoramiento o sufra los efectos de Intimidación."@es ;
+    ns1:name "Despiste"@es .
 
-:habilidad-opportunist ns1:name "Oportunista"@es .
+:habilidad-opportunist ns1:description "Copia las mejoras en las características del rival, aprovechándose de la situación."@es ;
+    ns1:name "Oportunista"@es .
 
-:habilidad-orichalcum-pulse ns1:name "Latido Oricalco"@es .
+:habilidad-orichalcum-pulse ns1:description "El tiempo pasa a ser soleado cuando entra en combate. Si hace mucho sol, su Ataque aumenta gracias a su pulso primigenio."@es ;
+    ns1:name "Latido Oricalco"@es .
 
-:habilidad-overcoat ns1:name "Funda"@es .
+:habilidad-overcoat ns1:description "No recibe daño de las tormentas de arena ni sufre los efectos causados por polvos o esporas."@es ;
+    ns1:name "Funda"@es .
 
 :habilidad-overgrow ns1:description "Potencia sus movimientos de tipo Planta cuando le quedan pocos PS."@es ;
     ns1:name "Espesura"@es .
 
-:habilidad-own-tempo ns1:name "Ritmo Propio"@es .
+:habilidad-own-tempo ns1:description "Como le gusta hacer las cosas a su manera, no le afecta la confusión ni sufre los efectos de Intimidación."@es ;
+    ns1:name "Ritmo Propio"@es .
 
-:habilidad-parental-bond ns1:name "Amor Filial"@es .
+:habilidad-parental-bond ns1:description "Une fuerzas con su cría y ataca dos veces."@es ;
+    ns1:name "Amor Filial"@es .
 
-:habilidad-pastel-veil ns1:name "Velo Pastel"@es .
+:habilidad-pastel-veil ns1:description "Se protege a sí mismo y a sus aliados del envenenamiento."@es ;
+    ns1:name "Velo Pastel"@es .
 
-:habilidad-perish-body ns1:name "Cuerpo Mortal"@es .
+:habilidad-perish-body ns1:description "Si lo alcanza un movimiento de contacto, se debilitará al cabo de 3 turnos, así como el atacante, a menos que abandonen el terreno de combate."@es ;
+    ns1:name "Cuerpo Mortal"@es .
 
-:habilidad-pickpocket ns1:name "Hurto"@es .
+:habilidad-pickpocket ns1:description "Roba el objeto del Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Hurto"@es .
 
-:habilidad-pickup ns1:name "Recogida"@es .
+:habilidad-pickup ns1:description "Puede recoger objetos que otros Pokémon hayan usado, o bien aquellos que encuentre en plena aventura."@es ;
+    ns1:name "Recogida"@es .
 
 :habilidad-piercing-drill ns1:name "Turbotaladro"@es .
 
-:habilidad-pixilate ns1:name "Piel Feérica"@es .
+:habilidad-pixilate ns1:description "Convierte los movimientos de tipo Normal en tipo Hada y aumenta ligeramente su potencia."@es ;
+    ns1:name "Piel Feérica"@es .
 
-:habilidad-plus ns1:name "Más"@es .
+:habilidad-plus ns1:description "Aumenta su Ataque Especial si un Pokémon aliado tiene la habilidad Más o la habilidad Menos."@es ;
+    ns1:name "Más"@es .
 
-:habilidad-poison-heal ns1:name "Antídoto"@es .
+:habilidad-poison-heal ns1:description "Si resulta envenenado, recupera PS en vez de perderlos."@es ;
+    ns1:name "Antídoto"@es .
 
 :habilidad-poison-point ns1:description "Puede envenenar al Pokémon que lo ataque con un movimiento de contacto."@es ;
     ns1:name "Punto Tóxico"@es .
 
-:habilidad-poison-puppeteer ns1:name "Títere Tóxico"@es .
+:habilidad-poison-puppeteer ns1:description "Los rivales que Pecharunt envenene con sus movimientos también sufrirán confusión."@es ;
+    ns1:name "Títere Tóxico"@es .
 
-:habilidad-poison-touch ns1:name "Toque Tóxico"@es .
+:habilidad-poison-touch ns1:description "Puede envenenar al Pokémon al que ataque con un movimiento de contacto."@es ;
+    ns1:name "Toque Tóxico"@es .
 
-:habilidad-power-construct ns1:name "Agrupamiento"@es .
+:habilidad-power-construct ns1:description "Cuando sus PS se ven reducidos a la mitad, las células se reagrupan y adopta su Forma Completa."@es ;
+    ns1:name "Agrupamiento"@es .
 
-:habilidad-power-of-alchemy ns1:name "Reacción Química"@es .
+:habilidad-power-of-alchemy ns1:description "Reacciona copiando la habilidad de un aliado debilitado."@es ;
+    ns1:name "Reacción Química"@es .
 
-:habilidad-power-spot ns1:name "Fuente Energía"@es .
+:habilidad-power-spot ns1:description "Potencia los movimientos de los Pokémon adyacentes."@es ;
+    ns1:name "Fuente Energía"@es .
 
-:habilidad-prankster ns1:name "Bromista"@es .
+:habilidad-prankster ns1:description "Sus movimientos de estado tienen prioridad alta."@es ;
+    ns1:name "Bromista"@es .
 
-:habilidad-pressure ns1:name "Presión"@es .
+:habilidad-pressure ns1:description "Presiona al rival de tal manera que este consume más PP al usar sus movimientos."@es ;
+    ns1:name "Presión"@es .
 
-:habilidad-primordial-sea ns1:name "Mar del Albor"@es .
+:habilidad-primordial-sea ns1:description "Altera el clima para anular los ataques de tipo Fuego."@es ;
+    ns1:name "Mar del Albor"@es .
 
-:habilidad-prism-armor ns1:name "Armadura Prisma"@es .
+:habilidad-prism-armor ns1:description "Mitiga el daño que le infligen los movimientos supereficaces."@es ;
+    ns1:name "Armadura Prisma"@es .
 
-:habilidad-propeller-tail ns1:name "Hélice Caudal"@es .
+:habilidad-propeller-tail ns1:description "Ignora los efectos de las habilidades o los movimientos que permiten a un Pokémon centrar la atención sobre sí."@es ;
+    ns1:name "Hélice Caudal"@es .
 
-:habilidad-protean ns1:name "Mutatipo"@es .
+:habilidad-protean ns1:description "Al entrar en combate, cambia su tipo al del primer movimiento que va a usar."@es ;
+    ns1:name "Mutatipo"@es .
 
-:habilidad-protosynthesis ns1:name "Paleosíntesis"@es .
+:habilidad-protosynthesis ns1:description "Si hace sol o lleva un tanque de Energía Potenciadora, aumenta su característica más alta."@es ;
+    ns1:name "Paleosíntesis"@es .
 
-:habilidad-psychic-surge ns1:name "Psicogénesis"@es .
+:habilidad-psychic-surge ns1:description "Crea un campo psíquico al entrar en combate."@es ;
+    ns1:name "Psicogénesis"@es .
 
-:habilidad-punk-rock ns1:name "Punk Rock"@es .
+:habilidad-punk-rock ns1:description "Potencia los movimientos que usan sonido y reduce a la mitad el daño que le infligen dichos movimientos."@es ;
+    ns1:name "Punk Rock"@es .
 
-:habilidad-pure-power ns1:name "Energía Pura"@es .
+:habilidad-pure-power ns1:description "Duplica la potencia de sus ataques físicos gracias al yoga."@es ;
+    ns1:name "Energía Pura"@es .
 
-:habilidad-purifying-salt ns1:name "Sal Purificadora"@es .
+:habilidad-purifying-salt ns1:description "Su sal pura lo protege de los problemas de estado y reduce a la mitad el daño que recibe de ataques de tipo Fantasma."@es ;
+    ns1:name "Sal Purificadora"@es .
 
-:habilidad-quark-drive ns1:name "Carga Cuark"@es .
+:habilidad-quark-drive ns1:description "Si hay un campo eléctrico en el terreno de combate o lleva un tanque de Energía Potenciadora, aumenta su característica más alta."@es ;
+    ns1:name "Carga Cuark"@es .
 
-:habilidad-queenly-majesty ns1:name "Regia Presencia"@es .
+:habilidad-queenly-majesty ns1:description "Intimida al rival y le impide usar movimientos con prioridad contra él y sus aliados."@es ;
+    ns1:name "Regia Presencia"@es .
 
-:habilidad-quick-draw ns1:name "Mano Rápida"@es .
+:habilidad-quick-draw ns1:description "A veces, puede atacar el primero."@es ;
+    ns1:name "Mano Rápida"@es .
 
-:habilidad-quick-feet ns1:name "Pies Rápidos"@es .
+:habilidad-quick-feet ns1:description "Aumenta su Velocidad si sufre problemas de estado."@es ;
+    ns1:name "Pies Rápidos"@es .
 
-:habilidad-rain-dish ns1:name "Cura Lluvia"@es .
+:habilidad-rain-dish ns1:description "Recupera PS de forma gradual cuando llueve."@es ;
+    ns1:name "Cura Lluvia"@es .
 
 :habilidad-rattled ns1:description "Si lo alcanza un ataque de tipo Siniestro, Bicho o Fantasma, o si sufre los efectos de Intimidación, el miedo hace que aumente su Velocidad."@es ;
     ns1:name "Cobardía"@es .
 
-:habilidad-receiver ns1:name "Receptor"@es .
+:habilidad-receiver ns1:description "Adquiere la habilidad de un aliado debilitado."@es ;
+    ns1:name "Receptor"@es .
 
-:habilidad-reckless ns1:name "Audaz"@es .
+:habilidad-reckless ns1:description "Potencia los movimientos que también dañan al usuario."@es ;
+    ns1:name "Audaz"@es .
 
-:habilidad-refrigerate ns1:name "Piel Helada"@es .
+:habilidad-refrigerate ns1:description "Convierte los movimientos de tipo Normal en tipo Hielo y aumenta ligeramente su potencia."@es ;
+    ns1:name "Piel Helada"@es .
 
-:habilidad-regenerator ns1:name "Regeneración"@es .
+:habilidad-regenerator ns1:description "Recupera unos pocos PS cuando se retira del combate."@es ;
+    ns1:name "Regeneración"@es .
 
-:habilidad-ripen ns1:name "Maduración"@es .
+:habilidad-ripen ns1:description "Hace madurar las bayas, por lo que duplica sus efectos."@es ;
+    ns1:name "Maduración"@es .
 
-:habilidad-rivalry ns1:name "Rivalidad"@es .
+:habilidad-rivalry ns1:description "Si el objetivo es del mismo sexo, su competitividad le lleva a infligir más daño. Si es del sexo contrario, en cambio, el daño será menor."@es ;
+    ns1:name "Rivalidad"@es .
 
-:habilidad-rks-system ns1:name "Sistema Alfa"@es .
+:habilidad-rks-system ns1:description "Cambia su tipo según el disco que lleve instalado."@es ;
+    ns1:name "Sistema Alfa"@es .
 
-:habilidad-rock-head ns1:name "Cabeza Roca"@es .
+:habilidad-rock-head ns1:description "No pierde PS al usar movimientos que también hieren al usuario."@es ;
+    ns1:name "Cabeza Roca"@es .
 
-:habilidad-rocky-payload ns1:name "Transportarrocas"@es .
+:habilidad-rocky-payload ns1:description "Potencia los movimientos de tipo Roca."@es ;
+    ns1:name "Transportarrocas"@es .
 
 :habilidad-rough-skin ns1:description "Hiere con su piel áspera al Pokémon que lo ataque con un movimiento de contacto."@es ;
     ns1:name "Piel Tosca"@es .
 
-:habilidad-run-away ns1:name "Fuga"@es .
+:habilidad-run-away ns1:description "Puede escapar de cualquier Pokémon salvaje."@es ;
+    ns1:name "Fuga"@es .
 
 :habilidad-sand-force ns1:description "Potencia los movimientos de tipo Tierra, Acero y Roca durante las tormentas de arena."@es ;
     ns1:name "Poder Arena"@es .
 
-:habilidad-sand-rush ns1:name "Ímpetu Arena"@es .
+:habilidad-sand-rush ns1:description "Aumenta su Velocidad durante las tormentas de arena."@es ;
+    ns1:name "Ímpetu Arena"@es .
 
-:habilidad-sand-spit ns1:name "Expulsarena"@es .
+:habilidad-sand-spit ns1:description "Provoca una tormenta de arena al recibir un ataque."@es ;
+    ns1:name "Expulsarena"@es .
 
-:habilidad-sand-stream ns1:name "Chorro Arena"@es .
+:habilidad-sand-stream ns1:description "Crea una tormenta de arena al entrar en combate."@es ;
+    ns1:name "Chorro Arena"@es .
 
 :habilidad-sand-veil ns1:description "Aumenta su Evasión durante las tormentas de arena."@es ;
     ns1:name "Velo Arena"@es .
 
-:habilidad-sap-sipper ns1:name "Herbívoro"@es .
+:habilidad-sap-sipper ns1:description "Si lo alcanza un movimiento de tipo Planta, aumenta su Ataque en vez de sufrir daño."@es ;
+    ns1:name "Herbívoro"@es .
 
-:habilidad-schooling ns1:name "Banco"@es .
+:habilidad-schooling ns1:description "Forma bancos con sus congéneres cuando tiene muchos PS, lo cual le otorga más fuerza. Cuando le quedan pocos PS, el banco se dispersa."@es ;
+    ns1:name "Banco"@es .
 
-:habilidad-scrappy ns1:name "Intrépido"@es .
+:habilidad-scrappy ns1:description "Alcanza a Pokémon de tipo Fantasma con movimientos de tipo Normal o Lucha. Además, no sufre los efectos de Intimidación."@es ;
+    ns1:name "Intrépido"@es .
 
-:habilidad-screen-cleaner ns1:name "Antibarrera"@es .
+:habilidad-screen-cleaner ns1:description "Anula los efectos de Pantalla de Luz, Reflejo y Velo Aurora tanto de rivales como de aliados al entrar en combate."@es ;
+    ns1:name "Antibarrera"@es .
 
-:habilidad-seed-sower ns1:name "Disemillar"@es .
+:habilidad-seed-sower ns1:description "Crea un campo de hierba al recibir un ataque."@es ;
+    ns1:name "Disemillar"@es .
 
 :habilidad-serene-grace ns1:description "Aumenta la probabilidad de que los movimientos causen efectos secundarios."@es ;
     ns1:name "Dicha"@es .
 
-:habilidad-shadow-shield ns1:name "Guardia Espectro"@es .
+:habilidad-shadow-shield ns1:description "Reduce el daño que sufre si sus PS están al máximo."@es ;
+    ns1:name "Guardia Espectro"@es .
 
-:habilidad-shadow-tag ns1:name "Sombra Trampa"@es .
+:habilidad-shadow-tag ns1:description "Pisa la sombra del rival para impedir que huya o lo cambien por otro."@es ;
+    ns1:name "Sombra Trampa"@es .
 
-:habilidad-sharpness ns1:name "Cortante"@es .
+:habilidad-sharpness ns1:description "Aumenta la potencia de los movimientos cortantes."@es ;
+    ns1:name "Cortante"@es .
 
-:habilidad-shed-skin ns1:name "Mudar"@es .
+:habilidad-shed-skin ns1:description "Puede curar sus problemas de estado al mudar la piel."@es ;
+    ns1:name "Mudar"@es .
 
-:habilidad-sheer-force ns1:name "Potencia Bruta"@es .
+:habilidad-sheer-force ns1:description "Aumenta la potencia de sus movimientos en detrimento de los efectos secundarios, que se ven anulados."@es ;
+    ns1:name "Potencia Bruta"@es .
 
-:habilidad-shell-armor ns1:name "Caparazón"@es .
+:habilidad-shell-armor ns1:description "La robusta coraza que lo protege bloquea los golpes críticos."@es ;
+    ns1:name "Caparazón"@es .
 
-:habilidad-shield-dust ns1:name "Polvo Escudo"@es .
+:habilidad-shield-dust ns1:description "El polvo de escamas que lo envuelve lo protege de los efectos secundarios de los ataques recibidos."@es ;
+    ns1:name "Polvo Escudo"@es .
 
-:habilidad-shields-down ns1:name "Escudo Limitado"@es .
+:habilidad-shields-down ns1:description "Rompe su coraza cuando sus PS se ven reducidos a la mitad y adopta una forma ofensiva."@es ;
+    ns1:name "Escudo Limitado"@es .
 
-:habilidad-simple ns1:name "Simple"@es .
+:habilidad-simple ns1:description "Duplica los cambios en las características."@es ;
+    ns1:name "Simple"@es .
 
-:habilidad-skill-link ns1:name "Encadenado"@es .
+:habilidad-skill-link ns1:description "Ejecuta siempre los movimientos de ataque múltiple con el número máximo de golpes."@es ;
+    ns1:name "Encadenado"@es .
 
-:habilidad-slow-start ns1:name "Inicio Lento"@es .
+:habilidad-slow-start ns1:description "Reduce a la mitad su Ataque y su Velocidad durante cinco turnos."@es ;
+    ns1:name "Inicio Lento"@es .
 
-:habilidad-slush-rush ns1:name "Quitanieves"@es .
+:habilidad-slush-rush ns1:description "Aumenta su Velocidad cuando nieva."@es ;
+    ns1:name "Quitanieves"@es .
 
-:habilidad-sniper ns1:name "Francotirador"@es .
+:habilidad-sniper ns1:description "Potencia los golpes críticos que asesta aún más de lo normal."@es ;
+    ns1:name "Francotirador"@es .
 
-:habilidad-snow-cloak ns1:name "Manto Níveo"@es .
+:habilidad-snow-cloak ns1:description "Aumenta su Evasión cuando nieva."@es ;
+    ns1:name "Manto Níveo"@es .
 
-:habilidad-snow-warning ns1:name "Nevada"@es .
+:habilidad-snow-warning ns1:description "Invoca una nevada al entrar en combate."@es ;
+    ns1:name "Nevada"@es .
 
 :habilidad-solar-power ns1:description "Si hace sol, aumenta su Ataque Especial, pero pierde PS en cada turno."@es ;
     ns1:name "Poder Solar"@es .
 
-:habilidad-solid-rock ns1:name "Roca Sólida"@es .
+:habilidad-solid-rock ns1:description "Mitiga el daño que le infligen los movimientos supereficaces."@es ;
+    ns1:name "Roca Sólida"@es .
 
-:habilidad-soul-heart ns1:name "Coránima"@es .
+:habilidad-soul-heart ns1:description "Aumenta su Ataque Especial cada vez que un Pokémon cae debilitado."@es ;
+    ns1:name "Coránima"@es .
 
-:habilidad-soundproof ns1:name "Insonorizar"@es .
+:habilidad-soundproof ns1:description "Su aislamiento acústico lo protege de movimientos que usan sonido."@es ;
+    ns1:name "Insonorizar"@es .
 
 :habilidad-special-order ns1:name "Special Order"@en .
 
-:habilidad-speed-boost ns1:name "Impulso"@es .
+:habilidad-speed-boost ns1:description "Aumenta su Velocidad en cada turno."@es ;
+    ns1:name "Impulso"@es .
 
 :habilidad-spicy-spray ns1:name "Salpicante"@es .
 
-:habilidad-stakeout ns1:name "Vigilante"@es .
+:habilidad-stakeout ns1:description "Si el objetivo de su ataque es sustituido por otro, duplica el daño que infligirá."@es ;
+    ns1:name "Vigilante"@es .
 
-:habilidad-stall ns1:name "Rezagado"@es .
+:habilidad-stall ns1:description "Ejecuta su movimiento tras todos los demás."@es ;
+    ns1:name "Rezagado"@es .
 
-:habilidad-stalwart ns1:name "Acérrimo"@es .
+:habilidad-stalwart ns1:description "Ignora los efectos de las habilidades o los movimientos que permiten a un Pokémon centrar la atención sobre sí."@es ;
+    ns1:name "Acérrimo"@es .
 
-:habilidad-stamina ns1:name "Firmeza"@es .
+:habilidad-stamina ns1:description "Aumenta su Defensa al recibir un ataque."@es ;
+    ns1:name "Firmeza"@es .
 
-:habilidad-stance-change ns1:name "Cambio Táctico"@es .
+:habilidad-stance-change ns1:description "Adopta la Forma Filo al lanzar un ataque, o bien la Forma Escudo si usa el movimiento Escudo Real."@es ;
+    ns1:name "Cambio Táctico"@es .
 
 :habilidad-static ns1:description "La electricidad estática que lo envuelve puede paralizar al Pokémon que lo ataque con un movimiento de contacto."@es ;
     ns1:name "Electricidad Estática"@es .
@@ -1298,13 +1520,17 @@
 :habilidad-steadfast ns1:description "Cada vez que se amedrenta, aumenta su Velocidad debido a su voluntad inquebrantable."@es ;
     ns1:name "Impasible"@es .
 
-:habilidad-steam-engine ns1:name "Combustible"@es .
+:habilidad-steam-engine ns1:description "Si lo alcanza un movimiento de tipo Fuego o Agua, aumenta muchísimo su Velocidad."@es ;
+    ns1:name "Combustible"@es .
 
-:habilidad-steelworker ns1:name "Acero Templado"@es .
+:habilidad-steelworker ns1:description "Potencia los movimientos de tipo Acero."@es ;
+    ns1:name "Acero Templado"@es .
 
-:habilidad-steely-spirit ns1:name "Alma Acerada"@es .
+:habilidad-steely-spirit ns1:description "Potencia los movimientos de tipo Acero del Pokémon y sus aliados."@es ;
+    ns1:name "Alma Acerada"@es .
 
-:habilidad-stench ns1:name "Hedor"@es .
+:habilidad-stench ns1:description "Puede amedrentar a un Pokémon al atacarlo debido al mal olor que emana."@es ;
+    ns1:name "Hedor"@es .
 
 :habilidad-sticky-hold ns1:description "Los objetos se quedan pegados a su cuerpo, por lo que no pueden robárselos."@es ;
     ns1:name "Viscosidad"@es .
@@ -1312,125 +1538,179 @@
 :habilidad-storm-drain ns1:description "Atrae y neutraliza los movimientos de tipo Agua, que además le aumentan el Ataque Especial."@es ;
     ns1:name "Colector"@es .
 
-:habilidad-strong-jaw ns1:name "Mandíbula Fuerte"@es .
+:habilidad-strong-jaw ns1:description "Su robusta mandíbula le confiere una mordedura mucho más potente."@es ;
+    ns1:name "Mandíbula Fuerte"@es .
 
-:habilidad-sturdy ns1:name "Robustez"@es .
+:habilidad-sturdy ns1:description "El Pokémon no puede debilitarse de un solo golpe cuando tiene los PS al máximo. También evita los movimientos fulminantes."@es ;
+    ns1:name "Robustez"@es .
 
-:habilidad-suction-cups ns1:name "Ventosas"@es .
+:habilidad-suction-cups ns1:description "Sus ventosas se aferran al suelo, con lo cual anula movimientos y objetos que fuercen el cambio de Pokémon."@es ;
+    ns1:name "Ventosas"@es .
 
 :habilidad-super-luck ns1:description "Su buena suerte aumenta la probabilidad de asestar golpes críticos."@es ;
     ns1:name "Afortunado"@es .
 
-:habilidad-supersweet-syrup ns1:name "Néctar Dulce"@es .
+:habilidad-supersweet-syrup ns1:description "Al entrar en combate por primera vez, esparce un aroma dulzón a néctar que reduce la Evasión del rival."@es ;
+    ns1:name "Néctar Dulce"@es .
 
-:habilidad-supreme-overlord ns1:name "General Supremo"@es .
+:habilidad-supreme-overlord ns1:description "Al entrar en combate, su Ataque y su Ataque Especial aumentan un poco por cada miembro del equipo que haya sido derrotado hasta el momento."@es ;
+    ns1:name "General Supremo"@es .
 
-:habilidad-surge-surfer ns1:name "Cola Surf"@es .
+:habilidad-surge-surfer ns1:description "Duplica su Velocidad si hay un campo eléctrico en el terreno de combate."@es ;
+    ns1:name "Cola Surf"@es .
 
-:habilidad-swarm ns1:name "Enjambre"@es .
+:habilidad-swarm ns1:description "Potencia sus movimientos de tipo Bicho cuando le quedan pocos PS."@es ;
+    ns1:name "Enjambre"@es .
 
-:habilidad-sweet-veil ns1:name "Velo Dulce"@es .
+:habilidad-sweet-veil ns1:description "No cae dormido y evita también que sus aliados se duerman."@es ;
+    ns1:name "Velo Dulce"@es .
 
 :habilidad-swift-swim ns1:description "Aumenta su Velocidad cuando llueve."@es ;
     ns1:name "Nado Rápido"@es .
 
-:habilidad-sword-of-ruin ns1:name "Espada Debacle"@es .
+:habilidad-sword-of-ruin ns1:description "Reduce la Defensa de todos los demás Pokémon con el poder de su espada maldita."@es ;
+    ns1:name "Espada Debacle"@es .
 
-:habilidad-symbiosis ns1:name "Simbiosis"@es .
+:habilidad-symbiosis ns1:description "Pasa su objeto a un aliado cuando este use el suyo."@es ;
+    ns1:name "Simbiosis"@es .
 
-:habilidad-synchronize ns1:name "Sincronía"@es .
+:habilidad-synchronize ns1:description "Contagia el envenenamiento, las quemaduras o la parálisis al Pokémon que le cause ese estado."@es ;
+    ns1:name "Sincronía"@es .
 
-:habilidad-tablets-of-ruin ns1:name "Tablilla Debacle"@es .
+:habilidad-tablets-of-ruin ns1:description "Reduce el Ataque de todos los demás Pokémon con el poder de sus tablillas malditas."@es ;
+    ns1:name "Tablilla Debacle"@es .
 
-:habilidad-tangled-feet ns1:name "Tumbos"@es .
+:habilidad-tangled-feet ns1:description "Aumenta su Evasión si está confuso."@es ;
+    ns1:name "Tumbos"@es .
 
-:habilidad-tangling-hair ns1:name "Rizos Rebeldes"@es .
+:habilidad-tangling-hair ns1:description "Reduce la Velocidad del Pokémon que lo ataque con un movimiento de contacto."@es ;
+    ns1:name "Rizos Rebeldes"@es .
 
 :habilidad-technician ns1:description "Aumenta la potencia de sus movimientos débiles."@es ;
     ns1:name "Experto"@es .
 
-:habilidad-telepathy ns1:name "Telepatía"@es .
+:habilidad-telepathy ns1:description "Elude los ataques de los aliados durante el combate."@es ;
+    ns1:name "Telepatía"@es .
 
-:habilidad-tera-shell ns1:name "Teracaparazón"@es .
+:habilidad-tera-shell ns1:description "Su caparazón encierra energía de todos los tipos. Gracias a ello, si sus PS están al máximo, el movimiento que lo alcance no será muy eficaz."@es ;
+    ns1:name "Teracaparazón"@es .
 
-:habilidad-tera-shift ns1:name "Teracambio"@es .
+:habilidad-tera-shift ns1:description "Al entrar en combate, adopta la Forma Teracristal tras absorber la energía de su alrededor."@es ;
+    ns1:name "Teracambio"@es .
 
-:habilidad-teraform-zero ns1:name "Teraformación 0"@es .
+:habilidad-teraform-zero ns1:description "Cuando Terapagos adopta la Forma Astral, anula todos los efectos del tiempo atmosférico y de los campos que haya en el terreno gracias a su poder oculto."@es ;
+    ns1:name "Teraformación 0"@es .
 
-:habilidad-teravolt ns1:name "Terravoltaje"@es .
+:habilidad-teravolt ns1:description "Sus movimientos no se ven afectados por la habilidad del objetivo."@es ;
+    ns1:name "Terravoltaje"@es .
 
-:habilidad-thermal-exchange ns1:name "Termoconversión"@es .
+:habilidad-thermal-exchange ns1:description "Evita las quemaduras y, si lo alcanza un movimiento de tipo Fuego, aumenta su Ataque."@es ;
+    ns1:name "Termoconversión"@es .
 
-:habilidad-thick-fat ns1:name "Sebo"@es .
+:habilidad-thick-fat ns1:description "Gracias a la gruesa capa de grasa que lo protege, reduce a la mitad el daño que recibe de ataques de tipo Fuego o Hielo."@es ;
+    ns1:name "Sebo"@es .
 
-:habilidad-tinted-lens ns1:name "Cromolente"@es .
+:habilidad-tinted-lens ns1:description "Potencia los movimientos que no son muy eficaces, que infligen ahora un daño normal."@es ;
+    ns1:name "Cromolente"@es .
 
 :habilidad-torrent ns1:description "Potencia sus movimientos de tipo Agua cuando le quedan pocos PS."@es ;
     ns1:name "Torrente"@es .
 
-:habilidad-tough-claws ns1:name "Garra Dura"@es .
+:habilidad-tough-claws ns1:description "Aumenta la potencia de los movimientos de contacto."@es ;
+    ns1:name "Garra Dura"@es .
 
-:habilidad-toxic-boost ns1:name "Ímpetu Tóxico"@es .
+:habilidad-toxic-boost ns1:description "Aumenta la potencia de sus ataques físicos cuando está envenenado."@es ;
+    ns1:name "Ímpetu Tóxico"@es .
 
-:habilidad-toxic-chain ns1:name "Cadena Tóxica"@es .
+:habilidad-toxic-chain ns1:description "Gracias al poder de su cadena impregnada de toxinas, puede envenenar gravemente al Pokémon al que ataque."@es ;
+    ns1:name "Cadena Tóxica"@es .
 
-:habilidad-toxic-debris ns1:name "Capa Tóxica"@es .
+:habilidad-toxic-debris ns1:description "Al recibir daño de un ataque físico, lanza una trampa de púas tóxicas a los pies del rival."@es ;
+    ns1:name "Capa Tóxica"@es .
 
-:habilidad-trace ns1:name "Calco"@es .
+:habilidad-trace ns1:description "Copia la habilidad del rival al entrar en combate."@es ;
+    ns1:name "Calco"@es .
 
-:habilidad-transistor ns1:name "Transistor"@es .
+:habilidad-transistor ns1:description "Potencia los movimientos de tipo Eléctrico."@es ;
+    ns1:name "Transistor"@es .
 
-:habilidad-triage ns1:name "Primer Auxilio"@es .
+:habilidad-triage ns1:description "Da prioridad a los movimientos que restauran PS."@es ;
+    ns1:name "Primer Auxilio"@es .
 
-:habilidad-truant ns1:name "Ausente"@es .
+:habilidad-truant ns1:description "Al ejecutar un movimiento, descansará en el turno siguiente."@es ;
+    ns1:name "Ausente"@es .
 
-:habilidad-turboblaze ns1:name "Turbollama"@es .
+:habilidad-turboblaze ns1:description "Sus movimientos no se ven afectados por la habilidad del objetivo."@es ;
+    ns1:name "Turbollama"@es .
 
-:habilidad-unaware ns1:name "Ignorante"@es .
+:habilidad-unaware ns1:description "Pasa por alto los cambios en las características de un Pokémon al atacarlo o recibir daño."@es ;
+    ns1:name "Ignorante"@es .
 
-:habilidad-unburden ns1:name "Liviano"@es .
+:habilidad-unburden ns1:description "Aumenta su Velocidad si usa o pierde el objeto que lleva."@es ;
+    ns1:name "Liviano"@es .
 
-:habilidad-unnerve ns1:name "Nerviosismo"@es .
+:habilidad-unnerve ns1:description "Pone nervioso al rival y le impide comer bayas."@es ;
+    ns1:name "Nerviosismo"@es .
 
-:habilidad-unseen-fist ns1:name "Puño Invisible"@es .
+:habilidad-unseen-fist ns1:description "Si usa un movimiento de contacto, puede infligir daño al objetivo aunque este se proteja."@es ;
+    ns1:name "Puño Invisible"@es .
 
-:habilidad-vessel-of-ruin ns1:name "Caldero Debacle"@es .
+:habilidad-vessel-of-ruin ns1:description "Reduce el Ataque Especial de todos los demás Pokémon con el poder de su caldero maldito."@es ;
+    ns1:name "Caldero Debacle"@es .
 
-:habilidad-victory-star ns1:name "Tinovictoria"@es .
+:habilidad-victory-star ns1:description "Aumenta su Precisión y la de sus aliados."@es ;
+    ns1:name "Tinovictoria"@es .
 
-:habilidad-vital-spirit ns1:name "Espíritu Vital"@es .
+:habilidad-vital-spirit ns1:description "Su determinación le impide quedarse dormido."@es ;
+    ns1:name "Espíritu Vital"@es .
 
-:habilidad-volt-absorb ns1:name "Absorbe Electricidad"@es .
+:habilidad-volt-absorb ns1:description "Si lo alcanza un movimiento de tipo Eléctrico, recupera PS en vez de sufrir daño."@es ;
+    ns1:name "Absorbe Electricidad"@es .
 
-:habilidad-wandering-spirit ns1:name "Alma Errante"@es .
+:habilidad-wandering-spirit ns1:description "Si lo alcanza un movimiento de contacto, intercambia su habilidad con la del atacante."@es ;
+    ns1:name "Alma Errante"@es .
 
-:habilidad-water-absorb ns1:name "Absorbe Agua"@es .
+:habilidad-water-absorb ns1:description "Si lo alcanza un movimiento de tipo Agua, recupera PS en vez de sufrir daño."@es ;
+    ns1:name "Absorbe Agua"@es .
 
-:habilidad-water-bubble ns1:name "Pompa"@es .
+:habilidad-water-bubble ns1:description "Reduce el daño que le provocan los movimientos de tipo Fuego y es inmune a las quemaduras."@es ;
+    ns1:name "Pompa"@es .
 
-:habilidad-water-compaction ns1:name "Hidrorrefuerzo"@es .
+:habilidad-water-compaction ns1:description "Aumenta mucho su Defensa si lo alcanza un movimiento de tipo Agua."@es ;
+    ns1:name "Hidrorrefuerzo"@es .
 
-:habilidad-water-veil ns1:name "Velo Agua"@es .
+:habilidad-water-veil ns1:description "Evita las quemaduras gracias a la capa de agua que lo envuelve."@es ;
+    ns1:name "Velo Agua"@es .
 
-:habilidad-weak-armor ns1:name "Armadura Frágil"@es .
+:habilidad-weak-armor ns1:description "Al recibir daño de un ataque físico, se reduce su Defensa, pero aumenta mucho su Velocidad."@es ;
+    ns1:name "Armadura Frágil"@es .
 
-:habilidad-well-baked-body ns1:name "Cuerpo Horneado"@es .
+:habilidad-well-baked-body ns1:description "Si lo alcanza un movimiento de tipo Fuego, aumenta mucho su Defensa en vez de sufrir daño."@es ;
+    ns1:name "Cuerpo Horneado"@es .
 
-:habilidad-white-smoke ns1:name "Humo Blanco"@es .
+:habilidad-white-smoke ns1:description "El humo blanco que lo protege evita que otros Pokémon le reduzcan las características."@es ;
+    ns1:name "Humo Blanco"@es .
 
-:habilidad-wimp-out ns1:name "Huida"@es .
+:habilidad-wimp-out ns1:description "Se asusta y abandona el terreno de combate cuando sus PS se ven reducidos a la mitad."@es ;
+    ns1:name "Huida"@es .
 
-:habilidad-wind-power ns1:name "Energía Eólica"@es .
+:habilidad-wind-power ns1:description "Su cuerpo se carga de electricidad si lo alcanza un movimiento que usa viento, lo que potencia su siguiente movimiento de tipo Eléctrico."@es ;
+    ns1:name "Energía Eólica"@es .
 
-:habilidad-wind-rider ns1:name "Surcavientos"@es .
+:habilidad-wind-rider ns1:description "Si sopla un Viento Afín o lo alcanza un movimiento que usa viento, aumenta su Ataque. Tampoco recibe daño de este último."@es ;
+    ns1:name "Surcavientos"@es .
 
-:habilidad-wonder-guard ns1:name "Superguarda"@es .
+:habilidad-wonder-guard ns1:description "Gracias a un poder misterioso, solo le hacen daño los movimientos supereficaces."@es ;
+    ns1:name "Superguarda"@es .
 
-:habilidad-wonder-skin ns1:name "Piel Milagro"@es .
+:habilidad-wonder-skin ns1:description "Presenta una mayor resistencia ante los movimientos de estado."@es ;
+    ns1:name "Piel Milagro"@es .
 
-:habilidad-zen-mode ns1:name "Modo Daruma"@es .
+:habilidad-zen-mode ns1:description "Cambia de forma si sus PS se ven reducidos a la mitad o menos."@es ;
+    ns1:name "Modo Daruma"@es .
 
-:habilidad-zero-to-hero ns1:name "Cambio Heroico"@es .
+:habilidad-zero-to-hero ns1:description "Adopta la Forma Heroica cuando se retira del combate."@es ;
+    ns1:name "Cambio Heroico"@es .
 
 :happiny a :EspecieBebe ;
     :esOrigenDe :evolucion-happiny-chansey ;
@@ -12242,6 +12522,10 @@
 :idNacional rdfs:domain owl:Thing ;
     rdfs:subPropertyOf :idNacional ;
     owl:equivalentProperty :idNacional .
+
+:idPokeApi rdfs:domain owl:Thing ;
+    rdfs:subPropertyOf :idPokeApi ;
+    owl:equivalentProperty :idPokeApi .
 
 :incineroar ns1:name "Incineroar"@es .
 

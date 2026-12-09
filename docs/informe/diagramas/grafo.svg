@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1620 820" width="1620" height="820">
+<title>Grafos con nombre en Fuseki</title>
+<defs>
+<marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="h" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#fff" stroke="#333" stroke-width="1.3"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+</defs>
+<rect width="1620" height="820" fill="#fff"/>
+<text x="40" y="30" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1a1a1a" >Dataset pokedex: 8 grafos con nombre (IRI base http://ejemplo.org/pokedex/grafo/…)</text>
+<rect x="20" y="60" width="380" height="300" rx="8" fill="#fff" stroke="#1d4e89" stroke-width="2"/>
+<rect x="20" y="60" width="380" height="52" rx="8" fill="#1d4e89"/><rect x="20" y="100" width="380" height="12" fill="#1d4e89"/>
+<text x="34" y="84" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >ontologia</text>
+<text x="34" y="103" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >580 triples</text>
+<text x="34" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="34" y="155" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >ontologia/pokedex.owl + alineamiento.ttl</text>
+<text x="34" y="182" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="34" y="204" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >owl:Class · ObjectProperty · restricciones</text>
+<text x="34" y="224" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" ># EspecieMitica ≡ EspeciePokemon ⊓</text>
+<text x="34" y="244" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >#   esMitica = true</text>
+<text x="34" y="264" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >schema:Place ← :Region (subClassOf)</text>
+<rect x="420" y="60" width="380" height="300" rx="8" fill="#fff" stroke="#2d6a3e" stroke-width="2"/>
+<rect x="420" y="60" width="380" height="52" rx="8" fill="#2d6a3e"/><rect x="420" y="100" width="380" height="12" fill="#2d6a3e"/>
+<text x="434" y="84" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >propio</text>
+<text x="434" y="103" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >973 triples</text>
+<text x="434" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="434" y="155" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >datos/propio.ttl (a mano)</text>
+<text x="434" y="182" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="434" y="204" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:charizard a :EspeciePokemon ;</text>
+<text x="434" y="224" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" > :idNacional 6 ; :debutaEn :generacion-1 .</text>
+<text x="434" y="244" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:evolucion-charmeleon-charizard</text>
+<text x="434" y="264" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:desde :charmeleon ; :hacia :charizard ;</text>
+<text x="434" y="284" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:nivelMinimo 36 .</text>
+<rect x="820" y="60" width="380" height="300" rx="8" fill="#fff" stroke="#2d6a3e" stroke-width="2"/>
+<rect x="820" y="60" width="380" height="52" rx="8" fill="#2d6a3e"/><rect x="820" y="100" width="380" height="12" fill="#2d6a3e"/>
+<text x="834" y="84" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >pokeapi</text>
+<text x="834" y="103" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >39 288 triples</text>
+<text x="834" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="834" y="155" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >etl/pokeapi.py (PokeAPI)</text>
+<text x="834" y="182" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="834" y="204" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:charizard :tieneVariedad :variedad-charizard .</text>
+<text x="834" y="224" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:variedad-charizard a :Variedad ;</text>
+<text x="834" y="244" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:esDeTipo :tipo-fuego, :tipo-volador ;</text>
+<text x="834" y="264" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:ataqueBase 84 ; :velocidadBase 100 ;</text>
+<text x="834" y="284" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:tieneHabilidadOculta :habilidad-solar-power .</text>
+<rect x="1220" y="60" width="380" height="300" rx="8" fill="#fff" stroke="#2d6a3e" stroke-width="2"/>
+<rect x="1220" y="60" width="380" height="52" rx="8" fill="#2d6a3e"/><rect x="1220" y="100" width="380" height="12" fill="#2d6a3e"/>
+<text x="1234" y="84" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >pokeapi-movimientos</text>
+<text x="1234" y="103" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >98 743 triples</text>
+<text x="1234" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="1234" y="155" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >etl/pokeapi.py (PokeAPI)</text>
+<text x="1234" y="182" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="1234" y="204" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:variedad-abomasnow :aprendeMovimiento</text>
+<text x="1234" y="224" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:mov-attract, :mov-aurora-veil,</text>
+<text x="1234" y="244" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:mov-blizzard, :mov-earthquake, …</text>
+<text x="1234" y="264" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:variedad-abomasnow</text>
+<text x="1234" y="284" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >  :aprendeMovimiento :mov-attract .</text>
+<rect x="20" y="420" width="380" height="300" rx="8" fill="#fff" stroke="#7a3e9d" stroke-width="2"/>
+<rect x="20" y="420" width="380" height="52" rx="8" fill="#7a3e9d"/><rect x="20" y="460" width="380" height="12" fill="#7a3e9d"/>
+<text x="34" y="444" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >wikidata</text>
+<text x="34" y="463" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >1 022 triples</text>
+<text x="34" y="498" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="34" y="515" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >etl/wikidata.py (Wikidata)</text>
+<text x="34" y="542" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="34" y="564" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:charizard owl:sameAs</text>
+<text x="34" y="584" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >  &lt;http://www.wikidata.org/entity/Q844940&gt; .</text>
+<text x="34" y="604" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:abomasnow owl:sameAs</text>
+<text x="34" y="624" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >  &lt;http://www.wikidata.org/entity/Q2554742&gt; .</text>
+<rect x="420" y="420" width="380" height="300" rx="8" fill="#fff" stroke="#2d6a3e" stroke-width="2"/>
+<rect x="420" y="420" width="380" height="52" rx="8" fill="#2d6a3e"/><rect x="420" y="460" width="380" height="12" fill="#2d6a3e"/>
+<text x="434" y="444" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >equipos-ejemplo</text>
+<text x="434" y="463" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >278 triples</text>
+<text x="434" y="498" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="434" y="515" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >datos/equipos-ejemplo.ttl (a mano)</text>
+<text x="434" y="542" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="434" y="564" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:equipo-demo a :Equipo ;</text>
+<text x="434" y="584" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:nombre &quot;Equipo demo&quot;@es ;</text>
+<text x="434" y="604" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:tieneMiembro :miembro-demo-1 … -6 .</text>
+<text x="434" y="624" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:entrenador-ejemplo :tieneEquipo :equipo-demo .</text>
+<rect x="820" y="420" width="380" height="300" rx="8" fill="#fff" stroke="#b45309" stroke-width="2"/>
+<rect x="820" y="420" width="380" height="52" rx="8" fill="#b45309"/><rect x="820" y="460" width="380" height="12" fill="#b45309"/>
+<text x="834" y="444" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >inferido</text>
+<text x="834" y="463" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >8 696 triples</text>
+<text x="834" y="498" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="834" y="515" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >etl/razonar.py (owlrl, OWL 2 RL)</text>
+<text x="834" y="542" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="834" y="564" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:charmander :evolucionaA :charizard,</text>
+<text x="834" y="584" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:charmeleon .  # cadena + transitiva</text>
+<text x="834" y="604" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:variedad-charizard schema:height 1.7 ;</text>
+<text x="834" y="624" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >schema:name &quot;Charizard&quot;@es .</text>
+<rect x="1220" y="420" width="380" height="300" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="1220" y="420" width="380" height="52" rx="8" fill="#c0392b"/><rect x="1220" y="460" width="380" height="12" fill="#c0392b"/>
+<text x="1234" y="444" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >equipos-usuario</text>
+<text x="1234" y="463" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#fff" >2 triples</text>
+<text x="1234" y="498" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Origen</text>
+<text x="1234" y="515" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >API en ejecución (SPARQL Update)</text>
+<text x="1234" y="542" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#555" >Ejemplo (datos reales)</text>
+<text x="1234" y="564" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:entrenador-local a :Entrenador ;</text>
+<text x="1234" y="584" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" >:nombre &quot;Entrenador local&quot; .</text>
+<text x="1234" y="604" font-family="'IBM Plex Mono','DejaVu Sans Mono',monospace" font-size="11.8" text-anchor="start" font-weight="normal" fill="#1a1a1a" ># aquí caen los equipos que crea el usuario</text>
+<rect x="40" y="775" width="16" height="16" rx="3" fill="#1d4e89"/><text x="62" y="788" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >ontología</text>
+<rect x="270" y="775" width="16" height="16" rx="3" fill="#2d6a3e"/><text x="292" y="788" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >datos locales o de PokeAPI</text>
+<rect x="500" y="775" width="16" height="16" rx="3" fill="#7a3e9d"/><text x="522" y="788" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >Wikidata</text>
+<rect x="730" y="775" width="16" height="16" rx="3" fill="#b45309"/><text x="752" y="788" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >inferido por el razonador</text>
+<rect x="960" y="775" width="16" height="16" rx="3" fill="#c0392b"/><text x="982" y="788" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#1a1a1a" >escritura de la API</text>
+<text x="40" y="808" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#444" >Total: 149 582 triples en 8 grafos. Origen común de IRIs: http://ejemplo.org/pokedex#. Ejemplo transversal: charizard (#6).</text>
+</svg>

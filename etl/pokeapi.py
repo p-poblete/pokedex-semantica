@@ -270,6 +270,7 @@ async def main() -> int:
                 etiqueta = p["name"][len(slug) + 1:] if p["name"].startswith(slug + "-") else p["name"]
             base = g.value(s, P.nombre)
             g.add((vi, RDF.type, P.Variedad))
+            g.add((vi, P.idPokeApi, Literal(p["id"], datatype=XSD.integer)))  # nº de /pokemon: sprite de la forma
             g.add((vi, P.nombre, Literal(str(base) + (f" ({etiqueta.replace('-', ' ').title()})" if etiqueta else ""),
                                           lang=base.language)))
             g.add((vi, P.altura, dec(p["height"])))
@@ -348,6 +349,9 @@ async def main() -> int:
         if d:
             g.add((P[f"habilidad-{d['name']}"], RDF.type, P.Habilidad))
             g.add((P[f"habilidad-{d['name']}"], P.nombre, nombre(d["names"], d["name"])))
+            es = [e["flavor_text"] for e in d["flavor_text_entries"] if e["language"]["name"] == "es"]
+            if es:  # el texto más reciente de la Pokédex en español
+                g.add((P[f"habilidad-{d['name']}"], P.descripcion, Literal(" ".join(es[-1].split()), lang="es")))
 
     # --- movimientos ------------------------------------------------------------------------------
     for k, d in (await c.muchos([f"move/{m}" for m in sorted(movimientos)])).items():

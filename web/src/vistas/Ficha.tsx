@@ -1,7 +1,7 @@
-import { useEffect } from "react";
-import { api } from "../api";
+import { useEffect, useRef, useState } from "react";
+import { api, type HabilidadInfo, type PasoEvolucion } from "../api";
 import { useCarga } from "../hooks";
-import { Chip, Fuentes, ponerLuces, useMando } from "../ui";
+import { Chip, Fuentes, ilustracion, ponerLuces, sprite, useMando } from "../ui";
 
 const STATS: [string, "psBase" | "ataqueBase" | "defensaBase" | "ataqueEspBase" | "defensaEspBase" | "velocidadBase"][] = [
   ["PS", "psBase"], ["Ataque", "ataqueBase"], ["Defensa", "defensaBase"],
@@ -19,6 +19,8 @@ const FUENTE_GRAFO: Record<string, string> = {
 export function Ficha({ id }: { id: number }) {
   const est = useCarga(() => api.ficha(id), [id]);
   const prov = useCarga(() => api.procedencia(id), [id]);
+  const [forma, setForma] = useState<string | null>(null); // variedad abierta en su cuadro
+  useEffect(() => setForma(null), [id]);
 
   useEffect(() => {
     if (est.cargando) ponerLuces({ pokeapi: "consultando" });
@@ -62,14 +64,15 @@ export function Ficha({ id }: { id: number }) {
               <section className="bloque vivo" aria-labelledby="b-vivo">
                 <header><h3 id="b-vivo">En vivo</h3>
                   <Fuentes de={["vivo"]}>{v ? "PokeAPI · ahora" : "PokeAPI (no disponible)"}</Fuentes></header>
-                {v && (v.artwork || v.sprite) && <img className="arte" src={(v.artwork ?? v.sprite)!} alt={`Ilustración de ${g.nombre}`} width="320" height="320" />}
+                {/* sin PokeAPI, la ilustración se toma del repositorio estático de sprites (GitHub) por número */}
+                <img className="arte" src={v?.artwork ?? v?.sprite ?? ilustracion(id)} alt={`Ilustración de ${g.nombre}`} width="320" height="320" />
                 {aviso && <p className="aviso on" role="status"><i aria-hidden="true" /><span>{aviso}</span></p>}
                 <div className="cuerpo">
                   {v ? <>
                     <p>{v.textoPokedex ?? "Sin texto de Pokédex en español."}</p>
                     {v.sprite && <div className="sprite"><img src={v.sprite} alt={`Sprite de ${g.nombre}`} width="48" height="48" />
                       <span>Sprite y texto de la Pokédex, en vivo desde PokeAPI</span></div>}
-                  </> : <p className="estado">Sin datos en vivo.</p>}
+                  </> : <p className="estado">Sin datos en vivo. La ilustración viene del repositorio de sprites de PokeAPI en GitHub.</p>}
                 </div>
               </section>
 
@@ -93,10 +96,11 @@ export function Ficha({ id }: { id: number }) {
                 <section className="bloque" aria-labelledby="b-grafo">
                   <header><h3 id="b-grafo">Datos del grafo</h3><Fuentes de={["propio", "pokeapi", "wikidata"]}>propio · pokeapi · wikidata</Fuentes></header>
                   <div className="cuerpo"><dl>
-                    <dt>Habilidades</dt><dd>{d?.habilidades.length ? d.habilidades.map((h) => <span className="etiq" key={h}>{h}</span>) : "—"}</dd>
-                    <dt>Oculta</dt><dd>{g.habilidadOculta.length ? g.habilidadOculta.map((h) => <span className="etiq" key={h}>{h}</span>) : "—"}</dd>
-                    <dt>Variedades</dt><dd>{g.variedades.join(", ") || "—"}</dd>
-                    <dt>Evoluciona a</dt><dd>{g.evolucionaA.length ? g.evolucionaA.join(", ") : <span className="suave">No evoluciona (o es la última etapa)</span>}</dd>
+                    <dt>Habilidades</dt><dd><Habilidades hs={g.habilidadesInfo ?? []} /></dd>
+                    <dt>Otras formas</dt><dd>{(g.formas ?? []).filter((f) => !f.porDefecto).length
+                      ? <span className="formas">{g.formas.filter((f) => !f.porDefecto).map((f) => (
+                        <button key={f.id} type="button" className="etiq btn-forma" onClick={() => setForma(f.id)} aria-haspopup="dialog">{f.nombre}</button>))}</span>
+                      : <span className="suave">Solo la forma base</span>}</dd>
                     <dt>Mismo que</dt><dd>{g.wikidata ? <><a href={g.wikidata} target="_blank" rel="noreferrer noopener">wd:{g.wikidata.split("/").pop()}</a> <span className="suave">owl:sameAs</span></> : <span className="suave">Sin enlace</span>}</dd>
                   </dl><p className="fuente-pie">Fuente: {g.fuente}</p></div>
                 </section>
@@ -144,6 +148,8 @@ export function Ficha({ id }: { id: number }) {
                 </section>
               </div>
             </div>
+            <Cadena pasos={g.cadena ?? []} megas={g.megas ?? []} actual={{ id, nombre: g.nombre }} onForma={setForma} />
+            {forma && <CuadroVariedad key={forma} id={forma} actual={id} onCerrar={() => setForma(null)} />}
           </>;
         })()}
     </article>
@@ -157,4 +163,81 @@ function FilaProc({ gr, n, max }: { gr: string; n: number; max: number }) {
     <span className="b" aria-hidden="true"><i style={{ width: `${Math.max(3, (n / max) * 100)}%`, background: c }} /></span>
     <span style={{ textAlign: "right" }}>{n}</span>
   </>;
+}
+
+// Cadena evolutiva de la familia como árbol: cada etapa con su sprite y, en la flecha, la condición.
+type Mega = { especie: number; id: string; nombre: string; idPokeApi: number | null };
+function Cadena({ pasos, megas, actual, onForma }: { pasos: PasoEvolucion[]; megas: Mega[]; actual: { id: number; nombre: string }; onForma: (id: string) => void }) {
+  const hijos = new Map<number, PasoEvolucion[]>();
+  for (const p of pasos) hijos.set(p.desde.id, [...(hijos.get(p.desde.id) ?? []), p]);
+  const raiz = pasos.find((p) => !pasos.some((q) => q.hacia.id === p.desde.id))?.desde ?? (megas.length ? actual : undefined);
+  const cond = (p: PasoEvolucion) => [p.nivel != null && `Nv. ${p.nivel}`, p.objeto, !p.nivel && !p.objeto && p.disparador].filter(Boolean).join(" · ") || "—";
+  const Etapa = ({ e }: { e: { id: number; nombre: string } }) => (
+    <a className="evo-et" href={`#/especie/${e.id}`} aria-current={e.id === actual.id ? "page" : undefined}>
+      <img src={sprite(e.id)} alt="" width="72" height="72" loading="lazy" />
+      <span className="n">{String(e.id).padStart(4, "0")}</span><b>{e.nombre}</b>
+    </a>);
+  const Rama = ({ e }: { e: { id: number; nombre: string } }) => {
+    const hs = hijos.get(e.id) ?? [], ms = megas.filter((m) => m.especie === e.id);
+    return <div className="evo-rama"><Etapa e={e} />
+      {hs.length + ms.length > 0 && <ul className="evo-hijos">
+        {hs.map((p) => <li key={p.hacia.id}><span className="evo-cond"><span aria-hidden="true">→</span> {cond(p)}</span><Rama e={p.hacia} /></li>)}
+        {ms.map((m) => <li key={m.id} className="evo-mega"><span className="evo-cond"><span aria-hidden="true">⇢</span> Megaevolución</span>
+          <button type="button" className="evo-et" onClick={() => onForma(m.id)} aria-haspopup="dialog">
+            <img src={sprite(m.idPokeApi ?? m.especie)} alt="" width="72" height="72" loading="lazy" />
+            <span className="n">forma</span><b>{m.nombre}</b>
+          </button></li>)}
+      </ul>}
+    </div>;
+  };
+  return (
+    <section className="bloque evo" aria-labelledby="b-evo">
+      <header><h3 id="b-evo">Cadena evolutiva</h3><Fuentes de={["pokeapi"]}>nodos :Evolucion (desde → hacia) · variedades mega</Fuentes></header>
+      <div className="cuerpo">{raiz ? <Rama e={raiz} /> : <p className="estado">Esta especie no evoluciona ni procede de otra.</p>}</div>
+    </section>
+  );
+}
+
+function Habilidades({ hs }: { hs: HabilidadInfo[] }) {
+  if (!hs.length) return <>—</>;
+  return <ul className="habs">{hs.map((h) => (
+    <li key={h.id}><b>{h.nombre}</b>{h.oculta && <span className="etiq oculta">oculta</span>}
+      <span className="suave">{h.descripcion ?? "Sin descripción en el grafo."}</span></li>))}</ul>;
+}
+
+// Cuadro modal de una variedad o forma (megaevolución, regional…), con sus datos del grafo.
+function CuadroVariedad({ id, actual, onCerrar }: { id: string; actual: number; onCerrar: () => void }) {
+  const r = useCarga(() => api.variedad(id), [id]);
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { ref.current?.showModal(); }, []);
+  const v = "datos" in r ? r.datos : null;
+  const total = v ? STATS.reduce((a, [, k]) => a + (v[k] ?? 0), 0) : 0;
+  return (
+    <dialog ref={ref} className="cuadro bloque" aria-labelledby="t-forma" onClose={onCerrar} onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}>
+      <header><h3 id="t-forma">{v?.nombre ?? "Forma"}</h3><Fuentes de={["pokeapi"]}>grafo pokeapi</Fuentes>
+        <button type="button" className="btn cerrar" onClick={() => ref.current?.close()} aria-label="Cerrar">✕</button></header>
+      <div className="cuerpo">
+        {r.cargando ? <p className="estado">Cargando…</p> : "error" in r ? <p className="estado error" role="alert">{r.error}</p> : v && <>
+          <div className="cuadro-cab">
+            <img src={sprite(v.idPokeApi ?? v.especie.id)} alt={`Sprite de ${v.nombre}`} width="120" height="120" />
+            <div><span className="tipos">{v.tipos.map((t) => <Chip key={t} t={t} />)}</span>
+              <p className="suave">{[v.altura != null && `${v.altura} m`, v.peso != null && `${v.peso} kg`].filter(Boolean).join(" · ")}</p>
+              {v.especie.id !== actual && <a href={`#/especie/${v.especie.id}`}>Ver ficha de {v.especie.nombre}</a>}</div>
+          </div>
+          <div className="stats num" role="table" aria-label={`Estadísticas base de ${v.nombre}`}>
+            {STATS.map(([n, k]) => (
+              <div role="row" key={k} style={{ display: "contents" }}>
+                <span role="rowheader">{n}</span><b role="cell" style={{ textAlign: "right" }}>{v[k]}</b>
+                <span role="cell" className="segs" aria-hidden="true">
+                  {Array.from({ length: 16 }, (_, i) => <i key={i} className={i < Math.round((v[k] / 160) * 16) ? (v[k] >= 100 ? "on alto" : "on") : ""} />)}
+                </span>
+              </div>))}
+          </div>
+          <div className="total"><span>Total</span><b className="num">{total}</b></div>
+          <h4 className="etq" style={{ marginTop: 14 }}>Habilidades</h4>
+          <Habilidades hs={v.habilidades} />
+        </>}
+      </div>
+    </dialog>
+  );
 }

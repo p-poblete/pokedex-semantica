@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { useRuta } from "./hooks";
-import { pulsar, useLuces, type Tecla } from "./ui";
+import { Icono, pulsar, useLuces, type Tecla } from "./ui";
 import { Pokedex } from "./vistas/Pokedex";
 import { Ficha } from "./vistas/Ficha";
 import { Consultas } from "./vistas/Consultas";
 import { Equipos } from "./vistas/Equipos";
-import { Analisis } from "./vistas/Analisis";
 import { Razonamiento } from "./vistas/Razonamiento";
 
 let ultima = 1; // última especie vista: destino de la tecla «Ficha»
-let ultimoEquipo = "equipo-demo"; // último equipo abierto: destino de «Análisis»
+let ultimoEquipo = "equipo-demo"; // último equipo abierto: destino de «Equipos»
 
 export function App() {
   const ruta = useRuta();
@@ -18,12 +17,16 @@ export function App() {
   if (m) ultima = Number(m[1]);
   const me = ruta.match(/^#\/(equipos|analisis)(?:\/([a-z0-9-]+))?$/);
   if (me?.[2]) ultimoEquipo = me[2];
-  const [versionEq, setVersionEq] = useState(0); // sube al editar equipos: el análisis se vuelve a pedir
-  const seccion = m ? "ficha" : me ? me[1] : ruta.startsWith("#/consultas") ? "consultas" : ruta.startsWith("#/razonamiento") ? "razonamiento" : "pokedex";
+  const [versionEq, setVersionEq] = useState(0); // sube al editar equipos: revalida el destino de «Equipos»
+  const seccion = m ? "ficha" : me ? "equipos" : ruta.startsWith("#/consultas") ? "consultas" : ruta.startsWith("#/razonamiento") ? "razonamiento" : "pokedex";
   const luces = useLuces();
   const principal = useRef<HTMLElement>(null);
   const [buscando, setBuscando] = useState(false);
   const [aviso, setAviso] = useState("");
+
+  useEffect(() => { // si el último equipo ya no existe (borrado), vuelve al demo
+    api.equipos().then((l) => { if (ultimoEquipo !== "equipo-demo" && !l.some((e) => e.id === ultimoEquipo)) { ultimoEquipo = "equipo-demo"; setVersionEq((v) => v + 1); } }).catch(() => {});
+  }, [ruta, versionEq]);
 
   useEffect(() => { principal.current?.focus({ preventScroll: true }); principal.current?.scrollTo(0, 0); }, [ruta]);
 
@@ -73,12 +76,9 @@ export function App() {
         </div>
         <span className="nombre">Pokédex semántica</span>
         <nav className="teclas" aria-label="Principal">
-          <a className="tecla" href="#/pokedex" aria-current={seccion === "pokedex" ? "page" : undefined}>Pokédex</a>
-          <a className="tecla" href={`#/especie/${ultima}`} aria-current={seccion === "ficha" ? "page" : undefined}>Ficha</a>
-          <a className="tecla" href="#/consultas" aria-current={seccion === "consultas" ? "page" : undefined}>Consultas</a>
-          <a className="tecla" href={`#/equipos/${ultimoEquipo}`} aria-current={seccion === "equipos" ? "page" : undefined}>Equipos</a>
-          <a className="tecla" href={`#/analisis/${ultimoEquipo}`} aria-current={seccion === "analisis" ? "page" : undefined}>Análisis</a>
-          <a className="tecla" href="#/razonamiento" aria-current={seccion === "razonamiento" ? "page" : undefined}>Razonamiento</a>
+          {([["pokedex", "#/pokedex", "Pokédex"], ["ficha", `#/especie/${ultima}`, "Ficha"], ["equipos", `#/equipos/${ultimoEquipo}`, "Equipos"],
+            ["razonamiento", "#/razonamiento", "Razonamiento"], ["consultas", "#/consultas", "Consultas"]] as const).map(([k, href, txt]) => (
+            <a key={k} className="tecla" href={href} aria-current={seccion === k ? "page" : undefined}><Icono n={k} />{txt}</a>))}
         </nav>
         <form className="busca" onSubmit={buscar} role="search">
           <input id="buscar" name="q" placeholder="Nombre o número" aria-label="Buscar especie" autoComplete="off" aria-busy={buscando} />
@@ -91,7 +91,7 @@ export function App() {
         <main id="principal" className="lcd" tabIndex={-1} ref={principal}>
           {m ? <Ficha id={Number(m[1])} /> : seccion === "consultas" ? <Consultas />
             : seccion === "equipos" ? <Equipos id={me?.[2] ?? null} onCambio={() => setVersionEq((v) => v + 1)} />
-            : seccion === "analisis" ? <Analisis id={me?.[2] ?? null} version={versionEq} /> : seccion === "razonamiento" ? <Razonamiento /> : <Pokedex />}
+            : seccion === "razonamiento" ? <Razonamiento /> : <Pokedex />}
         </main>
       </div>
 

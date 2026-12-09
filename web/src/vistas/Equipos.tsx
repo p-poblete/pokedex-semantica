@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, STATS, type Catalogo, type Equipo, type EquipoDetalle, type Miembro, type MiembroIn, type Stat } from "../api";
 import { useCarga } from "../hooks";
-import { Chip, Fuentes } from "../ui";
+import { Chip, Fuentes, Icono, colorTipo, sprite } from "../ui";
+import { AnalisisEquipo, Radar } from "./Analisis";
 
 export const ETQ_STAT: Record<Stat, string> = { ps: "PS", ataque: "Ataque", defensa: "Defensa", ataqueEsp: "At. Esp.", defensaEsp: "Def. Esp.", velocidad: "Velocidad" };
 const EJEMPLOS = ["equipo-demo", "equipo-cynthia"];
@@ -45,12 +46,13 @@ export function Equipos({ id, onCambio }: { id: string | null; onCambio: () => v
             <form className="form-fila" onSubmit={crear}>
               <label htmlFor="nuevo-eq">Nuevo equipo</label>
               <div className="fila"><input id="nuevo-eq" value={nuevo} onChange={(e) => setNuevo(e.target.value)} maxLength={60} required />
-                <button className="btn prim" type="submit">Crear</button></div>
+                <button className="btn prim" type="submit"><Icono n="mas" />Crear</button></div>
               {errLista && <p className="estado error" role="alert">{errLista}</p>}
             </form>
           </div>
         </nav>
-        {sel ? <Detalle key={sel} id={sel} version={version} onCambio={refrescar} /> : <p className="estado">Sin equipos.</p>}
+        {sel ? <div className="eq-col"><Detalle key={sel} id={sel} version={version} onCambio={refrescar} />
+          <AnalisisEquipo key={`a-${sel}`} id={sel} version={version} /></div> : <p className="estado">Sin equipos.</p>}
       </div>
     </section>
   );
@@ -74,6 +76,7 @@ function Detalle({ id, version, onCambio }: { id: string; version: number; onCam
   };
 
   if (det.cargando) return <p className="estado">Cargando equipo…</p>;
+  const tope = d ? Math.max(1, ...d.miembros.flatMap((m) => STATS.map((k) => m.estadisticas[k]))) : 1;
   if (!d) return <p className="estado error" role="alert">{"error" in det ? det.error : ""}</p>;
 
   return (
@@ -82,10 +85,9 @@ function Detalle({ id, version, onCambio }: { id: string; version: number; onCam
         <div><h3>{d.nombre}</h3>
           <p>{ejemplo ? "Equipo de ejemplo: solo lectura. Duplícalo para editarlo." : `${d.miembros.length} de 6 miembros`}</p></div>
         <div className="acc">
-          <a className="btn" href={`#/analisis/${id}`}>Ver análisis</a>
           {ejemplo
-            ? <button className="btn prim" onClick={() => act(async () => { const c = await api.duplicarEquipo(id); location.hash = `#/equipos/${c.id}`; })}>Duplicar</button>
-            : <button className="btn" onClick={() => { if (confirm(`¿Borrar «${d.nombre}»?`)) act(async () => { await api.borrarEquipo(id); location.hash = "#/equipos"; }); }}>Borrar equipo</button>}
+            ? <button className="btn prim" onClick={() => act(async () => { const c = await api.duplicarEquipo(id); location.hash = `#/equipos/${c.id}`; })}><Icono n="duplicar" />Duplicar</button>
+            : <button className="btn" onClick={() => { if (confirm(`¿Borrar «${d.nombre}»?`)) act(async () => { await api.borrarEquipo(id); location.hash = "#/equipos"; }); }}><Icono n="borrar" />Borrar equipo</button>}
         </div>
       </div>
       {error && !editando && <p className="estado error" role="alert">{error}</p>}
@@ -93,7 +95,7 @@ function Detalle({ id, version, onCambio }: { id: string; version: number; onCam
         <form className="form-fila" onSubmit={(e) => { e.preventDefault(); act(() => api.renombrarEquipo(id, nombre)); }}>
           <label htmlFor="ren">Nombre del equipo</label>
           <div className="fila"><input id="ren" value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={60} required />
-            <button className="btn" type="submit">Renombrar</button></div>
+            <button className="btn" type="submit"><Icono n="editar" />Renombrar</button></div>
         </form>)}
       <section className="bloque" aria-labelledby="b-mi">
         <header><h4 id="b-mi">Miembros</h4><Fuentes de={["propio"]}>grafo/equipos-{ejemplo ? "ejemplo" : "usuario"}</Fuentes></header>
@@ -101,20 +103,15 @@ function Detalle({ id, version, onCambio }: { id: string; version: number; onCam
           {d.miembros.length === 0 && <p className="estado">Sin miembros.</p>}
           <ul className="miembros">
             {d.miembros.map((m) => (
-              <li key={m.id}>
-                <div className="m-cab"><b>{m.mote || m.nombre}</b>{m.mote && <span className="suave"> · {m.nombre}</span>}
-                  <span className="suave num"> · Nv. {m.nivel}</span></div>
-                <div>{m.tipos.map((t) => <Chip key={t} t={t} />)}</div>
-                <p className="suave">{[m.naturaleza, m.habilidad && bonito(m.habilidad), m.objeto && bonito(m.objeto)].filter(Boolean).join(" · ") || "Sin configurar"}</p>
-                <p>{m.movimientos.length ? m.movimientos.map(bonito).join(", ") : <span className="suave">Sin movimientos</span>}</p>
+              <li key={m.id}><Tarjeta m={m} tope={tope}>
                 {!ejemplo && <div className="acc2">
-                  <button className="btn" onClick={() => { setError(""); setEditando(m); }} aria-label={`Editar ${m.mote || m.nombre}`}>Editar</button>
+                  <button className="btn" onClick={() => { setError(""); setEditando(m); }} aria-label={`Editar ${m.mote || m.nombre}`}><Icono n="editar" />Editar</button>
                   <button className="btn" aria-label={`Borrar ${m.mote || m.nombre}`}
-                    onClick={() => { if (confirm("¿Borrar este miembro?")) act(() => api.borrarMiembro(id, m.id)); }}>Borrar</button>
+                    onClick={() => { if (confirm("¿Borrar este miembro?")) act(() => api.borrarMiembro(id, m.id)); }}><Icono n="borrar" />Borrar</button>
                 </div>}
-              </li>))}
+              </Tarjeta></li>))}
           </ul>
-          {!ejemplo && !editando && d.miembros.length < 6 && <button className="btn prim" onClick={() => { setError(""); setEditando("nuevo"); }}>Añadir miembro</button>}
+          {!ejemplo && !editando && d.miembros.length < 6 && <button className="btn prim" onClick={() => { setError(""); setEditando("nuevo"); }}><Icono n="mas" />Añadir miembro</button>}
           {!ejemplo && d.miembros.length >= 6 && !editando && <p className="suave">Equipo completo (6 miembros).</p>}
         </div>
       </section>
@@ -125,6 +122,35 @@ function Detalle({ id, version, onCambio }: { id: string; version: number; onCam
       {editando && cat.cargando && <p className="estado">Cargando catálogo…</p>}
       {editando && "error" in cat && <p className="estado error" role="alert">{cat.error}</p>}
     </div>
+  );
+}
+
+// Tarjeta completa de un miembro: sprite, identidad, configuración, movimientos y radar de estadísticas reales.
+function Tarjeta({ m, tope, children }: { m: Miembro; tope: number; children: React.ReactNode }) {
+  const nom = (id: string) => m.nombres?.[id] ?? bonito(id);
+  const banda = `linear-gradient(90deg,${colorTipo(m.tipos[0] ?? "normal")} 50%,${colorTipo(m.tipos[1] ?? m.tipos[0] ?? "normal")} 50%)`;
+  return (
+    <article className="tm" aria-label={m.mote || m.nombre}>
+      <div className="foto" style={{ "--c1": banda } as React.CSSProperties}>
+        {m.numero != null && <><span className="n">{String(m.numero).padStart(4, "0")}</span>
+          <img alt="" loading="lazy" width="96" height="96" src={sprite(m.numero)} /></>}
+        <span className="nivel num">Nv. {m.nivel}</span>
+      </div>
+      <div className="tm-cuerpo">
+        <div><b className="tm-nom">{m.mote || m.nombre}</b>{m.mote && m.mote !== m.nombre && <span className="suave"> · {m.nombre}</span>}</div>
+        <div className="tipos">{m.tipos.map((t) => <Chip key={t} t={t} />)}</div>
+        <dl className="tm-conf">
+          <dt>Naturaleza</dt><dd>{m.naturaleza ?? "—"}</dd>
+          <dt>Habilidad</dt><dd>{m.habilidad ? nom(m.habilidad) : "—"}</dd>
+          <dt>Objeto</dt><dd>{m.objeto ? nom(m.objeto) : "—"}</dd>
+        </dl>
+        <ul className="tm-movs" aria-label="Movimientos">
+          {[0, 1, 2, 3].map((i) => <li key={i} className={m.movimientos[i] ? undefined : "vacio"}>{m.movimientos[i] ? nom(m.movimientos[i]) : "—"}</li>)}
+        </ul>
+        <Radar m={m} tope={tope} />
+        {children}
+      </div>
+    </article>
   );
 }
 
@@ -171,7 +197,7 @@ function FormMiembro({ cat, miembro, error, onCancelar, onGuardar }: {
     onGuardar({
       variedad: varId, mote: f.mote.trim() || null, nivel: Number(f.nivel), naturaleza: f.naturaleza || null,
       habilidad: f.habilidad || null, objeto: f.objeto || null, movimientos: movs,
-      iv: Object.fromEntries(STATS.map((s) => [s, Number(f.iv[s])])), ev: Object.fromEntries(STATS.map((s) => [s, Number(f.ev[s])])),
+      iv: Object.fromEntries(STATS.map((s) => [s, f.iv[s].trim() === "" ? 31 : Number(f.iv[s])])), ev: Object.fromEntries(STATS.map((s) => [s, f.ev[s].trim() === "" ? 0 : Number(f.ev[s])])),
     });
   }
 
@@ -207,7 +233,7 @@ function FormMiembro({ cat, miembro, error, onCancelar, onGuardar }: {
         </fieldset>
         <div className="ivev">
           {(["iv", "ev"] as const).map((k) => (
-            <fieldset key={k}><legend className="etq">{k === "iv" ? "IV (0–31)" : `EV (0–252 · total ${totalEv}/510)`}</legend>
+            <fieldset key={k}><legend className="etq">{k === "iv" ? "IV (0–31 · vacío = 31)" : `EV (0–252 · vacío = 0 · total ${totalEv}/510)`}</legend>
               <div className="stats6">{STATS.map((s) => (
                 <div key={s}><label htmlFor={`f-${k}-${s}`}>{ETQ_STAT[s]}</label>
                   <input id={`f-${k}-${s}`} type="number" min={0} max={k === "iv" ? 31 : 252} value={f[k][s]}
@@ -215,8 +241,8 @@ function FormMiembro({ cat, miembro, error, onCancelar, onGuardar }: {
             </fieldset>))}
         </div>
         {(local || error) && <p className="estado error" role="alert">{local || error}</p>}
-        <div className="acc2"><button className="btn prim" type="submit">Guardar miembro</button>
-          <button className="btn" type="button" onClick={onCancelar}>Cancelar</button></div>
+        <div className="acc2"><button className="btn prim" type="submit"><Icono n="guardar" />Guardar miembro</button>
+          <button className="btn" type="button" onClick={onCancelar}><Icono n="limpiar" />Cancelar</button></div>
       </div>
     </form>
   );

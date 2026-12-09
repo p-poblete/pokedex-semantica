@@ -180,3 +180,23 @@ def test_catalogo_y_opciones_de_variedad(fuseki):
     assert "mov-flamethrower" in {m["id"] for m in o["movimientos"]}
     assert cliente.get("/variedades/variedad-no-existe/opciones").status_code == 404
     assert cliente.get("/variedades/x%20y/opciones").status_code == 422
+
+
+@pytest.mark.integracion
+def test_ficha_cadena_formas_y_habilidades(fuseki, sin_pokeapi):
+    g = cliente.get("/especies/5").json()["grafo"]  # Charmeleon: la cadena es la de toda la familia
+    assert {(p["desde"]["id"], p["hacia"]["id"]) for p in g["cadena"]} == {(4, 5), (5, 6)}
+    assert any(p["nivel"] == 16 and p["disparador"] == "Subir de nivel" for p in g["cadena"])
+    assert {m["id"] for m in g["megas"]} == {"variedad-charizard-mega-x", "variedad-charizard-mega-y"}
+    assert [f["porDefecto"] for f in g["formas"]] == [True]
+    assert {h["nombre"] for h in g["habilidadesInfo"]} >= {"Mar Llamas"} and all(h["descripcion"] for h in g["habilidadesInfo"])
+    assert cliente.get("/especies/128").json()["grafo"]["cadena"] == []  # Tauros no evoluciona
+
+
+@pytest.mark.integracion
+def test_detalle_de_variedad(fuseki):
+    v = cliente.get("/variedades/variedad-charizard-mega-x").json()
+    assert v["idPokeApi"] == 10034 and v["especie"]["id"] == 6 and "Dragón" in v["tipos"] and v["ataqueBase"] == 130
+    assert v["habilidades"][0]["descripcion"]
+    assert cliente.get("/variedades/variedad-no-existe").status_code == 404
+    assert cliente.get("/variedades/x%20y").status_code == 422

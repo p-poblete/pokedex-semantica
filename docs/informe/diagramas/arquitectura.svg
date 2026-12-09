@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" width="1280" height="700">
+<title>Arquitectura del sistema</title>
+<defs>
+<marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+<marker id="h" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M1,1 L11,6 L1,11 z" fill="#fff" stroke="#333" stroke-width="1.3"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+</defs>
+<rect width="1280" height="700" fill="#fff"/>
+<text x="40" y="36" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1a1a1a" >Arquitectura: navegador, API, Fuseki, fuentes externas y cadena ETL</text>
+<rect x="40" y="90" width="170" height="90" rx="6" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/>
+<text x="125.0" y="116" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Navegador</text>
+<text x="125.0" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >SPA React</text>
+<text x="125.0" y="156" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >hash router</text>
+<rect x="270" y="70" width="400" height="210" rx="8" fill="#eef4fb" stroke="#1d4e89" stroke-width="2"/>
+<text x="470" y="96" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#1d4e89" >Contenedor api (FastAPI :8000)</text>
+<rect x="290" y="112" width="170" height="90" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="375.0" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Web React</text>
+<text x="375.0" y="160" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >estáticos web/dist</text>
+<text x="375.0" y="178" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >servidos por FastAPI</text>
+<rect x="480" y="112" width="170" height="90" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="565.0" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >API REST</text>
+<text x="565.0" y="160" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >/especies /equipos</text>
+<text x="565.0" y="178" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >/consultas /razonamiento</text>
+<text x="470" y="236" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >Un solo origen: la web y la API comparten :8000</text>
+<text x="470" y="258" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >(sin CORS; Fuseki no se publica en producción)</text>
+<rect x="760" y="70" width="200" height="150" rx="6" fill="#fdf1e3" stroke="#b45309" stroke-width="1.5"/>
+<text x="860.0" y="96" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Apache Jena Fuseki</text>
+<text x="860.0" y="118" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >TDB2 · dataset pokedex</text>
+<text x="860.0" y="136" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >red interna</text>
+<text x="860.0" y="154" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >8 grafos con nombre</text>
+<rect x="1050" y="90" width="200" height="90" rx="6" fill="#f1f1f1" stroke="#333" stroke-width="1.5"/>
+<text x="1150.0" y="116" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Wikidata</text>
+<text x="1150.0" y="138" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >SPARQL (query.wikidata.org)</text>
+<rect x="40" y="430" width="170" height="90" rx="6" fill="#f1f1f1" stroke="#333" stroke-width="1.5"/>
+<text x="125.0" y="456" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >PokeAPI</text>
+<text x="125.0" y="478" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >REST pokeapi.co/api/v2</text>
+<path d="M210,135 L268,135" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="239" y="125" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >HTTP</text>
+<path d="M268,160 L212,160" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<path d="M650,145 L758,145" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="715" y="135" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >SPARQL</text>
+<text x="715" y="166" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >Query/Update</text>
+<path d="M758,170 L652,170" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<path d="M960,135 L1048,135" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="1004" y="124" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >SERVICE</text>
+<text x="1004" y="152" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >consulta 10</text>
+<path d="M380,280 L380,350 L125,350 L125,428" fill="none" stroke="#1d4e89" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="250" y="342" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >ficha en vivo (REST, sprite y texto)</text>
+<text x="280" y="416" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="13.5" text-anchor="start" font-weight="bold" fill="#333" >Cadena de datos (se ejecuta fuera de línea con make etl)</text>
+<rect x="280" y="430" width="200" height="90" rx="6" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/>
+<text x="380.0" y="456" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >ETL Python</text>
+<text x="380.0" y="478" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >etl/pokeapi.py</text>
+<text x="380.0" y="496" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >etl/wikidata.py</text>
+<rect x="540" y="430" width="200" height="90" rx="6" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/>
+<text x="640.0" y="456" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Razonador owlrl</text>
+<text x="640.0" y="478" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >OWL 2 RL</text>
+<text x="640.0" y="496" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >etl/razonar.py</text>
+<rect x="800" y="430" width="200" height="90" rx="6" fill="#eaf6ee" stroke="#2d6a3e" stroke-width="1.5"/>
+<text x="900.0" y="456" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >datos/*.ttl</text>
+<text x="900.0" y="478" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >Turtle versionados</text>
+<text x="900.0" y="496" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >en Git (reproducible)</text>
+<rect x="1050" y="430" width="200" height="90" rx="6" fill="#f4f6f8" stroke="#333" stroke-width="1.5"/>
+<text x="1150.0" y="456" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#1a1a1a" >Cargador</text>
+<text x="1150.0" y="478" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >scripts/cargar.py</text>
+<text x="1150.0" y="496" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12.5" text-anchor="middle" font-weight="normal" fill="#444" >make cargar (GSP PUT)</text>
+<path d="M212,475 L278,475" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="245" y="465" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >REST</text>
+<path d="M482,475 L538,475" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<path d="M742,475 L798,475" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<path d="M1002,475 L1048,475" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<path d="M1150,428 L1150,330 L860,330 L860,222" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="1005" y="322" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >carga los grafos en Fuseki</text>
+<path d="M1230,182 L1230,640 L380,640 L380,522" fill="none" stroke="#333" stroke-width="1.7" marker-end="url(#f)"/>
+<text x="800" y="632" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1a1a1a" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round" >SPARQL (enlaces sameAs de las especies)</text>
+<rect x="40" y="560" width="270" height="60" rx="6" fill="#fff" stroke="#999" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="52" y="582" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#1a1a1a" >Leyenda</text>
+<text x="52" y="600" font-family="'IBM Plex Sans','DejaVu Sans',Arial,sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#444" >flecha = sentido de la petición o del dato</text>
+</svg>
