@@ -74,4 +74,4 @@ No hay claves ni secretos: ninguna fuente los necesita.
 
 ## Repositorio de avances
 
-[[PENDIENTE: URL del repo de avances]]
+https://github.com/p-poblete/pokedex-semantica (los archivos del Avance 2 están en [`avance/`](avance/)).
